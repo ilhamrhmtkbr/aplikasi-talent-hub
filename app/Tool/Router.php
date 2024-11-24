@@ -109,7 +109,6 @@ class Router
 
         // ========== MiddleWare ==========
         $path = "/";
-        echo $_SERVER['PATH_INFO'];
 
         if (isset($_SERVER['PATH_INFO'])) {
             $path = $_SERVER['PATH_INFO'];
