@@ -33,25 +33,18 @@ class ComposerAutoloaderInit928a6e8d5f6f41a3fa916f3dfec10c77
 
         $loader->register(true);
 
-        $includeFiles = \Composer\Autoload\ComposerStaticInit928a6e8d5f6f41a3fa916f3dfec10c77::$files;
-        foreach ($includeFiles as $fileIdentifier => $file) {
-            composerRequire928a6e8d5f6f41a3fa916f3dfec10c77($fileIdentifier, $file);
+        $filesToLoad = \Composer\Autoload\ComposerStaticInit928a6e8d5f6f41a3fa916f3dfec10c77::$files;
+        $requireFile = \Closure::bind(static function ($fileIdentifier, $file) {
+            if (empty($GLOBALS['__composer_autoload_files'][$fileIdentifier])) {
+                $GLOBALS['__composer_autoload_files'][$fileIdentifier] = true;
+
+                require $file;
+            }
+        }, null, null);
+        foreach ($filesToLoad as $fileIdentifier => $file) {
+            $requireFile($fileIdentifier, $file);
         }
 
         return $loader;
-    }
-}
-
-/**
- * @param string $fileIdentifier
- * @param string $file
- * @return void
- */
-function composerRequire928a6e8d5f6f41a3fa916f3dfec10c77($fileIdentifier, $file)
-{
-    if (empty($GLOBALS['__composer_autoload_files'][$fileIdentifier])) {
-        $GLOBALS['__composer_autoload_files'][$fileIdentifier] = true;
-
-        require $file;
     }
 }

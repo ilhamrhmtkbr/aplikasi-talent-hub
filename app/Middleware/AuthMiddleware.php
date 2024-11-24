@@ -1,6 +1,6 @@
 <?php
 
-namespace Nama\NameSpace\Nya\Apa\Middleware;
+namespace ilhamrhmtkbr\App\Middleware;
 
 class AuthMiddleware implements Middleware
 {

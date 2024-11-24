@@ -1,6 +1,6 @@
 <?php
 
-namespace Nama\NameSpace\Nya\Apa\Controller;
+namespace ilhamrhmtkbr\App\Controller;
 
 class ProductController
 {

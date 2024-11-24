@@ -16,6 +16,11 @@ class ComposerStaticInit928a6e8d5f6f41a3fa916f3dfec10c77
         array (
             'phpDocumentor\\Reflection\\' => 25,
         ),
+        'i' => 
+        array (
+            'ilhamrhmtkbr\\Test\\' => 18,
+            'ilhamrhmtkbr\\App\\' => 17,
+        ),
         'W' => 
         array (
             'Webmozart\\Assert\\' => 17,
@@ -24,10 +29,6 @@ class ComposerStaticInit928a6e8d5f6f41a3fa916f3dfec10c77
         array (
             'Prophecy\\' => 9,
             'PhpParser\\' => 10,
-        ),
-        'N' => 
-        array (
-            'Nama\\NameSpace\\Nya\\Apa\\' => 23,
         ),
         'D' => 
         array (
@@ -43,6 +44,14 @@ class ComposerStaticInit928a6e8d5f6f41a3fa916f3dfec10c77
             1 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
             2 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
         ),
+        'ilhamrhmtkbr\\Test\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/test',
+        ),
+        'ilhamrhmtkbr\\App\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/app',
+        ),
         'Webmozart\\Assert\\' => 
         array (
             0 => __DIR__ . '/..' . '/webmozart/assert/src',
@@ -54,11 +63,6 @@ class ComposerStaticInit928a6e8d5f6f41a3fa916f3dfec10c77
         'PhpParser\\' => 
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
-        ),
-        'Nama\\NameSpace\\Nya\\Apa\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/app',
-            1 => __DIR__ . '/../..' . '/test',
         ),
         'Doctrine\\Instantiator\\' => 
         array (

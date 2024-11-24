@@ -1,8 +1,8 @@
 <?php
 
-namespace Nama\NameSpace\Nya\Apa\Controller;
+namespace ilhamrhmtkbr\App\Controller;
 
-use Nama\NameSpace\Nya\Apa\App\View;
+use ilhamrhmtkbr\App\View;
 
 class HomeController
 {

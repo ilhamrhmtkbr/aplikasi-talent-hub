@@ -1,6 +1,6 @@
 <?php
 
-namespace Nama\NameSpace\Nya\Apa\App;
+namespace ilhamrhmtkbr\App\Tool;
 
 class View
 {

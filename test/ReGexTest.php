@@ -1,6 +1,6 @@
 <?php
 
-namespace Nama\NameSpace\Nya\Apa;
+namespace ilhamrhmtkbr\Test;
 
 use PHPUnit\Framework\TestCase;
 
