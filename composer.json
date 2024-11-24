@@ -1,0 +1,26 @@
+{
+    "name": "ilhamrhmtkbr/belajar-php-mvc",
+    "description": "Belajar PHP MVC",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Ilham Rahmat Akbar"
+        }
+    ],
+    "require": {
+        "php": ">=8"
+    },
+    "require-dev": {
+        "phpunit/phpunit" : "9.5.20"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nama\\NameSpace\\Nya\\Apa\\" : "app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nama\\NameSpace\\Nya\\Apa\\" : "test/"
+        }
+    }
+}
