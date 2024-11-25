@@ -15,13 +15,62 @@ class UserRepository
 
     public function create(User $user): User
     {
-        $statement = $this->connection->prepare("INSERT INTO employee(id, email, password) VALUES (?, ?, ?)");
-        $statement->execute([
-            $user->id,
-            $user->email,
-            $user->password
-        ]);
+        if (isset($user->id)) {
+            $statement = $this->connection->prepare("INSERT INTO employees(id, email, password) VALUES (?, ?, ?)");
+            $statement->execute([
+                $user->id,
+                $user->email,
+                $user->password
+            ]);
+        } else {
+            $statement = $this->connection->prepare("INSERT INTO employees(email, password) VALUES (?, ?)");
+            $statement->execute([
+                $user->email,
+                $user->password
+            ]);
+        }
 
         return $user;
+    }
+
+
+    public function findById(int $id): ?User
+    {
+        $statement = $this->connection->prepare("SELECT id, name, email, password, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE id = ?");
+        $statement->execute([$id]);
+
+        try {
+            if ($row = $statement->fetch()) {
+                $user = new User();
+                $user->id = $row['id'];
+                $user->name = $row['name'];
+                $user->email = $row['email'];
+                $user->password = $row['password'];
+                $user->phone = $row['phone'];
+                $user->position = $row['position'];
+                $user->department_id = $row['department_id'];
+                $user->role_id = $row['role_id'];
+                $user->hire_date = $row['hire_date'];
+                $user->status = $row['status'];
+                $user->created_at = $row['created_at'];
+                $user->updated_at = $row['updated_at'];
+                return $user;
+            } else {
+                return null;
+            }
+        } finally {
+            $statement->closeCursor();
+        }
+    }
+
+    public function deleteAll(): void
+    {
+        $this->connection->exec("DELETE FROM employees");
+    }
+
+    public function deleteById(int $id): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM employees WHERE id = ?");
+        $statement->execute([$id]);
     }
 }
