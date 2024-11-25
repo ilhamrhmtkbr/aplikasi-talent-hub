@@ -14,6 +14,8 @@ class View
     public static function redirect(string $location)
     {
         header('Location: ' . $location);
-        exit();
+        if (getenv('mode') != 'test') {
+            exit();
+        }
     }
 }
