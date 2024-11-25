@@ -1,4 +1,10 @@
-<?php $path = $_SERVER['PATH_INFO']; ?>
+<?php
+if (isset($_SERVER['PATH_INFO'])) {
+    $path = $_SERVER['PATH_INFO'];
+} else {
+    $path = '/';
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
