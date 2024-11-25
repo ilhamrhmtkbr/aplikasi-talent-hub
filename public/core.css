@@ -104,6 +104,7 @@ body {
     max-width: 1920px;
     padding-left: var(--m);
     padding-right: var(--m);
+    box-sizing: border-box;
 }
 
 main {
@@ -275,6 +276,7 @@ fieldset {
     padding: 1px;
     box-sizing: border-box;
     width: 100%;
+    max-width: 325px;
     height: max-content;
 }
 
@@ -291,6 +293,7 @@ fieldset input {
     border-radius: var(--radius-m);
     outline: none;
     padding: var(--xs);
+    padding-top: 1px;
 }
 
 input,

@@ -1,0 +1,37 @@
+.user__form__box {
+    padding: var(--l);
+    border-radius: var(--m);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 425px;
+    justify-self: center;
+    place-items: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-auto-rows: max-content;
+    row-gap: var(--l);
+    height: max-content;
+}
+
+.user__form_title {
+    margin-bottom: var(--xxxx);
+}
+
+.user__form_element {
+    width: 100%;
+    max-width: 325px;
+}
+
+.user__form__question {
+    margin-top: var(--xs);
+    text-align: center;
+    font-size: var(--s);
+}
+
+.user__form__question a {
+    color: var(--blue-color);
+}
+
+.user__form__button {
+    margin-top: var(--xxxx);
+}

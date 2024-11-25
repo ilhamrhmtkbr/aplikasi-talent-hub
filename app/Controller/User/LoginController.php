@@ -9,7 +9,10 @@ class LoginController
     public function index()
     {
         View::render('User/Login', [
+            'css-file' => 'User/Login',
             'title' => 'Login'
         ]);
     }
+
+    public function login() {}
 }
