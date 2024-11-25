@@ -10,4 +10,10 @@ class View
         require __DIR__ . '/../View/Pages/' . $view . '.php';
         require __DIR__ . '/../View/Components/footer.php';
     }
+
+    public static function redirect(string $location)
+    {
+        header('Location: ' . $location);
+        exit();
+    }
 }
