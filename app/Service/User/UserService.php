@@ -3,9 +3,9 @@
 namespace ilhamrhmtkbr\App\Service\User;
 
 use ilhamrhmtkbr\App\Config\Database;
+use ilhamrhmtkbr\App\DTO\User\Register\UserRegisterRequest;
+use ilhamrhmtkbr\App\DTO\User\Register\UserRegisterResponse;
 use ilhamrhmtkbr\App\Domain\User\User;
-use ilhamrhmtkbr\App\DTO\User\UserDTO\UserRegisterRequest;
-use ilhamrhmtkbr\App\DTO\User\UserDTO\UserRegisterResponse;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 

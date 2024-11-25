@@ -7,7 +7,7 @@ use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use PHPUnit\Framework\TestCase;
 
-class UserTest extends TestCase
+class UserRepositoryTest extends TestCase
 {
     private UserRepository $userRepository;
 
@@ -17,22 +17,21 @@ class UserTest extends TestCase
         $this->userRepository->deleteAll();
     }
 
-    public function test_save_success()
+    public function test_user_repository_save_success()
     {
         $user = new User();
-        $user->id = 1;
         $user->email = 'ilham@gmail.com';
         $user->password = password_hash('rahasia', PASSWORD_BCRYPT);
         $this->userRepository->create($user);
 
-        $result = $this->userRepository->findById($user->id);
+        $result = $this->userRepository->findByEmail($user->email);
 
-        self::assertEquals($user->id, $result->id);
+        self::assertEquals($user->email, $result->email);
     }
 
-    public function test_find_by_id_not_found()
+    public function test_user_repository_find_by_id_not_found()
     {
-        $user = $this->userRepository->findById(123);
+        $user = $this->userRepository->findByEmail('123');
         self::assertNull($user);
     }
 }
