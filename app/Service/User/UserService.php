@@ -84,7 +84,7 @@ class UserService
 
         $user = $this->userRepository->findByEmail($request->email);
         if ($user == null) {
-            throw new ValidationException(['status' => 'Email atau Password salah']);
+            throw new ValidationException(['status' => 'User tidak ditemukan']);
         }
 
         if (password_verify($request->password, $user->password)) {

@@ -7,7 +7,7 @@ use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use PHPUnit\Framework\TestCase;
 
-class UserRepositoryTest extends TestCase
+class RepositoryTest extends TestCase
 {
     private UserRepository $userRepository;
 

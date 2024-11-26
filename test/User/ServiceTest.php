@@ -11,7 +11,7 @@ use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use ilhamrhmtkbr\App\Service\User\UserService;
 use PHPUnit\Framework\TestCase;
 
-class UserServiceTest extends TestCase
+class ServiceTest extends TestCase
 {
     private UserService $userService;
     private UserRepository $userRepository;

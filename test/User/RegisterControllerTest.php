@@ -7,7 +7,7 @@ namespace ilhamrhmtkbr\App\Tool {
     }
 }
 
-namespace ilhamrhmtkbr\Test\HR\User {
+namespace ilhamrhmtkbr\Test\User {
 
     use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Controller\User\RegisterController;
