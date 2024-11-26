@@ -4,6 +4,7 @@ namespace ilhamrhmtkbr\Test\User;
 
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Domain\User\User;
+use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
@@ -62,5 +63,47 @@ class UserServiceTest extends TestCase
         $request->passwordConfirm = 'rahasia';
 
         $this->userService->register($request);
+    }
+
+    public function test_user_service_login_not_found()
+    {
+        $request = new UserLoginRequest();
+        $request->email = 'not@found';
+        $request->password = 'not-found';
+
+        $this->expectException(ValidationException::class);
+
+        $this->userService->login($request);
+    }
+
+    public function test_user_service_login_wrong_password()
+    {
+        $user = new User();
+        $user->email = 'test@test.test';
+        $user->password = password_hash('test1', PASSWORD_BCRYPT);
+
+        $this->expectException(ValidationException::class);
+
+        $request = new UserLoginRequest();
+        $request->email = 'test@test.test';
+        $request->password = 'test2';
+
+        $this->userService->login($request);
+    }
+
+    public function test_user_service_login_not_success()
+    {
+        $user = new User();
+        $user->email = 'test@test.test';
+        $user->password = password_hash('test1', PASSWORD_BCRYPT);
+
+        $this->expectException(ValidationException::class);
+
+        $request = new UserLoginRequest();
+        $request->email = 'test@test.test';
+        $request->password = 'test1';
+
+        $response = $this->userService->login($request);
+        self::assertTrue($request->email, $response->user->email);
     }
 }
