@@ -1,10 +1,10 @@
 <?php
 
-namespace ilhamrhmtkbr\App\DTO\User\Register;
+namespace ilhamrhmtkbr\App\DTO\User;
 
 use ilhamrhmtkbr\App\Domain\User\User;
 
-class UserRegisterResponse
+class UserLoginResponse
 {
     public User $user;
 }

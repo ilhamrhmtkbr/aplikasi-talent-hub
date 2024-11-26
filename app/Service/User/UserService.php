@@ -3,9 +3,11 @@
 namespace ilhamrhmtkbr\App\Service\User;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\DTO\User\Register\UserRegisterRequest;
-use ilhamrhmtkbr\App\DTO\User\Register\UserRegisterResponse;
+use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
+use ilhamrhmtkbr\App\DTO\User\UserRegisterResponse;
 use ilhamrhmtkbr\App\Domain\User\User;
+use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
+use ilhamrhmtkbr\App\DTO\User\UserLoginResponse;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 
@@ -69,6 +71,41 @@ class UserService
             $request->password !== $request->passwordConfirm
         ) {
             $errors['password'] = 'Password tidak sama';
+        }
+
+        if (!empty($errors)) {
+            throw new ValidationException($errors);
+        }
+    }
+
+    public function login(UserLoginRequest $request): UserLoginResponse
+    {
+        $this->validateUserLoginRequest($request);
+
+        $user = $this->userRepository->findByEmail($request->email);
+        if ($user == null) {
+            throw new ValidationException(['error' => 'Email atau Password salah']);
+        }
+
+        if (password_verify($request->password, $user->password)) {
+            $response = new UserLoginResponse();
+            $response->user = $user;
+            return $response;
+        } else {
+            throw new ValidationException(['error' => 'Email atau Password salah']);
+        }
+    }
+
+    private function validateUserLoginRequest(UserLoginRequest $request): void
+    {
+        $errors = [];
+
+        if ($request->email == null || trim($request->email) == '') {
+            $errors['email'] = 'Email tidak boleh kosong';
+        }
+
+        if ($request->password == null || trim($request->password) == '') {
+            $errors['password'] = 'Password tidak boleh kosong';
         }
 
         if (!empty($errors)) {

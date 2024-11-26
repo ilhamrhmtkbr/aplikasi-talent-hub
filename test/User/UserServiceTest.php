@@ -4,7 +4,7 @@ namespace ilhamrhmtkbr\Test\User;
 
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Domain\User\User;
-use ilhamrhmtkbr\App\DTO\User\Register\UserRegisterRequest;
+use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use ilhamrhmtkbr\App\Service\User\UserService;

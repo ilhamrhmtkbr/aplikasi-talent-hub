@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\DTO\User\Register;
+namespace ilhamrhmtkbr\App\DTO\User;
 
 class UserRegisterRequest
 {

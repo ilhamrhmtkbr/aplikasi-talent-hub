@@ -3,7 +3,7 @@
 namespace ilhamrhmtkbr\App\Controller\User;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\DTO\User\Register\UserRegisterRequest;
+use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use ilhamrhmtkbr\App\Service\User\UserService;
