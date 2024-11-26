@@ -27,7 +27,7 @@ class UserService
 
         try {
             Database::beginTransaction();
-            $user = $this->userRepository->findByEmail($request->email);
+            $user = $this->userRepository->findByParam($request->email);
             if ($user != null) {
                 throw new ValidationException(['status' => 'User udah ada']);
             }
@@ -82,7 +82,7 @@ class UserService
     {
         $this->validateUserLoginRequest($request);
 
-        $user = $this->userRepository->findByEmail($request->email);
+        $user = $this->userRepository->findByParam($request->email);
         if ($user == null) {
             throw new ValidationException(['status' => 'User tidak ditemukan']);
         }

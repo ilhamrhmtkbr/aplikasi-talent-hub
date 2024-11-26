@@ -34,10 +34,15 @@ class UserRepository
     }
 
 
-    public function findByEmail(string $email): ?User
+    public function findByParam(string $param, string $findBy = null): ?User
     {
-        $statement = $this->connection->prepare("SELECT id, name, email, password, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE email = ?");
-        $statement->execute([$email]);
+        if ($findBy == 'id') {
+            $statement = $this->connection->prepare("SELECT id, name, email, password, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE id = ?");
+            $statement->execute([$param]);
+        } else {
+            $statement = $this->connection->prepare("SELECT id, name, email, password, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE email = ?");
+            $statement->execute([$param]);
+        }
 
         try {
             if ($row = $statement->fetch()) {

@@ -24,14 +24,14 @@ class RepositoryTest extends TestCase
         $user->password = password_hash('rahasia', PASSWORD_BCRYPT);
         $this->userRepository->create($user);
 
-        $result = $this->userRepository->findByEmail($user->email);
+        $result = $this->userRepository->findByParam($user->email);
 
         self::assertEquals($user->email, $result->email);
     }
 
     public function test_user_repository_find_by_id_not_found()
     {
-        $user = $this->userRepository->findByEmail('123');
+        $user = $this->userRepository->findByParam('123');
         self::assertNull($user);
     }
 }

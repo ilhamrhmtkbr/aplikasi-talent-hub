@@ -15,19 +15,20 @@ class SessionRepository
 
     public function create(Session $session): Session
     {
-        $statement = $this->connection->prepare("INSERT INTO sessions(user_id) VALUES (?)");
-        $statement->execute([$session->user_id]);
+        $statement = $this->connection->prepare("INSERT INTO sessions(id, user_id) VALUES (?, ?)");
+        $statement->execute([$session->id, $session->user_id]);
         return $session;
     }
 
-    public function findByUserId(int $userId): ?Session
+    public function findById(string $id): ?Session
     {
-        $statement = $this->connection->prepare("SELECT user_id FROM sessions WHERE user_id = ?");
-        $statement->execute([$userId]);
+        $statement = $this->connection->prepare("SELECT id, user_id FROM sessions WHERE id = ?");
+        $statement->execute([$id]);
 
         try {
             if ($row = $statement->fetch()) {
                 $session = new Session();
+                $session->id = $row['id'];
                 $session->user_id = $row['user_id'];
 
                 return $session;
@@ -39,9 +40,9 @@ class SessionRepository
         }
     }
 
-    public function deleteById(int $id): void
+    public function deleteById(string $id): void
     {
-        $statement = $this->connection->prepare("DELETE FROM sessions WHERE user_id = ?");
+        $statement = $this->connection->prepare("DELETE FROM sessions WHERE id = ?");
         $statement->execute([$id]);
     }
 

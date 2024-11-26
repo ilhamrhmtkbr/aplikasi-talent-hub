@@ -30,15 +30,16 @@ class SessionRepositoryTest extends TestCase
         $user->password = 'rahasia';
 
         $this->userRepository->create($user);
-        $user = $this->userRepository->findByEmail('ilham');
+        $user = $this->userRepository->findByParam('ilham');
 
         $session = new Session();
+        $session->id = uniqid();
         $session->user_id = $user->id;
 
         $this->sessionRepository->create($session);
 
-        $result = $this->sessionRepository->findByUserId($session->user_id);
-        self::assertEquals($session->user_id, $result->user_id);
+        $result = $this->sessionRepository->findById($session->id);
+        self::assertEquals($session->id, $result->id);
     }
 
     public function test_session_repository_delete_by_id()
@@ -48,23 +49,24 @@ class SessionRepositoryTest extends TestCase
         $user->password = 'rahasia';
 
         $this->userRepository->create($user);
-        $user = $this->userRepository->findByEmail('ilham');
+        $user = $this->userRepository->findByParam('ilham');
 
         $session = new Session();
+        $session->id = uniqid();
         $session->user_id = $user->id;
 
         $this->sessionRepository->create($session);
 
-        $resultSession = $this->sessionRepository->findByUserId($session->user_id);
-        $this->sessionRepository->deleteById($resultSession->user_id);
+        $resultSession = $this->sessionRepository->findById($session->id);
+        $this->sessionRepository->deleteById($resultSession->id);
 
-        $result = $this->sessionRepository->findByUserId($session->user_id);
+        $result = $this->sessionRepository->findById($session->id);
         self::assertNull($result);
     }
 
     public function test_session_repository_find_not_found()
     {
-        $result = $this->sessionRepository->findByUserId(111);
+        $result = $this->sessionRepository->findById(111);
         self::assertNull($result);
     }
 }
