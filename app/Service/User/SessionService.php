@@ -35,7 +35,7 @@ class SessionService
 
     public function destroy()
     {
-        $sessionId = $COOKIE_NAME[self::$COOKIE_NAME] ?? '';
+        $sessionId = $_COOKIE[self::$COOKIE_NAME] ?? '';
         $this->sessionRepository->deleteById($sessionId);
 
         setcookie(self::$COOKIE_NAME, '', 1, "/");
@@ -43,7 +43,7 @@ class SessionService
 
     public function current(): ?User
     {
-        $sessionId = $COOKIE_NAME[self::$COOKIE_NAME] ?? '';
+        $sessionId = $_COOKIE[self::$COOKIE_NAME] ?? '';
 
         $session = $this->sessionRepository->findById($sessionId);
         if ($session == null) {

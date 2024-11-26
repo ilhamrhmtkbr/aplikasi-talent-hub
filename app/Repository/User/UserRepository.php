@@ -15,20 +15,12 @@ class UserRepository
 
     public function create(User $user): User
     {
-        if (isset($user->id)) {
-            $statement = $this->connection->prepare("INSERT INTO employees(id, email, password) VALUES (?, ?, ?)");
-            $statement->execute([
-                $user->id,
-                $user->email,
-                $user->password
-            ]);
-        } else {
-            $statement = $this->connection->prepare("INSERT INTO employees(email, password) VALUES (?, ?)");
-            $statement->execute([
-                $user->email,
-                $user->password
-            ]);
-        }
+        $statement = $this->connection->prepare("INSERT INTO employees(email, password) VALUES (?, ?)");
+        $statement->execute([
+            $user->email,
+            $user->password
+        ]);
+        $user->id = $this->connection->lastInsertId();
 
         return $user;
     }
