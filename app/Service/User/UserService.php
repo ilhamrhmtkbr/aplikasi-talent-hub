@@ -84,7 +84,7 @@ class UserService
 
         $user = $this->userRepository->findByEmail($request->email);
         if ($user == null) {
-            throw new ValidationException(['error' => 'Email atau Password salah']);
+            throw new ValidationException(['status' => 'Email atau Password salah']);
         }
 
         if (password_verify($request->password, $user->password)) {
@@ -92,7 +92,7 @@ class UserService
             $response->user = $user;
             return $response;
         } else {
-            throw new ValidationException(['error' => 'Email atau Password salah']);
+            throw new ValidationException(['status' => 'Email atau Password salah']);
         }
     }
 

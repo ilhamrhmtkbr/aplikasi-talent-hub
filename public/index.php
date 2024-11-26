@@ -7,7 +7,7 @@ use ilhamrhmtkbr\App\Controller\User\LoginController;
 use ilhamrhmtkbr\App\Controller\User\RegisterController;
 use ilhamrhmtkbr\App\Tool\Router;
 
-Router::add('GET', '/login', LoginController::class, 'index');
+Router::add('GET', '/login', LoginController::class, 'show');
 Router::add('POST', '/login', LoginController::class, 'login');
 Router::add('GET', '/register', RegisterController::class, 'show');
 Router::add('POST', '/register', RegisterController::class, 'register');
