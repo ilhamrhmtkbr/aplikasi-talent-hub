@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\Repository\User;
 
-use Session;
+use ilhamrhmtkbr\App\Domain\User\Session;
 
 class SessionRepository
 {
@@ -20,10 +20,10 @@ class SessionRepository
         return $session;
     }
 
-    public function findById(int $id): ?Session
+    public function findByUserId(int $userId): ?Session
     {
-        $statement = $this->connection->prepare("SELECT user_id FROM sessions WHERE id = ?");
-        $statement->execute([$id]);
+        $statement = $this->connection->prepare("SELECT user_id FROM sessions WHERE user_id = ?");
+        $statement->execute([$userId]);
 
         try {
             if ($row = $statement->fetch()) {
@@ -41,7 +41,7 @@ class SessionRepository
 
     public function deleteById(int $id): void
     {
-        $statement = $this->connection->prepare("DELETE FROM sessions WHERE id = ?");
+        $statement = $this->connection->prepare("DELETE FROM sessions WHERE user_id = ?");
         $statement->execute([$id]);
     }
 
