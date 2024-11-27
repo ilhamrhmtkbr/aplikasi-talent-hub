@@ -7,13 +7,20 @@ namespace ilhamrhmtkbr\App\Tool {
     }
 }
 
+namespace ilhamrhmtkbr\App\Service\User {
+    function setCookie(string $name, string $value)
+    {
+        echo "$name: $value";
+    }
+}
+
 namespace ilhamrhmtkbr\Test\User {
 
     use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Controller\User\LoginController;
     use ilhamrhmtkbr\App\Domain\User\User;
+    use ilhamrhmtkbr\App\Repository\User\SessionRepository;
     use ilhamrhmtkbr\App\Repository\User\UserRepository;
-    use ilhamrhmtkbr\App\Service\User\UserService;
     use PHPUnit\Framework\TestCase;
 
     class LoginControllerTest extends TestCase
@@ -21,14 +28,19 @@ namespace ilhamrhmtkbr\Test\User {
 
         private LoginController $loginController;
         private UserRepository $userRepository;
+        private SessionRepository $sessionRepository;
 
         public function setUp(): void
         {
             $this->loginController = new LoginController();
 
-            $database = Database::getConnection();
-            $this->userRepository = new UserRepository($database);
+            $connection = Database::getConnection();
+
+            $this->userRepository = new UserRepository($connection);
             $this->userRepository->deleteAll();
+
+            $this->sessionRepository = new SessionRepository($connection);
+            $this->sessionRepository->deleteAll();
 
             putenv('mode=test');
         }
@@ -53,6 +65,7 @@ namespace ilhamrhmtkbr\Test\User {
 
             $this->loginController->login();
             $this->expectOutputRegex('[Location: /dashboard]');
+            $this->expectOutputRegex("[X-IOGM-TALENT-HUB: ]");
         }
 
         public function test_user_login_controller_validation_error()
