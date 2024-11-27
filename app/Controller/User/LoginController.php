@@ -52,4 +52,10 @@ class LoginController
             ]);
         }
     }
+
+    public function logout()
+    {
+        $this->sessionService->destroy();
+        View::redirect('/login');
+    }
 }

@@ -10,6 +10,7 @@ use ilhamrhmtkbr\App\Tool\Router;
 
 Router::add('GET', '/login', LoginController::class, 'show');
 Router::add('POST', '/login', LoginController::class, 'login');
+Router::add('GET', '/logout', LoginController::class, 'logout');
 Router::add('GET', '/register', RegisterController::class, 'show');
 Router::add('POST', '/register', RegisterController::class, 'register');
 Router::add('GET', '/forgot-password', ForgotPasswordController::class, 'index');
