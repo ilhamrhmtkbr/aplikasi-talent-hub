@@ -23,7 +23,6 @@ class RegisterController
     public function show()
     {
         View::render('User/Register', [
-            'css-file' => 'User/Register',
             'title' => 'Register'
         ]);
     }
@@ -40,7 +39,6 @@ class RegisterController
             View::redirect('/login');
         } catch (ValidationException $exception) {
             View::render('User/Register', [
-                'css-file' => 'User/Register',
                 'title' => 'Register',
                 'error' => $exception->getErrors()
             ]);
