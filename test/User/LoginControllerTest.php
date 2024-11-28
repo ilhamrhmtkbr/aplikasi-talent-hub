@@ -18,9 +18,11 @@ namespace ilhamrhmtkbr\Test\User {
 
     use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Controller\User\LoginController;
+    use ilhamrhmtkbr\App\Domain\User\Session;
     use ilhamrhmtkbr\App\Domain\User\User;
     use ilhamrhmtkbr\App\Repository\User\SessionRepository;
     use ilhamrhmtkbr\App\Repository\User\UserRepository;
+    use ilhamrhmtkbr\App\Service\User\SessionService;
     use PHPUnit\Framework\TestCase;
 
     class LoginControllerTest extends TestCase
@@ -107,6 +109,27 @@ namespace ilhamrhmtkbr\Test\User {
             $this->loginController->login();
 
             $this->expectOutputRegex("[tidak ditemukan]");
+        }
+
+        public function test_logout()
+        {
+            $user = new User();
+            $user->email = 'ilham@gmail.com';
+            $user->password = '123';
+            $this->userRepository->create($user);
+
+            $session = new Session();
+            $session->id = uniqid();
+            $session->user_id = $user->id;
+
+            $this->sessionRepository->create($session);
+
+            $_COOKIE[SessionService::$COOKIE_NAME] = $session->id;
+
+            $this->loginController->logout();
+
+            $this->expectOutputRegex("[Location: /login]");
+            $this->expectOutputRegex("[X-IOGM-TALENT-HUB: ]");
         }
     }
 }
