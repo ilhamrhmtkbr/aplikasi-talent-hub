@@ -25,6 +25,40 @@ class UserRepository
         return $user;
     }
 
+    public function update(User $user): User
+    {
+        $statement = $this->connection->prepare("UPDATE employees SET 
+                                                        name = ? , 
+                                                        email = ? , 
+                                                        password = ? , 
+                                                        phone = ? , 
+                                                        position = ? , 
+                                                        department_id = ? , 
+                                                        role_id = ? , 
+                                                        hire_date = ? , 
+                                                        status = ? , 
+                                                        created_at = ? , 
+                                                        updated_at = ? 
+                                                    WHERE id = ?");
+
+        $statement->execute([
+            $user->name,
+            $user->email,
+            $user->password,
+            $user->phone,
+            $user->position,
+            $user->department_id,
+            $user->role_id,
+            $user->hire_date,
+            $user->status,
+            $user->created_at,
+            $user->updated_at,
+            $user->id
+        ]);
+
+        return $user;
+    }
+
 
     public function findByParam(string $param, string $findBy = null): ?User
     {
