@@ -8,6 +8,8 @@ use ilhamrhmtkbr\App\DTO\User\UserRegisterResponse;
 use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UserLoginResponse;
+use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
+use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateResponse;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 
@@ -106,6 +108,45 @@ class UserService
 
         if ($request->password == null || trim($request->password) == '') {
             $errors['password'] = 'Password tidak boleh kosong';
+        }
+
+        if (!empty($errors)) {
+            throw new ValidationException($errors);
+        }
+    }
+
+    private function updateProfile(UserProfileUpdateRequest $request): UserProfileUpdateResponse
+    {
+        $this->validateUserProfileUpdateRequest($request);
+
+        try {
+            Database::beginTransaction();
+
+            $user = $this->userRepository->findByParam($request->id);
+            if ($user == null) {
+                throw new ValidationException(['status' => 'User is not found']);
+            }
+
+            $user->email = $request->email;
+            $this->userRepository->create($user);
+
+            Database::commitTransaction();
+
+            $response = new UserProfileUpdateResponse();
+            $response->user = $user;
+            return $response;
+        } catch (\Exception $exception) {
+            Database::rollbackTransaction();
+            throw $exception;
+        }
+    }
+
+    private function validateUserProfileUpdateRequest(UserProfileUpdateRequest $request): void
+    {
+        $errors = [];
+
+        if ($request->email == null || trim($request->email) == '') {
+            $errors['email'] = 'Email tidak boleh kosong';
         }
 
         if (!empty($errors)) {
