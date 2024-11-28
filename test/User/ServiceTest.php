@@ -5,8 +5,10 @@ namespace ilhamrhmtkbr\Test\User;
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
+use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
 use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
+use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use ilhamrhmtkbr\App\Service\User\UserService;
 use PHPUnit\Framework\TestCase;
@@ -15,14 +17,17 @@ class ServiceTest extends TestCase
 {
     private UserService $userService;
     private UserRepository $userRepository;
+    private SessionRepository $sessionRepository;
 
     protected function setUp(): void
     {
         $connection = Database::getConnection();
         $this->userRepository = new UserRepository($connection);
         $this->userService = new UserService($this->userRepository);
+        $this->sessionRepository = new SessionRepository($connection);
 
         $this->userRepository->deleteAll();
+        $this->sessionRepository->deleteAll();
     }
 
     public function test_user_service_register_success()
@@ -105,5 +110,44 @@ class ServiceTest extends TestCase
 
         $response = $this->userService->login($request);
         self::assertTrue($request->email, $response->user->email);
+    }
+
+    public function test_user_service_update_success()
+    {
+        $user = new User();
+        $user->email = 'ilham@rahmat.akbar';
+        $user->password = 'rahasia';
+        $newUser = $this->userRepository->create($user);
+
+        $request = new UserProfileUpdateRequest();
+        $request->id = $newUser->id;
+        $request->email = 'ilham123';
+
+        $this->userService->updateProfile($request);
+
+        $result = $this->userRepository->findByParam($user->id, 'id');
+
+        self::assertEquals($result->email, $request->email);
+    }
+
+    public function test_user_service_update_validation_error()
+    {
+        $this->expectException(ValidationException::class);
+
+        $request = new UserProfileUpdateRequest();
+        $request->email = "";
+
+        $this->userService->updateProfile($request);
+    }
+
+    public function test_user_service_update_not_found()
+    {
+        $this->expectException(ValidationException::class);
+
+        $request = new UserProfileUpdateRequest();
+        $request->id = 123;
+        $request->email = "ilham";
+
+        $this->userService->updateProfile($request);
     }
 }

@@ -115,20 +115,20 @@ class UserService
         }
     }
 
-    private function updateProfile(UserProfileUpdateRequest $request): UserProfileUpdateResponse
+    public function updateProfile(UserProfileUpdateRequest $request): UserProfileUpdateResponse
     {
         $this->validateUserProfileUpdateRequest($request);
 
         try {
             Database::beginTransaction();
 
-            $user = $this->userRepository->findByParam($request->id);
+            $user = $this->userRepository->findByParam($request->id, 'id');
             if ($user == null) {
                 throw new ValidationException(['status' => 'User is not found']);
             }
 
             $user->email = $request->email;
-            $this->userRepository->create($user);
+            $this->userRepository->update($user);
 
             Database::commitTransaction();
 
