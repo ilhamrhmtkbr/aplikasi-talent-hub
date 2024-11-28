@@ -42,17 +42,17 @@ class UserRepository
                                                     WHERE id = ?");
 
         $statement->execute([
-            $user->name,
+            $user->name ?? null,
             $user->email,
             $user->password,
-            $user->phone,
-            $user->position,
-            $user->department_id,
-            $user->role_id,
-            $user->hire_date,
-            $user->status,
-            $user->created_at,
-            $user->updated_at,
+            $user->phone ?? null,
+            $user->position ?? null,
+            $user->department_id ?? null,
+            $user->role_id ?? null,
+            $user->hire_date ?? null,
+            $user->status ?? 'active', // enum 'active' or 'inactive'
+            $user->created_at ?? null,
+            $user->updated_at ?? null,
             $user->id
         ]);
 
