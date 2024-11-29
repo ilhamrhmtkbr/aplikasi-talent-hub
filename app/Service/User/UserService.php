@@ -8,10 +8,11 @@ use ilhamrhmtkbr\App\DTO\User\UserRegisterResponse;
 use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UserLoginResponse;
+use ilhamrhmtkbr\App\DTO\User\UserPasswordUpdateRequest;
+use ilhamrhmtkbr\App\DTO\User\UserPasswordUpdateResponse;
 use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
 use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateResponse;
 use ilhamrhmtkbr\App\Exception\ValidationException;
-use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 
 class UserService
@@ -152,6 +153,55 @@ class UserService
 
         if ($request->email == null || trim($request->email) == '') {
             $errors['email'] = 'Email tidak boleh kosong';
+        }
+
+        if (!empty($errors)) {
+            throw new ValidationException($errors);
+        }
+    }
+
+    public function updatePassword(UserPasswordUpdateRequest $request): UserPasswordUpdateResponse
+    {
+        $this->validateUserPasswordUpdateRequest($request);
+
+        try {
+            Database::beginTransaction();
+
+            $currentUser = $this->sessionService->current();
+            $user = $this->userRepository->findByParam($currentUser->id, 'id');
+
+            if ($user == null) {
+                throw new ValidationException(['status' => 'User is not found']);
+            }
+
+            if (!password_verify($request->oldPassword, $user->password)) {
+                throw new ValidationException(['status' => 'Old password is wrong']);
+            }
+
+            $user->password = password_hash($request->newPassword, PASSWORD_BCRYPT);
+            $this->userRepository->update($user);
+
+            Database::commitTransaction();
+
+            $response = new UserPasswordUpdateResponse();
+            $response->user = $user;
+            return $response;
+        } catch (\Exception $exception) {
+            Database::rollbackTransaction();
+            throw $exception;
+        }
+    }
+
+    private function validateUserPasswordUpdateRequest(UserPasswordUpdateRequest $request)
+    {
+        $errors = [];
+
+        if ($request->oldPassword == null || trim($request->oldPassword) == '') {
+            $errors['oldPassword'] = 'New Password tidak boleh kosong';
+        }
+
+        if ($request->newPassword == null || trim($request->newPassword) == '') {
+            $errors['newPassword'] = 'New Password tidak boleh kosong';
         }
 
         if (!empty($errors)) {

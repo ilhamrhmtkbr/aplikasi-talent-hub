@@ -6,6 +6,7 @@ use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Domain\User\Session;
 use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
+use ilhamrhmtkbr\App\DTO\User\UserPasswordUpdateRequest;
 use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
 use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
@@ -150,5 +151,82 @@ class ServiceTest extends TestCase
         $request->email = "";
 
         $this->userService->updateProfile($request);
+    }
+
+    public function test_user_service_update_password_success()
+    {
+        $user = new User();
+        $user->email = 'ilham@rahmat.akbar';
+        $user->password = password_hash('rahasia', PASSWORD_BCRYPT);
+        $newUser = $this->userRepository->create($user);
+
+        $session = new Session();
+        $session->id = uniqid();
+        $session->user_id = $newUser->id;
+
+        $this->sessionRepository->create($session);
+
+        $_COOKIE[SessionService::$COOKIE_NAME] = $session->id;
+
+        $request = new UserPasswordUpdateRequest();
+        $request->id = $newUser->id;
+        $request->oldPassword = 'rahasia';
+        $request->newPassword = '123123';
+
+        $this->userService->updatePassword($request);
+
+        $result = $this->userRepository->findByParam($request->id, 'id');
+
+        self::assertTrue(password_verify($request->newPassword, $result->password));
+    }
+
+    public function test_user_service_update_password_validation_error()
+    {
+        $this->expectException(ValidationException::class);
+
+        $user = new User();
+        $user->email = 'ilham@rahmat.akbar';
+        $user->password = password_hash('rahasia', PASSWORD_BCRYPT);
+        $newUser = $this->userRepository->create($user);
+
+        $session = new Session();
+        $session->id = uniqid();
+        $session->user_id = $newUser->id;
+
+        $this->sessionRepository->create($session);
+
+        $_COOKIE[SessionService::$COOKIE_NAME] = $session->id;
+
+        $request = new UserPasswordUpdateRequest();
+        $request->id = $newUser->id;
+        $request->oldPassword = '';
+        $request->newPassword = '';
+
+        $this->userService->updatePassword($request);
+    }
+
+    public function test_user_service_update_password_wrong_old_password()
+    {
+        $this->expectException(ValidationException::class);
+
+        $user = new User();
+        $user->email = 'ilham@rahmat.akbar';
+        $user->password = password_hash('rahasia', PASSWORD_BCRYPT);
+        $newUser = $this->userRepository->create($user);
+
+        $session = new Session();
+        $session->id = uniqid();
+        $session->user_id = $newUser->id;
+
+        $this->sessionRepository->create($session);
+
+        $_COOKIE[SessionService::$COOKIE_NAME] = $session->id;
+
+        $request = new UserPasswordUpdateRequest();
+        $request->id = $newUser->id;
+        $request->oldPassword = 'salah old password';
+        $request->newPassword = '123123';
+
+        $this->userService->updatePassword($request);
     }
 }
