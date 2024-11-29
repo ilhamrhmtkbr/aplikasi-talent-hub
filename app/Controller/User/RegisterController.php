@@ -5,19 +5,25 @@ namespace ilhamrhmtkbr\App\Controller\User;
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
+use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
+use ilhamrhmtkbr\App\Service\User\SessionService;
 use ilhamrhmtkbr\App\Service\User\UserService;
 use ilhamrhmtkbr\App\Tool\View;
 
 class RegisterController
 {
     private UserService $userService;
+    private SessionRepository $sessionRepository;
+    private SessionService $sessionService;
 
     public function __construct()
     {
         $connection = Database::getConnection();
         $userRepository = new UserRepository($connection);
-        $this->userService = new UserService($userRepository);
+        $sessionRepository = new SessionRepository($connection);
+        $this->sessionService = new SessionService($sessionRepository, $userRepository);
+        $this->userService = new UserService($userRepository, $this->sessionService);
     }
 
     public function show()

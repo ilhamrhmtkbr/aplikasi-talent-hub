@@ -11,16 +11,19 @@ use ilhamrhmtkbr\App\DTO\User\UserLoginResponse;
 use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
 use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateResponse;
 use ilhamrhmtkbr\App\Exception\ValidationException;
+use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 
 class UserService
 {
 
     private UserRepository $userRepository;
+    private SessionService $sessionService;
 
-    public function __construct(UserRepository $userRepository)
+    public function __construct(UserRepository $userRepository, SessionService $sessionService)
     {
         $this->userRepository = $userRepository;
+        $this->sessionService = $sessionService;
     }
 
     public function register(UserRegisterRequest $request): UserRegisterResponse
@@ -122,7 +125,9 @@ class UserService
         try {
             Database::beginTransaction();
 
-            $user = $this->userRepository->findByParam($request->id, 'id');
+            $currentUser = $this->sessionService->current();
+            $user = $this->userRepository->findByParam($currentUser->id, 'id');
+
             if ($user == null) {
                 throw new ValidationException(['status' => 'User is not found']);
             }

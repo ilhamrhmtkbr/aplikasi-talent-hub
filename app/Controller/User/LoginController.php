@@ -21,9 +21,9 @@ class LoginController
     {
         $connection = Database::getConnection();
         $userRepository = new UserRepository($connection);
-        $this->userService = new UserService($userRepository);
         $this->sessionRepository = new SessionRepository($connection);
         $this->sessionService = new SessionService($this->sessionRepository, $userRepository);
+        $this->userService = new UserService($userRepository, $this->sessionService);
     }
 
     public function show()

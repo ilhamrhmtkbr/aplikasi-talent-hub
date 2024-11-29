@@ -23,7 +23,7 @@ class AuthMiddleware implements Middleware
     public function before(): void
     {
         $user = $this->sessionService->current();
-        $path = isset($_SERVER['PATH_INFO']) ?? '';
+        $path = $_SERVER['PATH_INFO'] ?? '';
 
         if (preg_match("[/login]", $path) || preg_match("[/register]", $path) || preg_match("[/forgot-password]", $path)) {
             if ($user != null) {

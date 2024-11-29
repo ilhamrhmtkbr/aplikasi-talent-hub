@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\Test\User;
 
 use ilhamrhmtkbr\App\Config\Database;
+use ilhamrhmtkbr\App\Domain\User\Session;
 use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
@@ -10,6 +11,7 @@ use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
+use ilhamrhmtkbr\App\Service\User\SessionService;
 use ilhamrhmtkbr\App\Service\User\UserService;
 use PHPUnit\Framework\TestCase;
 
@@ -18,13 +20,15 @@ class ServiceTest extends TestCase
     private UserService $userService;
     private UserRepository $userRepository;
     private SessionRepository $sessionRepository;
+    private SessionService $sessionService;
 
     protected function setUp(): void
     {
         $connection = Database::getConnection();
         $this->userRepository = new UserRepository($connection);
-        $this->userService = new UserService($this->userRepository);
         $this->sessionRepository = new SessionRepository($connection);
+        $this->sessionService = new SessionService($this->sessionRepository, $this->userRepository);
+        $this->userService = new UserService($this->userRepository, $this->sessionService);
 
         $this->userRepository->deleteAll();
         $this->sessionRepository->deleteAll();
@@ -119,6 +123,14 @@ class ServiceTest extends TestCase
         $user->password = 'rahasia';
         $newUser = $this->userRepository->create($user);
 
+        $session = new Session();
+        $session->id = uniqid();
+        $session->user_id = $newUser->id;
+
+        $this->sessionRepository->create($session);
+
+        $_COOKIE[SessionService::$COOKIE_NAME] = $session->id;
+
         $request = new UserProfileUpdateRequest();
         $request->id = $newUser->id;
         $request->email = 'ilham123';
@@ -136,17 +148,6 @@ class ServiceTest extends TestCase
 
         $request = new UserProfileUpdateRequest();
         $request->email = "";
-
-        $this->userService->updateProfile($request);
-    }
-
-    public function test_user_service_update_not_found()
-    {
-        $this->expectException(ValidationException::class);
-
-        $request = new UserProfileUpdateRequest();
-        $request->id = 123;
-        $request->email = "ilham";
 
         $this->userService->updateProfile($request);
     }
