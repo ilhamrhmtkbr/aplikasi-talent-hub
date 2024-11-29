@@ -1,0 +1,34 @@
+.gen-form {
+    padding: var(--l);
+    border-radius: var(--l);
+    background-color: var(--third-bg-color);
+    display: grid;
+    box-sizing: border-box;
+    max-width: 725px;
+    width: 100%;
+}
+
+.gen-form-title {
+    font-size: var(--l);
+    font-family: Medium;
+    margin-bottom: var(--xxx);
+}
+
+.gen-form-wrapper {
+    margin-bottom: var(--xx);
+}
+
+.gen-form-element {
+    display: flex;
+    gap: var(--xs) var(--m);
+    align-items: center;
+}
+
+.gen-form-divider {
+    font-family: Medium;
+}
+
+.gen-form-label {
+    min-width: 120px;
+    font-family: Medium;
+}

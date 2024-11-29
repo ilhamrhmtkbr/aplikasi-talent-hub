@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\DTO\User;
 
-class UserPasswordUpdateRequest
+class UpdatePasswordRequest
 {
     public ?string $id = null;
     public ?string $oldPassword = null;

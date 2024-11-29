@@ -50,6 +50,7 @@
     --radius-l: .575rem;
     --radius-m: .375rem;
     --radius-s: .275rem;
+    --padding-top-to-header: calc((var(--xs) * 5) + var(--xxx));
 }
 
 body.dark-mode {
@@ -99,19 +100,14 @@ body {
     background-color: var(--bg-color);
 }
 
-.super-container {
+main {
     width: 100%;
     max-width: 1920px;
-    padding-left: var(--m);
-    padding-right: var(--m);
     box-sizing: border-box;
-}
-
-main {
     display: grid;
     justify-items: center;
     min-height: 90vh;
-    padding-top: calc((var(--xs) * 5) + var(--xxx));
+    padding-top: var(--padding-top-to-header);
 }
 
 section {

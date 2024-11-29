@@ -3,17 +3,15 @@
 namespace ilhamrhmtkbr\App\Service\User;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\DTO\User\UserRegisterRequest;
-use ilhamrhmtkbr\App\DTO\User\UserRegisterResponse;
+use ilhamrhmtkbr\App\DTO\User\RegisterRequest;
 use ilhamrhmtkbr\App\Domain\User\User;
-use ilhamrhmtkbr\App\DTO\User\UserLoginRequest;
-use ilhamrhmtkbr\App\DTO\User\UserLoginResponse;
-use ilhamrhmtkbr\App\DTO\User\UserPasswordUpdateRequest;
-use ilhamrhmtkbr\App\DTO\User\UserPasswordUpdateResponse;
-use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateRequest;
-use ilhamrhmtkbr\App\DTO\User\UserProfileUpdateResponse;
+use ilhamrhmtkbr\App\DTO\User\GeneralUserResponse;
+use ilhamrhmtkbr\App\DTO\User\LoginRequest;
+use ilhamrhmtkbr\App\DTO\User\UpdateProfileRequest;
+use ilhamrhmtkbr\App\DTO\User\UpdatePasswordRequest;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
+use ilhamrhmtkbr\App\Tool\View;
 
 class UserService
 {
@@ -27,7 +25,7 @@ class UserService
         $this->sessionService = $sessionService;
     }
 
-    public function register(UserRegisterRequest $request): UserRegisterResponse
+    public function register(RegisterRequest $request): GeneralUserResponse
     {
         $this->validateUserRegistrationRequest($request);
 
@@ -44,7 +42,7 @@ class UserService
 
             $this->userRepository->create($user);
 
-            $response = new UserRegisterResponse();
+            $response = new GeneralUserResponse();
             $response->user = $user;
             Database::commitTransaction();
 
@@ -55,7 +53,7 @@ class UserService
         }
     }
 
-    private function validateUserRegistrationRequest(UserRegisterRequest $request)
+    private function validateUserRegistrationRequest(RegisterRequest $request)
     {
         $errors = [];
 
@@ -84,9 +82,9 @@ class UserService
         }
     }
 
-    public function login(UserLoginRequest $request): UserLoginResponse
+    public function login(LoginRequest $request): GeneralUserResponse
     {
-        $this->validateUserLoginRequest($request);
+        $this->validateLoginRequest($request);
 
         $user = $this->userRepository->findByParam($request->email);
         if ($user == null) {
@@ -94,7 +92,7 @@ class UserService
         }
 
         if (password_verify($request->password, $user->password)) {
-            $response = new UserLoginResponse();
+            $response = new GeneralUserResponse();
             $response->user = $user;
             return $response;
         } else {
@@ -102,7 +100,7 @@ class UserService
         }
     }
 
-    private function validateUserLoginRequest(UserLoginRequest $request): void
+    private function validateLoginRequest(LoginRequest $request): void
     {
         $errors = [];
 
@@ -119,9 +117,23 @@ class UserService
         }
     }
 
-    public function updateProfile(UserProfileUpdateRequest $request): UserProfileUpdateResponse
+    public function checkRoleAndRedirectToProfile(?int $roleId = null, User $user, array $errors = null): void
     {
-        $this->validateUserProfileUpdateRequest($request);
+        $roleName = 'Candidate';
+
+        if ($roleId != null) {
+            if ($roleId == 5) {
+                $roleName = 'HR';
+            } else {
+                $roleName = 'Employee';
+            }
+        }
+        View::render("$roleName/Profile", ['title' => 'Profile', 'user' => $user, 'roleName' => $roleName, 'needForm' => true, 'errors' => $errors]);
+    }
+
+    public function updateEmail(UpdateProfileRequest $request): GeneralUserResponse
+    {
+        $this->validateEmailUpdateRequest($request);
 
         try {
             Database::beginTransaction();
@@ -138,7 +150,7 @@ class UserService
 
             Database::commitTransaction();
 
-            $response = new UserProfileUpdateResponse();
+            $response = new GeneralUserResponse();
             $response->user = $user;
             return $response;
         } catch (\Exception $exception) {
@@ -147,7 +159,7 @@ class UserService
         }
     }
 
-    private function validateUserProfileUpdateRequest(UserProfileUpdateRequest $request): void
+    private function validateEmailUpdateRequest(UpdateProfileRequest $request): void
     {
         $errors = [];
 
@@ -160,9 +172,9 @@ class UserService
         }
     }
 
-    public function updatePassword(UserPasswordUpdateRequest $request): UserPasswordUpdateResponse
+    public function updatePassword(UpdatePasswordRequest $request): GeneralUserResponse
     {
-        $this->validateUserPasswordUpdateRequest($request);
+        $this->validatePasswordUpdateRequest($request);
 
         try {
             Database::beginTransaction();
@@ -183,7 +195,7 @@ class UserService
 
             Database::commitTransaction();
 
-            $response = new UserPasswordUpdateResponse();
+            $response = new GeneralUserResponse();
             $response->user = $user;
             return $response;
         } catch (\Exception $exception) {
@@ -192,12 +204,12 @@ class UserService
         }
     }
 
-    private function validateUserPasswordUpdateRequest(UserPasswordUpdateRequest $request)
+    private function validatePasswordUpdateRequest(UpdatePasswordRequest $request)
     {
         $errors = [];
 
         if ($request->oldPassword == null || trim($request->oldPassword) == '') {
-            $errors['oldPassword'] = 'New Password tidak boleh kosong';
+            $errors['oldPassword'] = 'Old Password tidak boleh kosong';
         }
 
         if ($request->newPassword == null || trim($request->newPassword) == '') {

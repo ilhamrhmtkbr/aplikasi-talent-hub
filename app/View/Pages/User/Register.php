@@ -1,4 +1,4 @@
-<form action="/register" method="post" class="user__form__box">
+<form action="/register" method="POST" class="user__form__box">
     <h1 class="section-title user__form_title">Register</h1>
     <?php if (isset($data['error']) && isset($data['error']['status'])) : ?>
         <p class="text-error-msg"><?= $data['error']['status'] ?></p>

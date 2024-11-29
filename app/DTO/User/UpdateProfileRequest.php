@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\DTO\User;
 
-class UserProfileUpdateRequest
+class UpdateProfileRequest
 {
     public int $id;
     public ?string $name;

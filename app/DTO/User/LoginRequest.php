@@ -2,9 +2,8 @@
 
 namespace ilhamrhmtkbr\App\DTO\User;
 
-class UserRegisterRequest
+class LoginRequest
 {
     public ?string $email = null;
     public ?string $password = null;
-    public ?string $passwordConfirm = null;
 }
