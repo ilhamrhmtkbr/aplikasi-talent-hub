@@ -1,13 +1,7 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Tool {
-    function header(string $value)
-    {
-        echo $value;
-    }
-}
-
 namespace ilhamrhmtkbr\Test\User {
+    require_once __DIR__ . '/../helper.php';
 
     use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Controller\User\RegisterController;

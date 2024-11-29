@@ -1,13 +1,8 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Service\User {
-    function setCookie(string $name, string $value)
-    {
-        echo "$name: $value";
-    }
-}
-
 namespace ilhamrhmtkbr\Test\User {
+
+    require_once __DIR__ . '/../helper.php';
 
     use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Domain\User\Session;
