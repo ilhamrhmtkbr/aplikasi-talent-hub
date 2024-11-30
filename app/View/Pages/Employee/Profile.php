@@ -1,4 +1,7 @@
 <section>
-    <h1>Employee</h1>
-    <p><?= $data['user']->email ?></p>
+    <h1>Candidate</h1>
+
+    <?php
+    require_once __DIR__ . '/../../Components/User/ProfileForm.php';
+    ?>
 </section>

@@ -7,11 +7,13 @@ use ilhamrhmtkbr\App\DTO\User\RegisterRequest;
 use ilhamrhmtkbr\App\Domain\User\User;
 use ilhamrhmtkbr\App\DTO\User\GeneralUserResponse;
 use ilhamrhmtkbr\App\DTO\User\LoginRequest;
+use ilhamrhmtkbr\App\DTO\User\UpdateImageRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateProfileRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdatePasswordRequest;
+use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
+use ilhamrhmtkbr\App\Helper\ImageHelper;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
-use ilhamrhmtkbr\App\Tool\View;
 
 class UserService
 {
@@ -33,7 +35,7 @@ class UserService
             Database::beginTransaction();
             $user = $this->userRepository->findByParam($request->email);
             if ($user != null) {
-                throw new ValidationException(['status' => 'User udah ada']);
+                throw new ValidationException(['badge' => 'User udah ada']);
             }
 
             $user = new User();
@@ -88,7 +90,7 @@ class UserService
 
         $user = $this->userRepository->findByParam($request->email);
         if ($user == null) {
-            throw new ValidationException(['status' => 'User tidak ditemukan']);
+            throw new ValidationException(['badge' => 'Email atau Password salah']);
         }
 
         if (password_verify($request->password, $user->password)) {
@@ -96,7 +98,7 @@ class UserService
             $response->user = $user;
             return $response;
         } else {
-            throw new ValidationException(['status' => 'Email atau Password salah']);
+            throw new ValidationException(['badge' => 'Email atau Password salah']);
         }
     }
 
@@ -117,18 +119,46 @@ class UserService
         }
     }
 
-    public function checkRoleAndRedirectToProfile(?int $roleId = null, User $user, array $errors = null): void
+    public function updateImage(UpdateImageRequest $request): ?GeneralUserResponse
     {
-        $roleName = 'Candidate';
+        $this->validateImageUpdateRequest($request);
 
-        if ($roleId != null) {
-            if ($roleId == 5) {
-                $roleName = 'HR';
-            } else {
-                $roleName = 'Employee';
+        try {
+            Database::beginTransaction();
+
+            $currentUser = $this->sessionService->current();
+            $user = $this->userRepository->findByParam($currentUser->id, 'id');
+
+            if ($user == null) {
+                throw new ValidationException(['badge' => 'User is not found']);
             }
+
+            $oldImage = $user->image;
+            $user->image = ImageHelper::uploadCompressedImage($request->file, 'User', 15, true, $oldImage);
+
+            $this->userRepository->update($user);
+
+            Database::commitTransaction();
+
+            $response = new GeneralUserResponse();
+            $response->user = $user;
+            return $response;
+        } catch (\Exception $exception) {
+            Database::rollbackTransaction();
+            throw $exception;
         }
-        View::render("$roleName/Profile", ['title' => 'Profile', 'user' => $user, 'roleName' => $roleName, 'needForm' => true, 'errors' => $errors]);
+    }
+
+    private function validateImageUpdateRequest(UpdateImageRequest $request)
+    {
+        if (!isset($request->file['tmp_name']) || $request->file['error'] !== UPLOAD_ERR_OK) {
+            throw new UploadImageException(['image' => 'No file uploaded or upload error occurred.']);
+        }
+
+        $allowedMimeTypes = ['image/jpeg', 'image/png'];
+        if (!in_array($request->file['type'], $allowedMimeTypes)) {
+            throw new UploadImageException(['image' => 'Only JPEG and PNG images are allowed.']);
+        }
     }
 
     public function updateEmail(UpdateProfileRequest $request): GeneralUserResponse
@@ -142,7 +172,7 @@ class UserService
             $user = $this->userRepository->findByParam($currentUser->id, 'id');
 
             if ($user == null) {
-                throw new ValidationException(['status' => 'User is not found']);
+                throw new ValidationException(['badge' => 'User is not found']);
             }
 
             $user->email = $request->email;
@@ -183,11 +213,11 @@ class UserService
             $user = $this->userRepository->findByParam($currentUser->id, 'id');
 
             if ($user == null) {
-                throw new ValidationException(['status' => 'User is not found']);
+                throw new ValidationException(['badge' => 'User is not found']);
             }
 
             if (!password_verify($request->oldPassword, $user->password)) {
-                throw new ValidationException(['status' => 'Old password is wrong']);
+                throw new ValidationException(['badge' => 'Old password is wrong']);
             }
 
             $user->password = password_hash($request->newPassword, PASSWORD_BCRYPT);

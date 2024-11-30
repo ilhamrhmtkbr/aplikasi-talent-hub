@@ -6,7 +6,6 @@ use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use ilhamrhmtkbr\App\Service\User\SessionService;
-use ilhamrhmtkbr\App\Service\User\UserService;
 use ilhamrhmtkbr\App\Tool\View;
 
 class AuthMiddleware implements Middleware

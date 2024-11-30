@@ -31,6 +31,7 @@ class UserRepository
                                                         name = ? , 
                                                         email = ? , 
                                                         password = ? , 
+                                                        image = ? ,
                                                         phone = ? , 
                                                         position = ? , 
                                                         department_id = ? , 
@@ -45,6 +46,7 @@ class UserRepository
             $user->name ?? null,
             $user->email,
             $user->password,
+            $user->image ?? null,
             $user->phone ?? null,
             $user->position ?? null,
             $user->department_id ?? null,
@@ -63,10 +65,10 @@ class UserRepository
     public function findByParam(string $param, string $findBy = null): ?User
     {
         if ($findBy == 'id') {
-            $statement = $this->connection->prepare("SELECT id, name, email, password, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE id = ?");
+            $statement = $this->connection->prepare("SELECT id, name, email, password, image, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE id = ?");
             $statement->execute([$param]);
         } else {
-            $statement = $this->connection->prepare("SELECT id, name, email, password, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE email = ?");
+            $statement = $this->connection->prepare("SELECT id, name, email, password, image, phone, position, department_id, role_id, hire_date, status, created_at, updated_at FROM employees WHERE email = ?");
             $statement->execute([$param]);
         }
 
@@ -77,6 +79,7 @@ class UserRepository
                 $user->name = $row['name'];
                 $user->email = $row['email'];
                 $user->password = $row['password'];
+                $user->image = $row['image'];
                 $user->phone = $row['phone'];
                 $user->position = $row['position'];
                 $user->department_id = $row['department_id'];

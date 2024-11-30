@@ -1,15 +1,16 @@
 <form action="/register" method="POST" class="user__form__box">
     <h1 class="section-title user__form_title">Register</h1>
-    <?php if (isset($data['error']) && isset($data['error']['status'])) : ?>
-        <p class="text-error-msg"><?= $data['error']['status'] ?></p>
-    <?php endif ?>
+    <?php
+    $badgeName = 'error-register';
+    require __DIR__ . '/../../Components/_alert/BadgeWithClose.php';
+    ?>
     <div class="user__form_element">
         <fieldset>
             <legend>Email</legend>
             <input type="text" name="email" value="<?= $_POST['email'] ?? '' ?>" />
         </fieldset>
-        <?php if (isset($data['error']) && isset($data['error']['email'])) : ?>
-            <p class="text-error-msg"><?= $data['error']['email'] ?></p>
+        <?php if (isset($session['errors']) && $session['errors']['email']) : ?>
+            <p class=" text-error-msg"><?= $session['errors']['email'] ?></p>
         <?php endif ?>
     </div>
     <div class="user__form_element">
@@ -17,8 +18,8 @@
             <legend>Password</legend>
             <input type="text" name="password" />
         </fieldset>
-        <?php if (isset($data['error']) && isset($data['error']['password'])) : ?>
-            <p class="text-error-msg"><?= $data['error']['password'] ?></p>
+        <?php if (isset($session['errors']) && $session['errors']['password']) : ?>
+            <p class=" text-error-msg"><?= $session['errors']['password'] ?></p>
         <?php endif ?>
     </div>
     <div class="user__form_element">
@@ -26,8 +27,8 @@
             <legend>Password Confirm</legend>
             <input type="text" name="passwordConfirm" />
         </fieldset>
-        <?php if (isset($data['error']) && isset($data['error']['passwordConfirm'])) : ?>
-            <p class="text-error-msg"><?= $data['error']['passwordConfirm'] ?></p>
+        <?php if (isset($session['errors']) && $session['errors']['passwordConfirm']) : ?>
+            <p class=" text-error-msg"><?= $session['errors']['passwordConfirm'] ?></p>
         <?php endif ?>
     </div>
     <button type="submit" class="button bg-primary user__form__button">Login</button>

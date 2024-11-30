@@ -8,6 +8,33 @@
     width: 100%;
 }
 
+.gen-form-image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m) var(--xxxx);
+    margin-bottom: var(--l);
+}
+
+.gen-form-old-img,
+.gen-form-new-img {
+    max-width: 212px;
+    max-width: 212px;
+    border: var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--second-bg);
+    box-sizing: border-box;
+    object-fit: cover;
+}
+
+.gen-form-image-wrapper {
+    display: grid;
+    row-gap: 2px;
+}
+
+.gen-form-image-wrapper.new {
+    display: none;
+}
+
 .gen-form-title {
     font-size: var(--l);
     font-family: Medium;

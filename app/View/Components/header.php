@@ -1,6 +1,5 @@
 <?php
 $path = $_SERVER['PATH_INFO'] ?? '/';
-$roleName = $data['roleName'] ?? false;
 ?>
 
 <!DOCTYPE html>
@@ -13,13 +12,13 @@ $roleName = $data['roleName'] ?? false;
     <?php if (preg_match("[/login]", $path) || str_contains("/register", $path)) : ?>
         <link rel="stylesheet" href="/assets/css/User/_form.css?v=<?= time() ?>" />
     <?php endif ?>
-    <?php if ($roleName) : ?>
+    <?php if (isset($roleName)) : ?>
         <link rel="stylesheet" href="/assets/css/User/_sidebar-menu.css?v=<?= time() ?>" />
     <?php endif ?>
-    <?php if (isset($data['needForm']) && $data['needForm']) : ?>
+    <?php if ($isNeedDefaultForm) : ?>
         <link rel="stylesheet" href="/assets/css/_gen-form-for-action-on-all-user.css?v=<?= time() ?>" />
     <?php endif ?>
-    <title><?= $data['title'] ?></title>
+    <title><?= $pageTitle ?></title>
 </head>
 
 <body>
@@ -30,6 +29,6 @@ $roleName = $data['roleName'] ?? false;
         </form>
     </header>
     <main>
-        <?php if ($roleName) {
+        <?php if (isset($roleName)) {
             require_once __DIR__ . "/$roleName/SidebarMenu.php";
         } ?>

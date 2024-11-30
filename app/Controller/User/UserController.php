@@ -7,7 +7,11 @@ use ilhamrhmtkbr\App\DTO\User\LoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdatePasswordRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateProfileRequest;
 use ilhamrhmtkbr\App\DTO\User\RegisterRequest;
+use ilhamrhmtkbr\App\DTO\User\UpdateImageRequest;
+use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
+use ilhamrhmtkbr\App\Helper\BadgeWithCloseHelper;
+use ilhamrhmtkbr\App\Helper\RoleHelper;
 use ilhamrhmtkbr\App\Repository\User\SessionRepository;
 use ilhamrhmtkbr\App\Repository\User\UserRepository;
 use ilhamrhmtkbr\App\Service\User\SessionService;
@@ -30,9 +34,7 @@ class UserController
 
     public function viewRegister()
     {
-        View::render('User/Register', [
-            'title' => 'Register'
-        ]);
+        View::render('User/Register', pageTitle: 'Register', isNeedSessionFlash: true);
     }
 
     public function postRegister()
@@ -46,18 +48,15 @@ class UserController
             $this->userService->register($request);
             View::redirect('/login');
         } catch (ValidationException $exception) {
-            View::render('User/Register', [
-                'title' => 'Register',
-                'error' => $exception->getErrors()
-            ]);
+            $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-register');
+            $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
+            View::redirect('/register')->withSessionFlash($sessionFlash);
         }
     }
 
     public function viewLogin()
     {
-        View::render('User/Login', [
-            'title' => 'Login'
-        ]);
+        View::render('User/Login', pageTitle: 'Login', isNeedSessionFlash: true);
     }
 
     public function postLogin()
@@ -71,10 +70,9 @@ class UserController
             $this->sessionService->create($response->user->id);
             View::redirect('/profile');
         } catch (ValidationException $exception) {
-            View::render('User/Login', [
-                'title' => 'Login',
-                'error' => $exception->getErrors()
-            ]);
+            $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-login');
+            $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
+            View::redirect('/login')->withSessionFlash($sessionFlash);
         }
     }
 
@@ -87,21 +85,37 @@ class UserController
     public function viewProfile()
     {
         $user = $this->sessionService->current();
-        $this->userService->checkRoleAndRedirectToProfile($user->role_id, $user);
+
+        View::render(RoleHelper::getRoleName($user->role_id) . '/Profile', $user, 'Profile', true, true, true);
+    }
+
+    public function updateImage()
+    {
+        $request = new UpdateImageRequest();
+        $request->file = $_FILES['image'];
+
+        try {
+            $this->userService->updateImage($request);
+            $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update image success', 'success-update-image');
+            $sessionFlash = ['badge' => $successAlert];
+            View::redirect('/profile')->withSessionFlash($sessionFlash);
+        } catch (UploadImageException $exception) {
+            View::redirect('/profile')->withSessionFlash(['errors' => $exception->getErrors()]);
+        }
     }
 
     public function updateEmail()
     {
         $request = new UpdateProfileRequest();
         $request->email = $_POST['email'];
-        $user = $this->sessionService->current();
 
         try {
             $this->userService->updateEmail($request);
-            $user = $this->sessionService->current();
-            $this->userService->checkRoleAndRedirectToProfile($user->role_id, $user);
+            $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update image success', 'success-update-email');
+            $sessionFlash = ['badge' => $successAlert];
+            View::redirect('/profile')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {
-            $this->userService->checkRoleAndRedirectToProfile($user->role_id, $user, $exception->getErrors());
+            View::redirect('/profile')->withSessionFlash(['errors' => $exception->getErrors()]);
         }
     }
 
@@ -110,13 +124,16 @@ class UserController
         $request = new UpdatePasswordRequest();
         $request->oldPassword = $_POST['oldPassword'];
         $request->newPassword = $_POST['newPassword'];
-        $user = $this->sessionService->current();
 
         try {
             $this->userService->updatePassword($request);
-            $this->userService->checkRoleAndRedirectToProfile($user->role_id, $user);
+            $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update image success', 'success-update-password');
+            $sessionFlash = ['badge' => $successAlert];
+            View::redirect('/profile')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {
-            $this->userService->checkRoleAndRedirectToProfile($user->role_id, $user, $exception->getErrors());
+            $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-update-password');
+            $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
+            View::redirect('/profile')->withSessionFlash($sessionFlash);
         }
     }
 }

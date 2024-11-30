@@ -8,6 +8,7 @@ class User
     public ?string $name;
     public string $email;
     public string $password;
+    public ?string $image;
     public ?string $phone;
     public ?string $position;
     public ?int $department_id;

@@ -2,20 +2,53 @@
 
 namespace ilhamrhmtkbr\App\Tool;
 
+use ilhamrhmtkbr\App\Domain\User\User;
+use ilhamrhmtkbr\App\Helper\RoleHelper;
+use ilhamrhmtkbr\App\Helper\SessionHelper;
+
 class View
 {
-    public static function render(string $view, array $data)
-    {
+    public static function render(
+        string $view = 'HomepageApp',
+        User $user = null,
+        string $pageTitle = 'Talent Hub',
+        bool $isNeedDefaultForm = false,
+        bool $isNeedInputImage = false,
+        bool $isNeedSessionFlash = false
+    ) {
+        if ($user) {
+            $roleName = RoleHelper::getRoleName($user->role_id);
+        }
+
+        if ($isNeedSessionFlash) {
+            $session = SessionHelper::getSessionData();
+        }
+
         require __DIR__ . '/../View/Components/header.php';
         require __DIR__ . '/../View/Pages/' . $view . '.php';
         require __DIR__ . '/../View/Components/footer.php';
+
+        SessionHelper::destroySessionData();
     }
 
-    public static function redirect(string $location)
+    public static function redirect(string $location): self
     {
         header('Location: ' . $location);
-        if (getenv('mode') != 'test') {
-            exit();
+        return new self();
+    }
+
+    public function withSessionFlash(array $data): self
+    {
+        if ($data['badge'] == null) {
+            unset($data['badge']);
         }
+
+        if (array_key_exists('badge', $data['errors'])) {
+            unset($data['errors']);
+        }
+
+        SessionHelper::setSessionData($data);
+
+        return $this;
     }
 }
