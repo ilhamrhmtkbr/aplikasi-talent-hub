@@ -854,6 +854,96 @@ input:disabled {
 
 /* swiper */
 
+/* sidebar */
+.sidebar-menu {
+    padding-top: 0px;
+    width: 212px;
+    box-sizing: border-box;
+    position: fixed;
+    left: 0px;
+    top: var(--padding-top-to-header);
+    border-right: 1px solid var(--border-color);
+    padding-bottom: var(--m);
+}
+
+.sidebar-menu.active {
+    width: 50px;
+}
+
+.sidebar-menu.active p {
+    display: none;
+}
+
+.sidebar-menu.active .sidebar-menu-svg,
+.sidebar-menu.active .sidebar-menu-button-svg {
+    margin-left: 0px;
+}
+
+.sidebar-menu.active .sidebar-menu-item {
+    justify-content: center;
+}
+
+.sidebar-menu-button {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--s);
+    justify-content: center;
+}
+
+.sidebar-menu-button-svg {
+    max-width: var(--m);
+    max-height: var(--m);
+    margin-left: var(--m);
+    fill: var(--link-color);
+}
+
+.sidebar-menu-title {
+    font-family: Medium;
+    font-size: var(--s);
+    padding-left: var(--m);
+}
+
+.sidebar-menu-element {
+    display: grid;
+}
+
+.sidebar-menu-item {
+    display: flex;
+    column-gap: var(--m);
+    row-gap: var(--xxs);
+    padding: var(--xs);
+    fill: var(--link-color);
+    color: var(--link-color);
+}
+
+.sidebar-menu-svg {
+    max-width: var(--l);
+    max-height: var(--l);
+    margin-left: var(--m);
+}
+
+.sidebar-menu-item:hover,
+.sidebar-menu-item.active {
+    background-color: var(--transblue-color);
+    color: var(--blue-color);
+    fill: var(--blue-color);
+
+}
+
+.sidebar-menu.active+section {
+    padding-left: calc(50px + var(--m));
+}
+
+.sidebar-menu+section {
+    padding-left: calc(253px + var(--m));
+}
+
+.sidebar-menu+section:nth-of-type(1) {
+    padding-top: 0px;
+}
+
+/* sidebar */
+
 /* loading */
 .loading-spinner {
     border: 4px solid transparent;
@@ -919,6 +1009,81 @@ input:disabled {
         display: block;
     }
 
+    .sidebar-menu {
+        padding-top: 0px;
+        width: 100%;
+        box-sizing: border-box;
+        position: fixed;
+        left: 0px;
+        right: 0px;
+        bottom: -212px;
+        top: unset;
+        border-right: unset;
+        transition: .3s;
+        padding-bottom: unset;
+    }
+
+    .sidebar-menu.active {
+        bottom: 0px;
+        background-color: var(--bg-color);
+        border-top: var(--border);
+    }
+
+    .sidebar-menu-button {
+        position: fixed;
+        text-align: center;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 0px;
+        background-color: var(--bg-color);
+        box-shadow: var(--box-shadow);
+        justify-content: center;
+        padding: var(--xs) var(--m);
+        border-radius: var(--radius-s);
+    }
+
+    .sidebar-menu-element {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .sidebar-menu.active .sidebar-menu-button {
+        position: static;
+        width: 100%;
+        left: unset;
+        transform: unset;
+        bottom: unset;
+        background-color: unset;
+        box-shadow: unset;
+        padding: unset;
+        border-radius: unset;
+        padding-top: var(--m);
+    }
+
+    .sidebar-menu.active {
+        width: 100%;
+    }
+
+    .sidebar-menu.active p {
+        display: block;
+    }
+
+    .sidebar-menu.active .sidebar-menu-button-svg {
+        margin-left: var(--m);
+    }
+
+    .sidebar-menu.active .sidebar-menu-svg {
+        margin-left: 0px;
+    }
+
+    .sidebar-menu.active .sidebar-menu-item {
+        justify-content: center;
+    }
+
+    .sidebar-menu+section,
+    .sidebar-menu.active+section {
+        padding-left: var(--m);
+    }
+
     nav {
         flex-direction: column;
         position: fixed;
@@ -955,6 +1120,10 @@ input:disabled {
         font-size: var(--xx);
     }
 
+    .sidebar-menu-element {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
     form .text-danger {
         max-width: 325px;
     }
@@ -973,5 +1142,10 @@ input:disabled {
 
     form .text-danger {
         max-width: 70vw;
+    }
+
+    .sidebar-menu-item {
+        flex-direction: column;
+        align-items: center;
     }
 }

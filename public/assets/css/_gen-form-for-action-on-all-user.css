@@ -1,5 +1,5 @@
 .gen-form {
-    padding: var(--l);
+    padding: var(--x);
     border-radius: var(--l);
     background-color: var(--third-bg-color);
     display: grid;

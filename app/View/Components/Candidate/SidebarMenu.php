@@ -1,14 +1,19 @@
-<div class="user-sidebar-menu">
-    <p class="user-sidebar-menu-title">Menu</p>
-    <div class="user-sidebar-menu-element">
-        <a href="/profile" class="user-sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
-            <svg class="user-sidebar-menu-svg">
+<div class="sidebar-menu">
+    <div class="sidebar-menu-button" onclick="this.parentElement.classList.toggle('active')">
+        <p class="sidebar-menu-title">Menu</p>
+        <svg class="sidebar-menu-button-svg">
+            <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#click"></use>
+        </svg>
+    </div>
+    <div class="sidebar-menu-element">
+        <a href="/profile" class="sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
+            <svg class="sidebar-menu-svg">
                 <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
             </svg>
             <p>Profile</p>
         </a>
-        <a href="" class="user-sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
-            <svg class="user-sidebar-menu-svg">
+        <a href="" class="sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
+            <svg class="sidebar-menu-svg">
                 <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
             </svg>
             <p>Profile</p>
