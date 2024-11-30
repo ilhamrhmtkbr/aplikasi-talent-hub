@@ -8,6 +8,7 @@ use ilhamrhmtkbr\App\DTO\User\UpdatePasswordRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateProfileRequest;
 use ilhamrhmtkbr\App\DTO\User\RegisterRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateImageRequest;
+use ilhamrhmtkbr\App\DTO\User\UpdatePhoneRequest;
 use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Helper\BadgeWithCloseHelper;
@@ -127,11 +128,28 @@ class UserController
 
         try {
             $this->userService->updatePassword($request);
-            $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update image success', 'success-update-password');
+            $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update password success', 'success-update-password');
             $sessionFlash = ['badge' => $successAlert];
             View::redirect('/profile')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {
             $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-update-password');
+            $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
+            View::redirect('/profile')->withSessionFlash($sessionFlash);
+        }
+    }
+
+    public function updatePhone()
+    {
+        $request = new UpdatePhoneRequest();
+        $request->phone = $_POST['phone'];
+
+        try {
+            $this->userService->updatePhone($request);
+            $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update phone number success', 'success-update-phone');
+            $sessionFlash = ['badge' => $successAlert];
+            View::redirect('/profile')->withSessionFlash($sessionFlash);
+        } catch (ValidationException $exception) {
+            $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-update-phone');
             $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
             View::redirect('/profile')->withSessionFlash($sessionFlash);
         }

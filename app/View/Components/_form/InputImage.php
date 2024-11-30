@@ -20,7 +20,7 @@ use ilhamrhmtkbr\App\Helper\StringHelper;
         <div class="gen-form-divider">:</div>
         <input type="file" name="<?= $name ?>" id="imageInput" />
     </div>
-    <?php if (isset($session['errors']) && $session['errors'][$name]) : ?>
+    <?php if (isset($session['errors']) && isset($session['errors'][$name])) : ?>
         <p class=" text-error-msg"><?= $session['errors'][$name] ?></p>
     <?php endif ?>
 </div>

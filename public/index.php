@@ -18,5 +18,6 @@ Router::add('GET', '/profile', UserController::class, 'viewProfile', [AuthMiddle
 Router::add('POST', '/profile-update-image', UserController::class, 'updateImage', [AuthMiddleware::class]);
 Router::add('POST', '/profile-update-email', UserController::class, 'updateEmail', [AuthMiddleware::class]);
 Router::add('POST', '/profile-update-password', UserController::class, 'updatePassword', [AuthMiddleware::class]);
+Router::add('POST', '/profile-update-phone', UserController::class, 'updatePhone', [AuthMiddleware::class]);
 
 Router::run();

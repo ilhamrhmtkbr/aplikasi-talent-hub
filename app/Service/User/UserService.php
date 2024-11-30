@@ -10,6 +10,7 @@ use ilhamrhmtkbr\App\DTO\User\LoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateImageRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateProfileRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdatePasswordRequest;
+use ilhamrhmtkbr\App\DTO\User\UpdatePhoneRequest;
 use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Helper\ImageHelper;
@@ -244,6 +245,47 @@ class UserService
 
         if ($request->newPassword == null || trim($request->newPassword) == '') {
             $errors['newPassword'] = 'New Password tidak boleh kosong';
+        }
+
+        if (!empty($errors)) {
+            throw new ValidationException($errors);
+        }
+    }
+
+    public function updatePhone(UpdatePhoneRequest $request): GeneralUserResponse
+    {
+        $this->validatePhoneUpdateRequest($request);
+
+        try {
+            Database::beginTransaction();
+
+            $currentUser = $this->sessionService->current();
+            $user = $this->userRepository->findByParam($currentUser->id, 'id');
+
+            if ($user == null) {
+                throw new ValidationException(['badge' => 'User is not found']);
+            }
+
+            $user->phone = $request->phone;
+            $this->userRepository->update($user);
+
+            Database::commitTransaction();
+
+            $response = new GeneralUserResponse();
+            $response->user = $user;
+            return $response;
+        } catch (\Exception $exception) {
+            Database::rollbackTransaction();
+            throw $exception;
+        }
+    }
+
+    private function validatePhoneUpdateRequest(UpdatePhoneRequest $request)
+    {
+        $errors = [];
+
+        if ($request->phone == null || trim($request->phone) == '') {
+            $errors['phone'] = 'Phone Number tidak boleh kosong';
         }
 
         if (!empty($errors)) {
