@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\Tool;
 
-use ilhamrhmtkbr\App\Domain\User\User;
+use ilhamrhmtkbr\App\Domain\User;
 use ilhamrhmtkbr\App\Helper\RoleHelper;
 use ilhamrhmtkbr\App\Helper\SessionHelper;
 
@@ -14,7 +14,8 @@ class View
         string $pageTitle = 'Talent Hub',
         bool $isNeedDefaultForm = false,
         bool $isNeedInputImage = false,
-        bool $isNeedSessionFlash = false
+        bool $isNeedSessionFlash = false,
+        array $data = null
     ) {
         if ($user) {
             $roleName = RoleHelper::getRoleName($user->role_id);

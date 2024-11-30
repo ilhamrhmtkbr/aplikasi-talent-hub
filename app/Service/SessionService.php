@@ -1,11 +1,11 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Service\User;
+namespace ilhamrhmtkbr\App\Service;
 
-use ilhamrhmtkbr\App\Domain\User\Session;
-use ilhamrhmtkbr\App\Domain\User\User;
-use ilhamrhmtkbr\App\Repository\User\SessionRepository;
-use ilhamrhmtkbr\App\Repository\User\UserRepository;
+use ilhamrhmtkbr\App\Domain\Session;
+use ilhamrhmtkbr\App\Domain\User;
+use ilhamrhmtkbr\App\Repository\SessionRepository;
+use ilhamrhmtkbr\App\Repository\UserRepository;
 
 class SessionService
 {

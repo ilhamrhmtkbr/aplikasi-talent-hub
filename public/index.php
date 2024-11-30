@@ -2,7 +2,8 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use ilhamrhmtkbr\App\Controller\User\UserController;
+use ilhamrhmtkbr\App\Controller\CandidateController;
+use ilhamrhmtkbr\App\Controller\UserController;
 use ilhamrhmtkbr\App\Middleware\AuthMiddleware;
 use ilhamrhmtkbr\App\Tool\Router;
 
@@ -19,5 +20,7 @@ Router::add('POST', '/user/profile-update-image', UserController::class, 'update
 Router::add('POST', '/user/profile-update-email', UserController::class, 'updateEmail', [AuthMiddleware::class]);
 Router::add('POST', '/user/profile-update-password', UserController::class, 'updatePassword', [AuthMiddleware::class]);
 Router::add('POST', '/user/profile-update-phone', UserController::class, 'updatePhone', [AuthMiddleware::class]);
+
+Router::add('GET', '/candidate/jobs', CandidateController::class, 'viewJobs', [AuthMiddleware::class]);
 
 Router::run();

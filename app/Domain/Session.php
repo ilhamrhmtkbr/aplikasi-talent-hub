@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Domain\User;
+namespace ilhamrhmtkbr\App\Domain;
 
 class Session
 {

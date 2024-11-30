@@ -1,8 +1,8 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Repository\User;
+namespace ilhamrhmtkbr\App\Repository;
 
-use ilhamrhmtkbr\App\Domain\User\User;
+use ilhamrhmtkbr\App\Domain\User;
 
 class UserRepository
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Service\User;
+namespace ilhamrhmtkbr\App\Service;
 
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\DTO\User\RegisterRequest;
-use ilhamrhmtkbr\App\Domain\User\User;
+use ilhamrhmtkbr\App\Domain\User;
 use ilhamrhmtkbr\App\DTO\User\GeneralUserResponse;
 use ilhamrhmtkbr\App\DTO\User\LoginRequest;
 use ilhamrhmtkbr\App\DTO\User\UpdateImageRequest;
@@ -14,7 +14,7 @@ use ilhamrhmtkbr\App\DTO\User\UpdatePhoneRequest;
 use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Helper\ImageHelper;
-use ilhamrhmtkbr\App\Repository\User\UserRepository;
+use ilhamrhmtkbr\App\Repository\UserRepository;
 
 class UserService
 {

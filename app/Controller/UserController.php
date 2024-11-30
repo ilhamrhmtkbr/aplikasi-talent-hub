@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Controller\User;
+namespace ilhamrhmtkbr\App\Controller;
 
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\DTO\User\LoginRequest;
@@ -13,10 +13,10 @@ use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Helper\BadgeWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\RoleHelper;
-use ilhamrhmtkbr\App\Repository\User\SessionRepository;
-use ilhamrhmtkbr\App\Repository\User\UserRepository;
-use ilhamrhmtkbr\App\Service\User\SessionService;
-use ilhamrhmtkbr\App\Service\User\UserService;
+use ilhamrhmtkbr\App\Repository\SessionRepository;
+use ilhamrhmtkbr\App\Repository\UserRepository;
+use ilhamrhmtkbr\App\Service\SessionService;
+use ilhamrhmtkbr\App\Service\UserService;
 use ilhamrhmtkbr\App\Tool\View;
 
 class UserController
