@@ -1,4 +1,4 @@
-<form action="/profile-update-image" method="POST" class="gen-form" enctype="multipart/form-data" accept="image/*">
+<form action="/user/profile-update-image" method="POST" class="gen-form" enctype="multipart/form-data" accept="image/*">
     <p class="gen-form-title">Update Image</p>
 
     <?php
@@ -13,7 +13,7 @@
     <button style="place-self:center" type="submit" class="button bg-primary">Submit</button>
 </form>
 
-<form action="/profile-update-email" method="POST" class="gen-form">
+<form action="/user/profile-update-email" method="POST" class="gen-form">
     <p class="gen-form-title">Update Email</p>
     <?php
     $badgeName = 'success-update-email';
@@ -28,7 +28,7 @@
     <button style="place-self:center" type="submit" class="button bg-primary">Submit</button>
 </form>
 
-<form action="/profile-update-password" method="POST" class="gen-form">
+<form action="/user/profile-update-password" method="POST" class="gen-form">
     <p class="gen-form-title">Update Password</p>
     <?php
     $badgeName = 'success-update-password';
@@ -49,7 +49,7 @@
     <button style="place-self:center" type="submit" class="button bg-primary">Submit</button>
 </form>
 
-<form action="/profile-update-phone" method="POST" class="gen-form">
+<form action="/user/profile-update-phone" method="POST" class="gen-form">
     <p class="gen-form-title">Update phone</p>
     <?php
     $badgeName = 'success-update-phone';

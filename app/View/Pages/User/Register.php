@@ -1,4 +1,4 @@
-<form action="/register" method="POST" class="user__form__box">
+<form action="/user/register" method="POST" class="user__form__box">
     <h1 class="section-title user__form_title">Register</h1>
     <?php
     $badgeName = 'error-register';

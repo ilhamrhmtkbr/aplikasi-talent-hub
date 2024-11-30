@@ -21,7 +21,7 @@ $path = $_SERVER['PATH_INFO'] ?? '/';
 <body>
     <header>
         <p>Talent Hub</p>
-        <form action="/logout" method="post">
+        <form action="/user/logout" method="post">
             <button type="submit">Logout</button>
         </form>
     </header>
