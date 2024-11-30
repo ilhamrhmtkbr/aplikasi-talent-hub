@@ -6,13 +6,13 @@
         </svg>
     </div>
     <div class="sidebar-menu-element">
-        <a href="/user/profile" class="sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
+        <a href="/user/profile" data-tooltip="Profile" class="sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
                 <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
             </svg>
             <p>Profile</p>
         </a>
-        <a href="/candidate/jobs" class="sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
+        <a href="/candidate/jobs" data-tooltip="Profile" class="sidebar-menu-item <?= $path == '/profile' ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
                 <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
             </svg>

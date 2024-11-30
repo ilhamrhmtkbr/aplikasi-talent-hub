@@ -69,25 +69,25 @@ class UserController
         try {
             $response = $this->userService->login($request);
             $this->sessionService->create($response->user->id);
-            View::redirect('/profile');
+            View::redirect('/user/profile');
         } catch (ValidationException $exception) {
             $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-login');
             $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
-            View::redirect('/login')->withSessionFlash($sessionFlash);
+            View::redirect('/user/login')->withSessionFlash($sessionFlash);
         }
     }
 
     public function doLogout()
     {
         $this->sessionService->destroy();
-        View::redirect('/login');
+        View::redirect('/user/login');
     }
 
     public function viewProfile()
     {
         $user = $this->sessionService->current();
 
-        View::render(RoleHelper::getRoleName($user->role_id) . '/Profile', $user, 'Profile', true, true, true);
+        View::render(RoleHelper::getRoleName($user->role_id) . '/Profile', $user, 'Profile', true, true, isNeedJsScriptForInputImage: true);
     }
 
     public function updateImage()
@@ -99,9 +99,9 @@ class UserController
             $this->userService->updateImage($request);
             $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update image success', 'success-update-image');
             $sessionFlash = ['badge' => $successAlert];
-            View::redirect('/profile')->withSessionFlash($sessionFlash);
+            View::redirect('/user/profile')->withSessionFlash($sessionFlash);
         } catch (UploadImageException $exception) {
-            View::redirect('/profile')->withSessionFlash(['errors' => $exception->getErrors()]);
+            View::redirect('/user/profile')->withSessionFlash(['errors' => $exception->getErrors()]);
         }
     }
 
@@ -114,9 +114,9 @@ class UserController
             $this->userService->updateEmail($request);
             $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update image success', 'success-update-email');
             $sessionFlash = ['badge' => $successAlert];
-            View::redirect('/profile')->withSessionFlash($sessionFlash);
+            View::withSessionFlash($sessionFlash)->redirect('/user/profile');
         } catch (ValidationException $exception) {
-            View::redirect('/profile')->withSessionFlash(['errors' => $exception->getErrors()]);
+            View::redirect('/user/profile')->withSessionFlash(['errors' => $exception->getErrors()]);
         }
     }
 
@@ -130,11 +130,11 @@ class UserController
             $this->userService->updatePassword($request);
             $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update password success', 'success-update-password');
             $sessionFlash = ['badge' => $successAlert];
-            View::redirect('/profile')->withSessionFlash($sessionFlash);
+            View::withSessionFlash($sessionFlash)->redirect('/user/profile');
         } catch (ValidationException $exception) {
             $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-update-password');
             $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
-            View::redirect('/profile')->withSessionFlash($sessionFlash);
+            View::redirect('/user/profile')->withSessionFlash($sessionFlash);
         }
     }
 
@@ -147,11 +147,11 @@ class UserController
             $this->userService->updatePhone($request);
             $successAlert = BadgeWithCloseHelper::setBadgeData('success', 'Update phone number success', 'success-update-phone');
             $sessionFlash = ['badge' => $successAlert];
-            View::redirect('/profile')->withSessionFlash($sessionFlash);
+            View::withSessionFlash($sessionFlash)->redirect('/user/profile');
         } catch (ValidationException $exception) {
             $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-update-phone');
             $sessionFlash = ['badge' => $errorData, 'errors' => $exception->getErrors()];
-            View::redirect('/profile')->withSessionFlash($sessionFlash);
+            View::redirect('/user/profile')->withSessionFlash($sessionFlash);
         }
     }
 }

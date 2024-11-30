@@ -1,0 +1,63 @@
+.filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--m);
+}
+
+.filter-data-by-search {
+    display: flex;
+    gap: var(--m);
+    align-items: center;
+}
+
+.filter-data-by-list,
+.filter-data-by-list-item-button {
+    width: 100%;
+    max-width: 325px;
+    cursor: pointer;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: var(--border);
+    padding: var(--s);
+    box-sizing: border-box;
+    height: max-content;
+    border-radius: var(--radius-s);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--link-color);
+    text-transform: capitalize;
+}
+
+.filter-data-by-list:hover,
+.filter-data-by-list-item-button:hover {
+    color: var(--blue-color);
+}
+
+.filter-data-by-list-svg {
+    max-width: var(--m);
+    max-height: var(--m);
+    fill: var(--link-color);
+}
+
+.filter-data-by-list:hover .filter-data-by-list-svg {
+    fill: var(--blue-color);
+
+}
+
+.filter-data-by-list-modal {
+    display: none;
+}
+
+.filter-data-by-list-modal.active {
+    display: grid;
+}
+
+.filter-data-by-list-close {
+    cursor: pointer;
+}
+
+.filter-data-by-list-close:hover {
+    text-decoration: underline;
+}

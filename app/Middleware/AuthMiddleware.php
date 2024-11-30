@@ -3,9 +3,9 @@
 namespace ilhamrhmtkbr\App\Middleware;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\Repository\User\SessionRepository;
-use ilhamrhmtkbr\App\Repository\User\UserRepository;
-use ilhamrhmtkbr\App\Service\User\SessionService;
+use ilhamrhmtkbr\App\Repository\SessionRepository;
+use ilhamrhmtkbr\App\Repository\UserRepository;
+use ilhamrhmtkbr\App\Service\SessionService;
 use ilhamrhmtkbr\App\Tool\View;
 
 class AuthMiddleware implements Middleware
@@ -27,7 +27,7 @@ class AuthMiddleware implements Middleware
 
         if (preg_match("[/login]", $path) || preg_match("[/register]", $path) || preg_match("[/forgot-password]", $path)) {
             if ($user != null) {
-                View::redirect('/profile');
+                View::redirect('/user/profile');
             }
         } else {
             if ($user == null) {

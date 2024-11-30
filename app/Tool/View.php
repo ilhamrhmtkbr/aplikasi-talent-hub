@@ -12,10 +12,12 @@ class View
         string $view = 'HomepageApp',
         User $user = null,
         string $pageTitle = 'Talent Hub',
-        bool $isNeedDefaultForm = false,
-        bool $isNeedInputImage = false,
         bool $isNeedSessionFlash = false,
-        array $data = null
+        bool $isNeedCssFileForDefaultForm = false,
+        bool $isNeedCssJsFileForFilterData = false,
+        bool $isNeedJsScriptForInputImage = false,
+        array $data = null,
+        string $cssFile = null
     ) {
         if ($user) {
             $roleName = RoleHelper::getRoleName($user->role_id);
@@ -38,18 +40,20 @@ class View
         return new self();
     }
 
-    public function withSessionFlash(array $data): self
+    public static function withSessionFlash(array $data): self
     {
         if ($data['badge'] == null) {
             unset($data['badge']);
         }
 
-        if (array_key_exists('badge', $data['errors'])) {
-            unset($data['errors']);
+        if (isset($data['errors'])) {
+            if (array_key_exists('badge', $data['errors'])) {
+                unset($data['errors']);
+            }
         }
 
         SessionHelper::setSessionData($data);
 
-        return $this;
+        return new self();
     }
 }

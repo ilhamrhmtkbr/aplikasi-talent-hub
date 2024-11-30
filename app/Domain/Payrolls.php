@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Domain\HR;
+namespace ilhamrhmtkbr\App\Domain;
 
 class Payrolls
 {

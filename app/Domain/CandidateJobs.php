@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Domain\Candidate;
+namespace ilhamrhmtkbr\App\Domain;
 
 class CandidateJobs
 {

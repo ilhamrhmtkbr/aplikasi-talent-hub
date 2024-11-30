@@ -1,0 +1,65 @@
+.job-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--l);
+}
+
+.job-card {
+    box-shadow: var(--box-shadow);
+    padding: var(--l);
+    border-radius: var(--radius-m);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: max-content 1fr;
+}
+
+.job-card-title {
+    font-size: var(--l);
+    font-family: Bold;
+}
+
+.job-card-box {
+    margin-top: var(--s);
+    margin-bottom: var(--s);
+    mask-border: var(--s);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--m) var(--m);
+}
+
+.job-card-status {
+    text-transform: capitalize;
+}
+
+.job-card-status,
+.job-card-updated-at {
+    font-size: var(--s);
+    color: var(--link-color);
+}
+
+.job-card-apply {
+    color: var(--blue-color);
+    background-color: var(--bg-color);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+}
+
+.job-card-apply:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 800px) {
+    .job-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 325px) {
+    .job-container {
+        grid-template-columns: 1fr;
+    }
+}

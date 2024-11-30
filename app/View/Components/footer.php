@@ -2,7 +2,7 @@
 <footer>
     <p>footer</p>
 </footer>
-<?php if ($isNeedInputImage) : ?>
+<?php if ($isNeedJsScriptForInputImage) : ?>
     <script>
         const imageInputs = document.querySelectorAll('#imageInput');
         const imagePreviews = document.querySelectorAll('#imagePreview');
@@ -25,6 +25,25 @@
                 }
             });
         });
+    </script>
+<?php endif ?>
+<?php if ($isNeedCssJsFileForFilterData) : ?>
+    <script>
+        const filterDataByList = document.querySelectorAll('.filter-data-by-list');
+        const filterDataByListModal = document.querySelectorAll('.filter-data-by-list-modal');
+        const filterDataByListClose = document.querySelectorAll('.filter-data-by-list-close');
+
+        filterDataByList.forEach((filter, index) => {
+            filter.addEventListener('click', function() {
+                filterDataByListModal[index].classList.add('active')
+            });
+        });
+
+        filterDataByListClose.forEach((close, index) => {
+            close.addEventListener('click', function() {
+                filterDataByListModal[index].classList.remove('active')
+            })
+        })
     </script>
 <?php endif ?>
 </body>

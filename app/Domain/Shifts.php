@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Domain\Employee;
+namespace ilhamrhmtkbr\App\Domain;
 
 class Shifts
 {

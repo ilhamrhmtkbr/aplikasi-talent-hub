@@ -12,8 +12,14 @@ $path = $_SERVER['PATH_INFO'] ?? '/';
     <?php if (preg_match("[/login]", $path) || str_contains("/register", $path)) : ?>
         <link rel="stylesheet" href="/assets/css/User/_form.css?v=<?= time() ?>" />
     <?php endif ?>
-    <?php if ($isNeedDefaultForm) : ?>
-        <link rel="stylesheet" href="/assets/css/_gen-form-for-action-on-all-user.css?v=<?= time() ?>" />
+    <?php if ($isNeedCssFileForDefaultForm) : ?>
+        <link rel="stylesheet" href="/assets/css/_cssForDefaultForm.css?v=<?= time() ?>" />
+    <?php endif ?>
+    <?php if ($isNeedCssJsFileForFilterData) : ?>
+        <link rel="stylesheet" href="/assets/css/_cssForFilterData.css?v=<?= time() ?>" />
+    <?php endif ?>
+    <?php if ($cssFile) : ?>
+        <link rel="stylesheet" href="/assets/css/<?= $cssFile ?>.css?v=<?= time() ?>" />
     <?php endif ?>
     <title><?= $pageTitle ?></title>
 </head>

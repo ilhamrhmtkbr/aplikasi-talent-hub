@@ -888,6 +888,15 @@ input:disabled {
     align-items: center;
     margin-bottom: var(--s);
     justify-content: center;
+    cursor: pointer;
+}
+
+.sidebar-menu-button:hover {
+    color: var(--blue-color);
+}
+
+.sidebar-menu-button:hover .sidebar-menu-button-svg {
+    fill: var(--blue-color);
 }
 
 .sidebar-menu-button-svg {
@@ -914,6 +923,18 @@ input:disabled {
     padding: var(--xs);
     fill: var(--link-color);
     color: var(--link-color);
+}
+
+.sidebar-menu-item[data-tooltip]::after {
+    visibility: hidden;
+    content: unset;
+}
+
+.sidebar-menu.active a.sidebar-menu-item[data-tooltip]::after {
+    content: attr(data-tooltip);
+    bottom: 50%;
+    transform: translateY(50%);
+    left: 55px
 }
 
 .sidebar-menu-svg {
@@ -967,6 +988,40 @@ input:disabled {
 
 /* loading */
 
+/* pagination */
+.pagination {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: var(--m);
+    align-items: center;
+    font-family: Medium;
+}
+
+.pagination-prev:hover,
+.pagination-next:hover {
+    color: var(--blue-color);
+}
+
+.pagination-item {
+    width: var(--xx);
+    height: var(--xx);
+    border: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--s);
+    border-radius: var(--radius-s);
+}
+
+.pagination-item:hover,
+.pagination-item.active {
+    background-color: var(--blue-color);
+    color: white;
+}
+
+/* pagination */
+
 /* tooltip */
 [data-tooltip]:hover::after {
     visibility: visible
@@ -986,6 +1041,8 @@ input:disabled {
     padding: 7px 11px;
     border-radius: 5px;
     bottom: -2.5rem;
+    font-size: var(--xs);
+    font-family: Medium;
     left: 0
 }
 
@@ -997,6 +1054,19 @@ input:disabled {
 
     [data-tooltip]::after {
         bottom: -2.2rem
+    }
+
+    .sidebar-menu-item[data-tooltip]::after {
+        visibility: unset;
+        content: unset;
+    }
+
+    .sidebar-menu.active a.sidebar-menu-item[data-tooltip]::after {
+        visibility: hidden;
+        content: unset;
+        bottom: unset;
+        transform: unset;
+        left: unset
     }
 }
 

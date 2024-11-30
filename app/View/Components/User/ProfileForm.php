@@ -34,7 +34,7 @@
     $badgeName = 'success-update-password';
     require __DIR__ . '/../_alert/BadgeWithClose.php';
 
-    $name = 'error-update-password';
+    $badgeName = 'error-update-password';
     require __DIR__ . '/../_alert/BadgeWithClose.php';
 
     $inputType = 'text';
