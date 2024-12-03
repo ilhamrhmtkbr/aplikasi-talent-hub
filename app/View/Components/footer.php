@@ -5,6 +5,7 @@
 <?php if ($isNeedJsScriptForInputImage) : ?>
     <script>
         const imageInputs = document.querySelectorAll('#imageInput');
+        const imageOld = document.querySelectorAll('#imageOld');
         const imagePreviews = document.querySelectorAll('#imagePreview');
         const imageWrapper = document.querySelectorAll('.gen-form-image-wrapper.new');
 
@@ -16,6 +17,9 @@
 
                     reader.onload = function() {
                         imageWrapper[index].style.display = 'grid';
+                        if (!imageOld[index].src) {
+                            imageOld[index].style.display = 'none';
+                        }
                         imagePreviews[index].src = reader.result;
                     };
 

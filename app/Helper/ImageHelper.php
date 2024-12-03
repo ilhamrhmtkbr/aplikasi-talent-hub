@@ -68,4 +68,12 @@ class ImageHelper
 
         return $destination . '/' . $imageName . '.' . $targetExtension; // Return the path of the saved image
     }
+
+    public static function delete(string $filename)
+    {
+        $fullPath = __DIR__ . '/../../public/assets/img/' . $filename;
+        if (file_exists($fullPath)) {
+            unlink($fullPath);
+        }
+    }
 }

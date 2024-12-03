@@ -34,10 +34,26 @@ class CandidateController
         View::render(
             'Candidate/Jobs',
             $this->sessionService->current(),
-            'Candidate Jobs',
+            'Jobs',
             isNeedCssJsFileForFilterData: true,
             data: $this->candidateRepository->getAllJobs($page, $orderBy, $keyword),
             cssFile: 'Candidate/Jobs'
+        );
+    }
+
+    public function viewApplied()
+    {
+        $page = $_GET['page'] ?? 1;
+        $orderBy = $_GET['orderBy'] ?? 'ASC';
+        $keyword = $_GET['keyword'] ?? '';
+
+        View::render(
+            'Candidate/Applied',
+            $this->sessionService->current(),
+            'Applied',
+            isNeedCssJsFileForFilterData: true,
+            data: $this->candidateRepository->getAllJobs($page, $orderBy, $keyword),
+            cssFile: 'Candidate/Applied'
         );
     }
 }

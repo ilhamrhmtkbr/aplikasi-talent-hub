@@ -262,6 +262,35 @@ td:hover {
     background-color: var(--fifth-bg-color);
 }
 
+td.fit {
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+td.action form {
+    display: inline-block;
+    margin-left: var(--m);
+}
+
+td a,
+td button {
+    font-size: var(--s);
+}
+
+td .edit {
+    color: var(--green-color);
+}
+
+td .delete {
+    color: var(--red-color);
+}
+
+td.action :hover {
+    text-decoration: underline;
+}
+
 /* table */
 
 /* form */
@@ -293,6 +322,7 @@ fieldset input {
 }
 
 input,
+select,
 textarea {
     font-size: var(--m);
     appearance: none;
@@ -366,6 +396,69 @@ input:disabled {
 
 /* form */
 
+/* card */
+.picture-default {
+    width: 111px;
+    height: 111px;
+    border-radius: var(--radius-s);
+    object-fit: cover;
+    background-color: whitesmoke;
+    border: var(--border);
+}
+
+.picture-default.rounded {
+    border-radius: 9999px;
+}
+
+/* card */
+
+/* card */
+.card-wrapper {
+    box-sizing: border-box;
+    box-shadow: var(--box-shadow);
+    padding: var(--m);
+    border-radius: var(--m);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--m);
+}
+
+.card-wrapper-title {
+    font-family: Medium;
+    font-size: var(--l);
+}
+
+.card-wrapper-date-time {
+    font-size: var(--xs);
+    font-style: italic;
+    font-weight: 100;
+    color: var(--link-color);
+}
+
+.card-wrapper-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--m);
+    width: 100%;
+    font-size: var(--s);
+}
+
+.card-wrapper-action .edit {
+    color: var(--green-color)
+}
+
+.card-wrapper-action .delete {
+    color: var(--red-color)
+}
+
+.card-wrapper-action .edit:hover,
+.card-wrapper-action .delete:hover {
+    text-decoration: underline;
+}
+
+/* card */
+
 /* button */
 .button {
     cursor: pointer;
@@ -383,6 +476,17 @@ input:disabled {
     border-radius: var(--radius-s);
     font-family: Medium;
     font-size: var(--s);
+}
+
+/* kalo butuh */
+.button-clear-style {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
 }
 
 .button[class*=btn] {

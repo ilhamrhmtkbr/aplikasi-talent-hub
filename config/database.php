@@ -3,7 +3,7 @@
 function getDatabaseConfig(): array
 {
     return [
-        'database' => [
+        'database-pdo' => [
             'test' => [
                 'url' => 'mysql:host=localhost:3306;dbname=talent_hub_test',
                 'username' => 'root',
@@ -13,6 +13,21 @@ function getDatabaseConfig(): array
                 'url' => 'mysql:host=localhost:3306;dbname=talent_hub',
                 'username' => 'root',
                 'password' => ''
+            ]
+        ],
+
+        'database-mysqli' => [
+            'test' => [
+                'host' => 'localhost',
+                'user' => 'root',
+                'password' => '',
+                'db_name' => 'talent_hub_test'
+            ],
+            'prod' => [
+                'host' => 'localhost',
+                'user' => 'root',
+                'password' => '',
+                'db_name' => 'talent_hub'
             ]
         ]
     ];

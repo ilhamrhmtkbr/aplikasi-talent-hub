@@ -19,9 +19,8 @@
 }
 
 .job-card-box {
-    margin-top: var(--s);
-    margin-bottom: var(--s);
-    mask-border: var(--s);
+    margin-top: var(--xxxx);
+    margin-bottom: var(--xxxx);
     display: flex;
     justify-content: space-between;
     align-items: center;

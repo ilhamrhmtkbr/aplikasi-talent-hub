@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\Repository;
 
-use ilhamrhmtkbr\App\Domain\Recruitments;
+use ilhamrhmtkbr\App\Domain\CompanyOfficeRecruitments;
 
 class CandidateRepository
 {
@@ -13,57 +13,47 @@ class CandidateRepository
         $this->connection = $connection;
     }
 
-    public function getAllJobs(?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
+    public function findAllJobs(?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
     {
-        $itemsPerPage = 5; // Set items per page
+        $itemsPerPage = 5;
         $offset = ($page - 1) * $itemsPerPage;
 
-        // Validate the $orderBy parameter
         $orderBy = strtoupper($orderBy);
         if (!in_array($orderBy, ['ASC', 'DESC'])) {
-            $orderBy = 'DESC'; // Default to DESC
+            $orderBy = 'DESC';
         }
 
-        // Query to get the total count of matching rows
-        $countStatement = $this->connection->prepare("
-        SELECT COUNT(*) AS total
-        FROM recruitments
-        WHERE job_title LIKE :keyword OR description LIKE :keyword
-    ");
+        $countStatement = $this->connection->prepare("SELECT COUNT(*) AS total
+            FROM company_office_recruitments
+            WHERE job_title LIKE :keyword");
         $countStatement->bindValue(':keyword', "%$keyword%", \PDO::PARAM_STR);
         $countStatement->execute();
-        $totalRows = $countStatement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
 
-        // Calculate total pages
+        $totalRows = $countStatement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
         $totalPage = ceil($totalRows / $itemsPerPage);
 
-        // Query to get paginated results
-        $statement = $this->connection->prepare("
-        SELECT id, job_title, description, status, updated_at
-        FROM recruitments
-        WHERE job_title LIKE :keyword OR description LIKE :keyword
-        ORDER BY id $orderBy
-        LIMIT :limit OFFSET :offset
-    ");
-
-        // Bind parameters
+        $statement = $this->connection->prepare("SELECT id, user_id, title, description, job_title, picture, created_at
+            FROM company_office_recruitments
+            WHERE job_title LIKE :keyword
+            ORDER BY id $orderBy
+            LIMIT $itemsPerPage OFFSET $offset");
         $statement->bindValue(':keyword', "%$keyword%", \PDO::PARAM_STR);
-        $statement->bindValue(':limit', $itemsPerPage, \PDO::PARAM_INT);
-        $statement->bindValue(':offset', $offset, \PDO::PARAM_INT);
 
         $results = [];
-
         try {
             $statement->execute();
 
             while ($row = $statement->fetch(\PDO::FETCH_ASSOC)) {
-                $recruitment = new Recruitments();
-                $recruitment->id = $row['id'];
-                $recruitment->job_title = $row['job_title'];
-                $recruitment->description = $row['description'];
-                $recruitment->status = $row['status'];
-                $recruitment->updated_at = $row['updated_at'];
-                $results[] = $recruitment;
+                $profilePortfolio = new CompanyOfficeRecruitments();
+                $profilePortfolio->id = $row['id'];
+                $profilePortfolio->job_title = $row['job_title'];
+                $profilePortfolio->department_id = $row['department_id'];
+                $profilePortfolio->job_description = $row['job_description'];
+                $profilePortfolio->status = $row['status'];
+                $profilePortfolio->created_at = $row['created_at'];
+                $profilePortfolio->updated_at = $row['updated_at'];
+
+                $results[] = $profilePortfolio;
             }
         } finally {
             $statement->closeCursor();

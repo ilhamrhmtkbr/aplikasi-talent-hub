@@ -2,6 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Tool;
 
+use ilhamrhmtkbr\App\Facade\Request;
+
 class Router
 {
     private static array $routes = [];
@@ -24,90 +26,6 @@ class Router
 
     public static function run(): void
     {
-        // $path = "/";
-
-        // if (isset($_SERVER['PATH_INFO'])) {
-        //     $path = $_SERVER['PATH_INFO'];
-        // }
-        // $method = $_SERVER['REQUEST_METHOD'];
-
-        // Menampilkan mappingnya aja
-        // foreach (self::$routes as $route) {
-        //     if ($path == $route['path'] && $method == $route['method']) {
-        //         echo "CONTROLLER : " . $route['controller'] . ", FUNCTION : " . $route['function'];
-        //         return;
-        //     }
-        // }
-
-        // foreach (self::$routes as $route) {
-        //     if ($path == $route['path'] && $method == $route['method']) {
-
-        //         $controller = new $route['controller'];
-        //         $function = $route['function'];
-        //         $controller->$function();
-
-        //         return;
-        //     }
-        // }
-
-        // http_response_code(404);
-        // echo "CONTROLLER NOT FOUND";
-
-        // ========== Menggunakan ReGex ==========
-        // $path = "/";
-
-        // if (isset($_SERVER['PATH_INFO'])) {
-        //     $path = $_SERVER['PATH_INFO'];
-        // }
-        // $method = $_SERVER['REQUEST_METHOD'];
-
-        // foreach (self::$routes as $route) {
-        //     $pattern = '#^' . $route['path'] . '$#';
-        //     if (preg_match($pattern, $path, $variables) && $method == $route['method']) {
-
-        //         $controller = new $route['controller'];
-        //         $function = $route['function'];
-        //         $controller->$function();
-
-        //         return;
-        //     }
-        // }
-
-        // http_response_code(404);
-        // echo "CONTROLLER NOT FOUND";
-        // ========== Menggunakan ReGex ==========
-
-
-        // ========== Mengirim Variable ke Controller ==========
-        // $path = "/";
-
-        // if (isset($_SERVER['PATH_INFO'])) {
-        //     $path = $_SERVER['PATH_INFO'];
-        // }
-        // $method = $_SERVER['REQUEST_METHOD'];
-
-        // foreach (self::$routes as $route) {
-        //     $pattern = '#^' . $route['path'] . '$#';
-        //     if (preg_match($pattern, $path, $variables) && $method == $route['method']) {
-
-        //         $function = $route['function']; 
-        //         $controller = new $route['controller'];
-
-        //         array_shift($variables); // menghapus data yang pertamanya
-        //         call_user_func_array([$controller, $function], $variables); 
-        //         // isi dari $variables adalah path aslinya, jadi harus di array shift
-
-        //         return;
-        //     }
-        // }
-
-        // http_response_code(404);
-        // echo "CONTROLLER NOT FOUND";
-        // ========== Mengirim Variable ke Controller ==========
-
-
-
-        // ========== MiddleWare ==========
         $path = "/";
 
         if (isset($_SERVER['PATH_INFO'])) {
@@ -116,28 +34,48 @@ class Router
         $method = $_SERVER['REQUEST_METHOD'];
 
         foreach (self::$routes as $route) {
-            $pattern = '#^' . $route['path'] . '$#';
-            if (preg_match($pattern, $path, $variables) && $method == $route['method']) {
+            $pattern = '#^' . $route['path'] . '$#'; // kata kunci
+            // $path = '/user/login'; // URL yang diminta
 
+            if (isset($_POST['_method']) && $_POST['_method'] == 'DELETE') {
+                if (preg_match($pattern, $path, $variables) && $_POST['_method'] == $route['method']) {
+                    foreach ($route['middleware'] as $middleware) {
+                        $instance = new $middleware;
+                        $instance->before();
+                    }
+
+                    // Inject Request and call the function
+                    $function = $route['function'];
+                    $controller = new $route['controller'];
+
+                    $request = new Request();
+                    array_shift($variables);
+                    array_unshift($variables, $request);
+
+                    call_user_func_array([$controller, $function], $variables);
+                    return;
+                }
+            } else if (preg_match($pattern, $path, $variables) && $method == $route['method']) {
+                // maka $variables = ['/user/login']
                 // call middleware
                 foreach ($route['middleware'] as $middleware) {
                     $instance = new $middleware;
                     $instance->before();
                 }
 
+                // Inject Request and call the function
                 $function = $route['function'];
                 $controller = new $route['controller'];
 
-                array_shift($variables); // menghapus data yang pertamanya
-                call_user_func_array([$controller, $function], $variables);
-                // isi dari $variables adalah path aslinya, jadi harus di array shift
+                $request = new Request();
+                array_shift($variables);
+                array_unshift($variables, $request);
 
+                call_user_func_array([$controller, $function], $variables);
                 return;
             }
         }
 
-        http_response_code(404);
-        echo "CONTROLLER NOT FOUND";
-        // ========== MiddleWare ==========
+        View::redirect('/user/login');
     }
 }

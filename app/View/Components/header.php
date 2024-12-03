@@ -9,7 +9,7 @@ $path = $_SERVER['PATH_INFO'] ?? '/';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/core.css?v=<?= time() ?>" />
-    <?php if (preg_match("[/login]", $path) || str_contains("/register", $path)) : ?>
+    <?php if (preg_match("[/user/login]", $path) || str_contains("/user/register", $path)) : ?>
         <link rel="stylesheet" href="/assets/css/User/_form.css?v=<?= time() ?>" />
     <?php endif ?>
     <?php if ($isNeedCssFileForDefaultForm) : ?>

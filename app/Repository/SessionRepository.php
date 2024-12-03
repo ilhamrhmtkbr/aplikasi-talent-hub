@@ -2,7 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Repository;
 
-use ilhamrhmtkbr\App\Domain\Session;
+use ilhamrhmtkbr\App\Domain\User;
+use ilhamrhmtkbr\App\Domain\UserSession;
 
 class SessionRepository
 {
@@ -13,22 +14,25 @@ class SessionRepository
         $this->connection = $connection;
     }
 
-    public function create(Session $session): Session
+    public function create(UserSession $session): UserSession
     {
-        $statement = $this->connection->prepare("INSERT INTO sessions(id, user_id) VALUES (?, ?)");
-        $statement->execute([$session->id, $session->user_id]);
+        $user = new User();
+        $user->email = $session->user_id;
+        if (self::findOne($user) == null) {
+            $statement = $this->connection->prepare("INSERT INTO user_sessions(user_id) VALUES (?)");
+            $statement->execute([$session->user_id]);
+        }
         return $session;
     }
 
-    public function findById(string $id): ?Session
+    public function findOne(User $user): ?UserSession
     {
-        $statement = $this->connection->prepare("SELECT id, user_id FROM sessions WHERE id = ?");
-        $statement->execute([$id]);
+        $statement = $this->connection->prepare("SELECT user_id FROM user_sessions WHERE user_id = ?");
+        $statement->execute([$user->email]);
 
         try {
             if ($row = $statement->fetch()) {
-                $session = new Session();
-                $session->id = $row['id'];
+                $session = new UserSession();
                 $session->user_id = $row['user_id'];
 
                 return $session;
@@ -42,7 +46,7 @@ class SessionRepository
 
     public function deleteById(string $id): void
     {
-        $statement = $this->connection->prepare("DELETE FROM sessions WHERE id = ?");
+        $statement = $this->connection->prepare("DELETE FROM user_sessions WHERE user_id = ?");
         $statement->execute([$id]);
     }
 

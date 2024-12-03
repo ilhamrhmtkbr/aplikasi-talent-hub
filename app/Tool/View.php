@@ -16,22 +16,23 @@ class View
         bool $isNeedCssFileForDefaultForm = false,
         bool $isNeedCssJsFileForFilterData = false,
         bool $isNeedJsScriptForInputImage = false,
-        array $data = null,
+        mixed $data = null,
         string $cssFile = null
     ) {
         if ($user) {
-            $roleName = RoleHelper::getRoleName($user->role_id);
+            RoleHelper::initialize();
+            $roleName = RoleHelper::getRoleName($user);
         }
 
         if ($isNeedSessionFlash) {
             $session = SessionHelper::getSessionData();
         }
 
+        SessionHelper::destroySessionData();
+
         require __DIR__ . '/../View/Components/header.php';
         require __DIR__ . '/../View/Pages/' . $view . '.php';
         require __DIR__ . '/../View/Components/footer.php';
-
-        SessionHelper::destroySessionData();
     }
 
     public static function redirect(string $location): self
@@ -53,7 +54,6 @@ class View
         }
 
         SessionHelper::setSessionData($data);
-
         return new self();
     }
 }

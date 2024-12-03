@@ -1,6 +1,6 @@
 <?php
 
-use ilhamrhmtkbr\App\Helper\RepositoryHelper;
+use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 
 <section>
@@ -9,11 +9,12 @@ use ilhamrhmtkbr\App\Helper\RepositoryHelper;
     <div class="filters">
         <?php
         $searchAction = '/candidate/jobs';
+        $searchPlaceholder = 'Job Title';
         require_once __DIR__ . '/../../Components/_filter/BySearch.php';
 
         $listName = 'Sort';
         $listItem = ['old', 'new'];
-        $listValue = ['DESC', 'ASC'];
+        $listValue = ['ASC', 'DESC'];
         $listUrl = '/candidate/jobs?orderBy';
         require_once __DIR__ . '/../../Components/_filter/ByList.php';
         ?>
@@ -27,7 +28,7 @@ use ilhamrhmtkbr\App\Helper\RepositoryHelper;
                     <div class="job-card-desc"><?= $result->description ?></div>
                     <div class="job-card-box">
                         <div class="job-card-status">Status: <?= $result->status ?></div>
-                        <div class="job-card-updated-at"><?= RepositoryHelper::getTimeAgo($result->updated_at) ?></div>
+                        <div class="job-card-updated-at"><?= TimeHelper::getTimeAgo($result->updated_at) ?></div>
                     </div>
                     <form action="" method="post">
                         <button type="submit" class="job-card-apply">Apply</button>

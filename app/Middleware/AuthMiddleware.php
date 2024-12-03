@@ -25,13 +25,13 @@ class AuthMiddleware implements Middleware
         $user = $this->sessionService->current();
         $path = $_SERVER['PATH_INFO'] ?? '';
 
-        if (preg_match("[/login]", $path) || preg_match("[/register]", $path) || preg_match("[/forgot-password]", $path)) {
+        if (preg_match("[/user/login]", $path) || preg_match("[/user/register]", $path) || preg_match("[/user/forgot-password]", $path)) {
             if ($user != null) {
-                View::redirect('/user/profile');
+                View::redirect('/user/dashboard');
             }
         } else {
             if ($user == null) {
-                View::redirect('/login');
+                View::redirect('/');
             }
         }
     }
