@@ -624,6 +624,90 @@ input:disabled {
 
 /* button */
 
+/* float */
+.float {
+    word-break: break-all;
+    padding: var(--s) var(--l);
+    border: var(--border);
+    border-radius: var(--radius-m);
+    display: flex;
+    align-items: center;
+    gap: var(--m);
+    position: fixed;
+    right: var(--m);
+    bottom: 100px;
+    z-index: 99;
+    width: max-content;
+    max-width: 75vw;
+    height: max-content;
+    box-sizing: border-box;
+}
+
+.float-button-close {
+    min-width: 23px;
+    min-height: 23px;
+    max-width: 23px;
+    max-height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: var(--border);
+    border-width: 1.5px;
+    border-color: var(--red-color);
+    border-radius: 99px;
+    color: var(--red-color);
+    background-color: var(--bg-color);
+    font-size: var(--s);
+    cursor: pointer;
+}
+
+.float-button-close:hover {
+    background-color: var(--red-color);
+}
+
+.float-button-close svg {
+    max-width: 10px;
+    max-height: 10px;
+    fill: var(--red-color);
+}
+
+.float-button-close:hover svg {
+    fill: var(--bg-color);
+}
+
+.float-primary {
+    background-color: var(--transblue-color);
+    color: var(--blue-color);
+    border-color: var(--blue-color);
+}
+
+.float-danger {
+    background-color: var(--transred-color);
+    color: var(--red-color);
+    border-color: var(--red-color);
+}
+
+.float-warning {
+    background-color: var(--transorange-color);
+    color: var(--orange-color);
+    border-color: var(--orange-color);
+}
+
+.float-success {
+    background-color: var(--transgreen-color);
+    color: var(--green-color);
+    border-color: var(--green-color);
+}
+
+.float-theme {
+    background-color: var(--transtheme-color);
+    color: var(--theme-color);
+    border-color: var(--theme-color);
+}
+
+/* float */
+
 /* badge */
 .badge,
 .badge-close {

@@ -6,6 +6,7 @@ use ilhamrhmtkbr\App\Controller\CandidateController;
 use ilhamrhmtkbr\App\Controller\HomeController;
 use ilhamrhmtkbr\App\Controller\UserController;
 use ilhamrhmtkbr\App\Middleware\AuthMiddleware;
+use ilhamrhmtkbr\App\Middleware\RoleMiddleware;
 use ilhamrhmtkbr\App\Tool\Router;
 
 Router::add('GET', '/', HomeController::class, 'index');
@@ -38,5 +39,8 @@ Router::add('DELETE', '/user/profile/education', UserController::class, 'deleteP
 Router::add('DELETE', '/user/profile/portfolio', UserController::class, 'deleteProfilePortfolio', [AuthMiddleware::class]);
 
 Router::add('GET', '/candidate/jobs', CandidateController::class, 'viewJobs', [AuthMiddleware::class]);
+Router::add('GET', '/candidate/job', CandidateController::class, 'viewJob', [AuthMiddleware::class, RoleMiddleware::class]);
+Router::add('POST', '/candidate/job', CandidateController::class, 'postJob', [AuthMiddleware::class, RoleMiddleware::class]);
+Router::add('GET', '/candidate/applied', CandidateController::class, 'viewApplied', [AuthMiddleware::class, RoleMiddleware::class]);
 
 Router::run();

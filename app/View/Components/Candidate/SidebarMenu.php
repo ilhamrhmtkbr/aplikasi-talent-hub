@@ -11,11 +11,18 @@
                 <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
             </svg>
             <p>Dashboard</p>
-            <a href="/candidate/jobs" data-tooltip="Profile" class="sidebar-menu-item <?= $path == '/candidate/jobs' ? 'active' : null ?>">
-                <svg class="sidebar-menu-svg">
-                    <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#jobs"></use>
-                </svg>
-                <p>Jobs</p>
-            </a>
+        </a>
+        <a href="/candidate/jobs" data-tooltip="Jobs" class="sidebar-menu-item <?= $path == '/candidate/jobs' ? 'active' : null ?>">
+            <svg class="sidebar-menu-svg">
+                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#jobs"></use>
+            </svg>
+            <p>Jobs</p>
+        </a>
+        <a href="/candidate/applied" data-tooltip="Applied" class="sidebar-menu-item <?= $path == '/candidate/applied' ? 'active' : null ?>">
+            <svg class="sidebar-menu-svg">
+                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#applied"></use>
+            </svg>
+            <p>Applied</p>
+        </a>
     </div>
 </div>

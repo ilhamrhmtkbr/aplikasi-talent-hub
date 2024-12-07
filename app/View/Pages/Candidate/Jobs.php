@@ -21,18 +21,18 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     </div>
 
     <?php if (count($data['results']) > 0) : ?>
-        <div class="job-container">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(253px, 1fr)); gap: var(--m)">
             <?php foreach ($data['results'] as $result) : ?>
-                <div class="job-card">
-                    <div class="job-card-title"><?= $result->job_title ?></div>
-                    <div class="job-card-desc"><?= $result->description ?></div>
-                    <div class="job-card-box">
-                        <div class="job-card-status">Status: <?= $result->status ?></div>
-                        <div class="job-card-updated-at"><?= TimeHelper::getTimeAgo($result->updated_at) ?></div>
+                <div class="card-wrapper">
+                    <div>
+                        <p class="card-wrapper-title"><?= $result->job_title ?></p>
+                        <p><?= $result->job_description ?></p>
                     </div>
-                    <form action="" method="post">
-                        <button type="submit" class="job-card-apply">Apply</button>
-                    </form>
+                    <div class="card-wrapper-action card-wrapper-date-time">
+                        <div>Status: <?= $result->status ?></div>
+                        <div><?= TimeHelper::getTimeAgo($result->updated_at) ?></div>
+                    </div>
+                    <a href="/candidate/job?id=<?= $result->id ?>" class="text-primary">See</a>
                 </div>
             <?php endforeach ?>
         </div>
@@ -44,3 +44,9 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
         <p class="text-error-msg">No result</p>
     <?php endif ?>
 </section>
+
+<?php
+
+require __DIR__ . '/../../Components/_alert/FloatMessageWithClose.php';
+
+?>
