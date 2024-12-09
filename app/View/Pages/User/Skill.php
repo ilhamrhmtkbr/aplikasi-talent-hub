@@ -6,20 +6,26 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
 <section>
     <h1><?= $roleName ?> Skills</h1>
+    <div class="card-wrapper">
+        <div class="card-wrapper-action">
+            <h3>Filter</h3>
+            <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
+        </div>
+        <div class="filters">
+            <?php
+            $searchAction = '/user/advance/skill';
+            $searchPlaceholder = 'Name...';
+            require_once __DIR__ . '/../../Components/_filter/BySearch.php';
 
-    <div class="filters">
-        <?php
-        $searchAction = '/user/advance/skill';
-        $searchPlaceholder = 'Name...';
-        require_once __DIR__ . '/../../Components/_filter/BySearch.php';
-
-        $listName = 'Sort';
-        $listItem = ['old', 'new'];
-        $listValue = ['ASC', 'DESC'];
-        $listUrl = '/user/advance/skill?orderBy';
-        require_once __DIR__ . '/../../Components/_filter/ByList.php';
-        ?>
+            $listName = 'Sort';
+            $listItem = ['old', 'new'];
+            $listValue = ['ASC', 'DESC'];
+            $listParam = 'orderBy';
+            require_once __DIR__ . '/../../Components/_filter/ByList.php';
+            ?>
+        </div>
     </div>
+
     <?php if (count($data['results']) > 0) : ?>
         <div class="table-box">
             <table>

@@ -9,6 +9,7 @@ use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Facade\Request;
 use ilhamrhmtkbr\App\Helper\BadgeWithCloseHelper;
+use ilhamrhmtkbr\App\Helper\UrlHelper;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\SessionService;
@@ -97,9 +98,6 @@ class UserController
     public function viewSkill()
     {
         $user = $this->sessionService->current();
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['order_by'] ?? null;
-        $keyword = $_GET['keyword'] ?? null;
 
         View::render(
             'User/Skill',
@@ -108,36 +106,31 @@ class UserController
             true,
             true,
             true,
-            data: $this->userRepository->findAllAdvanceSkills($user->email, $page, $orderBy, $keyword)
+            data: $this->userRepository->findAllAdvanceSkills($user->email, UrlHelper::getParamData())
         );
     }
 
     public function viewSocial()
     {
         $user = $this->sessionService->current();
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['order_by'] ?? null;
-        $keyword = $_GET['keyword'] ?? null;
 
         View::render(
             'User/Social',
-            $this->sessionService->current(),
+            $user,
             'Social',
             true,
             true,
             true,
-            data: $this->userRepository->findAllAdvanceSocial($user->email, $page, $orderBy, $keyword)
+            data: $this->userRepository->findAllAdvanceSocial($user->email, UrlHelper::getParamData())
         );
     }
 
     public function viewEducation()
     {
         $user = $this->sessionService->current();
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['order_by'] ?? null;
-        $keyword = $_GET['keyword'] ?? null;
+
         $data = [
-            'education' => $this->userRepository->findAllProfileEducation($user->email, $page, $orderBy, $keyword),
+            'education' => $this->userRepository->findAllProfileEducation($user->email, UrlHelper::getParamData()),
             'education-degree' => $this->userRepository->findAllProfileEducationDegree()
         ];
 
@@ -155,9 +148,6 @@ class UserController
     public function viewExperience()
     {
         $user = $this->sessionService->current();
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['order_by'] ?? null;
-        $keyword = $_GET['keyword'] ?? null;
         View::render(
             'User/Experience',
             $user,
@@ -165,16 +155,13 @@ class UserController
             true,
             true,
             true,
-            data: $this->userRepository->findAllProfileExperience($user->email, $page, $orderBy, $keyword)
+            data: $this->userRepository->findAllProfileExperience($user->email, UrlHelper::getParamData())
         );
     }
 
     public function viewPortfolio()
     {
         $user = $this->sessionService->current();
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['order_by'] ?? null;
-        $keyword = $_GET['keyword'] ?? null;
 
         View::render(
             'User/Portfolio',
@@ -184,7 +171,7 @@ class UserController
             true,
             true,
             true,
-            data: $this->userRepository->findAllProfilePortfolio($user->email, $page, $orderBy, $keyword)
+            data: $this->userRepository->findAllProfilePortfolio($user->email, UrlHelper::getParamData())
         );
     }
 

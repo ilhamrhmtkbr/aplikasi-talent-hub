@@ -1,5 +1,5 @@
-<div class="filter-data-by-list">
-    <p><?= $listName ?></p>
+<div class="filter-data-by-list <?= isset($_GET[$listParam]) ? 'active' : '' ?>">
+    <p><?= isset($_GET[$listParam]) ? $_GET[$listParam] : $listName ?></p>
     <svg class="filter-data-by-list-svg">
         <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#click"></use>
     </svg>
@@ -13,7 +13,9 @@
         </div>
         <div class="filter-data-by-list-item modal-content">
             <?php for ($i = 0; $i < count($listItem); $i++) : ?>
-                <a class="filter-data-by-list-item-button" href="<?= $listUrl ?>=<?= $listValue[$i] ?>"><?= $listItem[$i] ?></a>
+                <a class="filter-data-by-list-item-button" href="<?= $_SERVER['REQUEST_URI'] . '?' . $listParam . '=' . $listValue[$i] ?>">
+                    <?= $listItem[$i] ?>
+                </a>
             <?php endfor ?>
         </div>
         <div class="modal-footer">

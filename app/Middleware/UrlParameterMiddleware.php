@@ -1,0 +1,60 @@
+<?php
+
+namespace ilhamrhmtkbr\App\Middleware;
+
+class UrlParameterMiddleware implements Middleware
+{
+    public function before(): void
+    {
+        $requestUri = $_SERVER['REQUEST_URI'];
+        $parameters = [];
+        if (strpos($requestUri, '?')) {
+            $chest = explode('?', $requestUri);
+            $items = array_unique($chest);
+            foreach ($items as $key => $value) {
+                if ($key == 0) {
+                    continue;
+                }
+
+                if (strpos($value, '&') !== false) {
+                    $fragments = explode('&', $value);
+                    foreach ($fragments as $fragValue) {
+                        if ($fragValue != '') {
+                            array_push($parameters, $fragValue);
+                        }
+                    }
+                } else {
+                    array_push($parameters, $value);
+                }
+            }
+
+            $newParams = [];
+
+            if (count($parameters) > 1) {
+                foreach ($parameters as $paramKey => $paramValue) {
+                    if ($key == 0) {
+                        array_push($newParams, $paramValue);
+                        continue;
+                    }
+
+                    foreach ($newParams as $newParamKey => $newParamValue) {
+                        $elementParameters = explode('=', $paramValue);
+                        $elementNewParameters = explode('=', $newParamValue);
+                        if ($elementParameters[0] == $elementNewParameters[0]) {
+                            unset($newParams[$newParamKey]);
+                        }
+                    }
+
+                    array_push($newParams, $paramValue);
+                }
+                $queryString = $_SERVER['PATH_INFO'] . '?' . implode('&', $newParams);
+            } else {
+                $queryString = $_SERVER['PATH_INFO'] . '?' . implode('', $parameters);
+            }
+
+            if ($requestUri !== $queryString) {
+                header('Location: ' . $queryString);
+            }
+        }
+    }
+}

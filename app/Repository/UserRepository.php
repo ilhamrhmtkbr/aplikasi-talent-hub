@@ -319,12 +319,13 @@ class UserRepository
         }
     }
 
-    public function findAllAdvanceSkills(string $userId, ?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
+    public function findAllAdvanceSkills(string $userId, array $data): array
     {
+        $keyword = $data['keyword'];
         $itemsPerPage = 5;
-        $offset = ($page - 1) * $itemsPerPage;
+        $offset = ($data['page'] - 1) * $itemsPerPage;
 
-        $orderBy = strtoupper($orderBy);
+        $orderBy = strtoupper($data['orderBy']);
         if (!in_array($orderBy, ['ASC', 'DESC'])) {
             $orderBy = 'DESC';
         }
@@ -432,12 +433,13 @@ class UserRepository
         }
     }
 
-    public function findAllAdvanceSocial(string $userId, ?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
+    public function findAllAdvanceSocial(string $userId, array $data): array
     {
+        $keyword = $data['keyword'];
         $itemsPerPage = 5;
-        $offset = ($page - 1) * $itemsPerPage;
+        $offset = ($data['page'] - 1) * $itemsPerPage;
 
-        $orderBy = strtoupper($orderBy);
+        $orderBy = strtoupper($data['orderBy']);
         if (!in_array($orderBy, ['ASC', 'DESC'])) {
             $orderBy = 'DESC';
         }
@@ -557,12 +559,13 @@ class UserRepository
         }
     }
 
-    public function findAllProfileEducation(string $userId, ?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
+    public function findAllProfileEducation(string $userId, array $data): array
     {
+        $keyword = $data['keyword'];
         $itemsPerPage = 5;
-        $offset = ($page - 1) * $itemsPerPage;
+        $offset = ($data['page'] - 1) * $itemsPerPage;
 
-        $orderBy = strtoupper($orderBy);
+        $orderBy = strtoupper($data['orderBy']);
         if (!in_array($orderBy, ['ASC', 'DESC'])) {
             $orderBy = 'DESC';
         }
@@ -702,12 +705,13 @@ class UserRepository
         }
     }
 
-    public function findAllProfileExperience(string $userId, ?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
+    public function findAllProfileExperience(string $userId, array $data): array
     {
+        $keyword = $data['keyword'];
         $itemsPerPage = 5;
-        $offset = ($page - 1) * $itemsPerPage;
+        $offset = ($data['page'] - 1) * $itemsPerPage;
 
-        $orderBy = strtoupper($orderBy);
+        $orderBy = strtoupper($data['orderBy']);
         if (!in_array($orderBy, ['ASC', 'DESC'])) {
             $orderBy = 'DESC';
         }
@@ -838,12 +842,13 @@ class UserRepository
         }
     }
 
-    public function findAllProfilePortfolio(string $userId, ?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
+    public function findAllProfilePortfolio(string $userId, array $data): array
     {
+        $keyword = $data['keyword'];
         $itemsPerPage = 5;
-        $offset = ($page - 1) * $itemsPerPage;
+        $offset = ($data['page'] - 1) * $itemsPerPage;
 
-        $orderBy = strtoupper($orderBy);
+        $orderBy = strtoupper($data['orderBy']);
         if (!in_array($orderBy, ['ASC', 'DESC'])) {
             $orderBy = 'DESC';
         }
