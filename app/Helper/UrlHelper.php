@@ -28,7 +28,7 @@ class UrlHelper
                                 }
                             }
                         }
-                        $resultParams[$str[0]] = $str[1];
+                        $resultParams[$str[0]] = urldecode($str[1]); // buat ganti kalo ada karakter + dengan spasi
                     }
                 }
             }

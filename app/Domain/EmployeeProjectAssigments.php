@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\Domain;
 
-class ProjectAssigments
+class EmployeeProjectAssigments
 {
     public ?int $id;
     public ?string $employee_id;

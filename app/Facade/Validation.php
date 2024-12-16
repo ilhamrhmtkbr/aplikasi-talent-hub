@@ -23,11 +23,14 @@ class Validation
                         if ($functionName != 'mustPasswordConfirm') {
                             if (strpos($fragment[1], '.')) { // kalo enum:2.3.4.5
                                 $condition = explode('.', $fragment[1]);
+                                array_push($parameter, $condition);
                             } elseif (strpos($fragment[1], ',')) { // kalo must:2,3
                                 $condition = explode(',', $fragment[1]);
+                                array_push($parameter, $condition);
                             }
+                        } else {
+                            array_push($parameter, $condition);
                         }
-                        array_push($parameter, $condition);
                     }
                     if (method_exists($this, $functionName)) {
                         call_user_func_array([$this, $functionName], $parameter);
@@ -56,8 +59,10 @@ class Validation
         }
     }
 
-    private function mustString(string $inputName, $value, $min = 3, $max = 255): void
+    private function mustString(string $inputName, $value, array $parameter = []): void
     {
+        $min = $parameter[0] ?? 3;
+        $max = $parameter[1] ?? 255;
         if (is_numeric($value)) {
             $this->errors[$inputName][] = StringHelper::toCapitalize($inputName) . " harus berupa string.";
         }

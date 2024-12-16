@@ -35,4 +35,28 @@ class TimeHelper
         $formattedDate = $date->format('j F Y \a\t g a');
         return $formattedDate;
     }
+
+    public static function getTime(string $time): string
+    {
+
+        $date = new DateTime($time);
+        $formattedDate = $date->format('j F Y');
+        return $formattedDate;
+    }
+
+    public static function getClock(string $time): string
+    {
+        $dateTime = new DateTime($time);
+        $formattedTime = $dateTime->format("h:i A");
+
+        return $formattedTime;
+    }
+
+    public static function isEndDateGreaterThanStartDate(string $startDate, string $endDate): bool
+    {
+        $startDate = new DateTime($startDate);
+        $endDate = new DateTime($endDate);
+
+        return $startDate > $endDate;
+    }
 }

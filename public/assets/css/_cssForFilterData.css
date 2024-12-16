@@ -31,7 +31,9 @@
 }
 
 .filter-data-by-list:hover,
-.filter-data-by-list-item-button:hover {
+.filter-data-by-list.active,
+.filter-data-by-list-item-button:hover,
+.filter-data-by-list-item-button.active {
     color: var(--blue-color);
 }
 
@@ -41,7 +43,8 @@
     fill: var(--link-color);
 }
 
-.filter-data-by-list:hover .filter-data-by-list-svg {
+.filter-data-by-list:hover .filter-data-by-list-svg,
+.filter-data-by-list.active .filter-data-by-list-svg {
     fill: var(--blue-color);
 
 }

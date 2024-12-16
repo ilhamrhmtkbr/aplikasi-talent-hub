@@ -43,8 +43,16 @@ class View
 
     public static function withSessionFlash(array $data): self
     {
-        if ($data['badge'] == null || $data['float'] == null) {
-            unset($data['badge']);
+        if (isset($data['badge'])) {
+            if ($data['badge'] == null) {
+                unset($data['badge']);
+            }
+        }
+
+        if (isset($data['float'])) {
+            if ($data['float'] == null) {
+                unset($data['float']);
+            }
         }
 
         if (isset($data['errors'])) {

@@ -4,7 +4,7 @@ namespace ilhamrhmtkbr\App\Domain;
 
 class CompanyOfficeRecruitments
 {
-    public int $id;
+    public ?int $id;
     public string $job_title;
     public string $department_id;
     public string $job_description;

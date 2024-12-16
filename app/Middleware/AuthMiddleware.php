@@ -31,7 +31,7 @@ class AuthMiddleware implements Middleware
             }
         } else {
             if ($user == null) {
-                View::redirect('/');
+                View::redirect('/user/login');
             }
         }
     }

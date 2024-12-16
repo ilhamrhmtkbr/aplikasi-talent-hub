@@ -267,6 +267,7 @@ td.fit {
     word-break: break-word;
     overflow-wrap: break-word;
     white-space: normal;
+    min-width: 175px;
 }
 
 td.action form {
@@ -392,6 +393,11 @@ input[type='date']::-webkit-calendar-picker-indicator {
 input:disabled {
     background-color: var(--bg-color) !important;
     color: var(--text-color);
+}
+
+input::placeholder {
+    color: var(--link-color);
+    font-style: italic;
 }
 
 /* form */
@@ -626,6 +632,14 @@ input:disabled {
 
 /* float */
 .float {
+    position: fixed;
+    right: var(--m);
+    bottom: 100px;
+    z-index: 99;
+    width: max-content;
+}
+
+.float>div {
     word-break: break-all;
     padding: var(--s) var(--l);
     border: var(--border);
@@ -633,11 +647,6 @@ input:disabled {
     display: flex;
     align-items: center;
     gap: var(--m);
-    position: fixed;
-    right: var(--m);
-    bottom: 100px;
-    z-index: 99;
-    width: max-content;
     max-width: 75vw;
     height: max-content;
     box-sizing: border-box;
