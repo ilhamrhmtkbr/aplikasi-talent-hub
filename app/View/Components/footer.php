@@ -50,6 +50,9 @@
         })
     </script>
 <?php endif ?>
+<?php if (preg_match("[/employee/attendance]", $path)): ?>
+    <script src="/assets/js/Employee/html5-qrcode.min.js"></script>
+<?php endif ?>
 </body>
 
 </html>

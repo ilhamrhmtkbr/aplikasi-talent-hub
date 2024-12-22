@@ -59,4 +59,10 @@ class TimeHelper
 
         return $startDate > $endDate;
     }
+
+    public static function getSecond(string $time): int
+    {
+        list($clock, $minute, $second) = explode(':', $time);
+        return $clock * 3600 + $minute * 60 + $second;
+    }
 }

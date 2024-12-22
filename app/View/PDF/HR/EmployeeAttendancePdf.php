@@ -1,5 +1,6 @@
 <?php
 
+use ilhamrhmtkbr\App\Helper\NumberHelper;
 use ilhamrhmtkbr\App\Helper\StringHelper;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
 
@@ -131,6 +132,8 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                                     <?= ($key != 'name') ? "class='max-width'" : '' ?>>
                                     <?php if (strpos('date', $key) || strpos('time', $key)) {
                                         echo TimeHelper::getTime($value);
+                                    } elseif ($key == 'late_penalty') {
+                                        echo $value !== null ? NumberHelper::convertNumberToRupiah($value) : '-';
                                     } else {
                                         echo $value;
                                     } ?>

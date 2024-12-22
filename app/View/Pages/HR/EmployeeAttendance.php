@@ -1,5 +1,6 @@
 <?php
 
+use ilhamrhmtkbr\App\Helper\NumberHelper;
 use ilhamrhmtkbr\App\Helper\StringHelper;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
 
@@ -102,6 +103,8 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                                 <td <?= ($key == 'attendance_date' || $key == 'check_in_time' || $key == 'check_out_time' || $key == 'status' || $key == 'created_at' || $key == 'updated_at') ? "style='text-align:center;'" : '' ?>>
                                     <?php if ($key == 'attendance_date' || $key == 'check_in_time' || $key == 'check_out_time' || $key == 'created_at' || $key == 'updated_at') {
                                         echo $value !== null ? TimeHelper::getTime($value) : '-';
+                                    } elseif ($key == 'late_penalty') {
+                                        echo $value !== null ? NumberHelper::convertNumberToRupiah($value) : '-';
                                     } else {
                                         echo $value;
                                     } ?>

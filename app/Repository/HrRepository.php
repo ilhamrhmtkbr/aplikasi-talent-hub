@@ -391,7 +391,7 @@ class HrRepository
             JOIN company_employee_roles AS cer ON e.role_id = cer.id
             WHERE u.email = '$email';
 
-            SELECT ea.attendance_date, ea.check_in_time, ea.check_out_time, ea.status, ea.remarks, ea.created_at, ea.updated_at
+            SELECT ea.attendance_date, ea.check_in_time, ea.check_out_time, ea.status, ea.late_penalty, ea.created_at, ea.updated_at
             FROM employees AS e
             JOIN employee_attendance AS ea ON e.user_id = ea.employee_id
             WHERE e.user_id = '$email';
@@ -499,7 +499,7 @@ class HrRepository
         $totalRows = $countStatement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
         $totalPage = ceil($totalRows / $itemsPerPage);
 
-        $statement = $this->connection->prepare("SELECT u.name, ea.attendance_date, ea.check_in_time, ea.check_out_time, ea.status, ea.remarks, ea.created_at, ea.updated_at
+        $statement = $this->connection->prepare("SELECT u.name, ea.attendance_date, ea.check_in_time, ea.check_out_time, ea.status, ea.late_penalty, ea.created_at, ea.updated_at
             $querySql
             ORDER BY ea.id $orderBy
             LIMIT :limit OFFSET :offset

@@ -1,8 +1,11 @@
 <?php
 
+date_default_timezone_set('Asia/Jakarta');
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use ilhamrhmtkbr\App\Controller\CandidateController;
+use ilhamrhmtkbr\App\Controller\EmployeeController;
 use ilhamrhmtkbr\App\Controller\HomeController;
 use ilhamrhmtkbr\App\Controller\HrController;
 use ilhamrhmtkbr\App\Controller\UserController;
@@ -102,5 +105,20 @@ Router::add('DELETE', '/hr/company/employee/role', HrController::class, 'deleteC
 Router::add('DELETE', '/hr/company/office/department', HrController::class, 'deleteCompanyOfficeDepartment', [AuthMiddleware::class, RoleMiddleware::class]);
 Router::add('DELETE', '/hr/company/office/financial-transaction', HrController::class, 'deleteCompanyOfficeFinancialTransaction', [AuthMiddleware::class, RoleMiddleware::class]);
 Router::add('DELETE', '/hr/company/office/recruitment', HrController::class, 'deleteCompanyOfficeRecruitment', [AuthMiddleware::class, RoleMiddleware::class]);
+
+Router::add('GET', '/employee', EmployeeController::class, 'viewEmployee', [AuthMiddleware::class, RoleMiddleware::class]);
+Router::add('GET', '/employee/attendance/check', EmployeeController::class, 'attendanceCheck', [AuthMiddleware::class, RoleMiddleware::class]);
+Router::add('GET', '/employee/attendance/download', EmployeeController::class, 'DownloadPdfAttendance', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/attendance', EmployeeController::class, 'viewAttendance', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/contracts/download', EmployeeController::class, 'DownloadPdfContracts', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/contracts', EmployeeController::class, 'viewContracts', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/leave-requests/download', EmployeeController::class, 'DownloadPdfLeaveRequests', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/leave-requests', EmployeeController::class, 'viewLeaveRequests', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/overtime/download', EmployeeController::class, 'DownloadPdfOvertime', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/overtime', EmployeeController::class, 'viewOvertime', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/payrolls/download', EmployeeController::class, 'DownloadPdfPayrolls', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/payrolls', EmployeeController::class, 'viewPayrolls', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/project-assignments/download', EmployeeController::class, 'DownloadPdfProjectAssignments', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/employee/project-assignments', EmployeeController::class, 'viewProjectAssignments', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
 
 Router::run();

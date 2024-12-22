@@ -37,7 +37,15 @@ use ilhamrhmtkbr\App\Helper\NumberHelper;
     <div class="card-wrapper">
         <div class="card-wrapper-action">
             <h3>Filter</h3>
-            <a href="/hr/employees/download" target="_blank" class="button btn-primary">Download Pdf</a>
+            <div onclick="
+                const url = new window.URL(window.location.href); 
+                let origin = url.origin;
+                let pathname = url.pathname;
+                let search = url.search;
+                const download = origin + pathname + '/download' + search;
+                window.open(download, '_blank');
+                "
+                class="button btn-primary">Download Pdf</div>
             <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
         </div>
         <hr>
