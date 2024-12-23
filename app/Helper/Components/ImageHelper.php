@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Helper;
+namespace ilhamrhmtkbr\App\Helper\Components;
 
 use ilhamrhmtkbr\App\Exception\UploadImageException;
 

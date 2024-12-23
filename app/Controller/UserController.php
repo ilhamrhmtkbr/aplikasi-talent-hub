@@ -3,12 +3,10 @@
 namespace ilhamrhmtkbr\App\Controller;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\Domain\User;
 use ilhamrhmtkbr\App\Domain\UserAdvancePersonal;
-use ilhamrhmtkbr\App\Exception\UploadImageException;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Facade\Request;
-use ilhamrhmtkbr\App\Helper\BadgeWithCloseHelper;
+use ilhamrhmtkbr\App\Helper\Components\BadgeWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;

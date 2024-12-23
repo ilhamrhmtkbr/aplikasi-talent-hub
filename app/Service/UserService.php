@@ -11,10 +11,10 @@ use ilhamrhmtkbr\App\Domain\UserProfileEducation;
 use ilhamrhmtkbr\App\Domain\UserProfileExperience;
 use ilhamrhmtkbr\App\Domain\UserProfilePortfolio;
 use ilhamrhmtkbr\App\Exception\ValidationException;
-use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Facade\Request;
 use ilhamrhmtkbr\App\Facade\Validation;
-use ilhamrhmtkbr\App\Helper\ImageHelper;
+use ilhamrhmtkbr\App\Helper\Components\ImageHelper;
+use ilhamrhmtkbr\App\Repository\UserRepository;
 
 class UserService
 {

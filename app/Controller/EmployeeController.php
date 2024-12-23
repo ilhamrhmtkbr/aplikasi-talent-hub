@@ -5,7 +5,7 @@ namespace ilhamrhmtkbr\App\Controller;
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Domain\User;
 use ilhamrhmtkbr\App\Exception\ValidationException;
-use ilhamrhmtkbr\App\Helper\AlertWithCloseHelper;
+use ilhamrhmtkbr\App\Helper\Components\AlertWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
 use ilhamrhmtkbr\App\Repository\EmployeeRepository;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
