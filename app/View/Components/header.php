@@ -27,6 +27,11 @@ $path = $_SERVER['PATH_INFO'] ?? '/';
 <body>
     <header>
         <p>Talent Hub</p>
+
+        <svg class="svg-m" style="cursor: pointer;" id="toggle-theme">
+            <use xlink:href='/assets/svg/common.svg?v=<?= time() ?>#dark'></use>
+        </svg>
+
         <form action="/user/logout" method="post">
             <button type="submit" class="button-clear-style">
                 <svg class="svg-m" style="fill: var(--red-color);">

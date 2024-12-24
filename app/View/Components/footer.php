@@ -2,6 +2,33 @@
 <footer>
     <p>footer</p>
 </footer>
+<script>
+    const currentTheme = localStorage.getItem('theme');
+    const toggleBtn = document.getElementById('toggle-theme');
+
+    if (currentTheme) {
+        document.body.className = currentTheme;
+        toggleBtn.setAttribute('style', 'fill:white');
+    } else {
+        toggleBtn.setAttribute('style', 'fill:black');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+        const currentMode = document.body.classList.contains('dark-mode') ? 'dark-mode' : '';
+
+        const newMode = currentMode === 'dark-mode' ? '' : 'dark-mode';
+
+        document.body.className = newMode;
+
+        localStorage.setItem('theme', newMode);
+
+        if (newMode === 'dark-mode') {
+            toggleBtn.setAttribute('style', 'fill:white');
+        } else {
+            toggleBtn.setAttribute('style', 'fill:black');
+        }
+    });
+</script>
 <?php if ($isNeedJsScriptForInputImage) : ?>
     <script>
         const imageInputs = document.querySelectorAll('#imageInput');
