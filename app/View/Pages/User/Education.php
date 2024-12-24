@@ -5,7 +5,8 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 
 <section>
-    <h1><?= $roleName ?> Education</h1>
+    <h1 class="section-title-with-marker">Education</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
 
     <div class="card-wrapper">
         <div class="card-wrapper-action">

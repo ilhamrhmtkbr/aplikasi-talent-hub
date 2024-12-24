@@ -43,7 +43,7 @@ Router::add('DELETE', '/user/profile/experience', UserController::class, 'delete
 Router::add('DELETE', '/user/profile/education', UserController::class, 'deleteProfileEducation', [AuthMiddleware::class]);
 Router::add('DELETE', '/user/profile/portfolio', UserController::class, 'deleteProfilePortfolio', [AuthMiddleware::class]);
 
-Router::add('GET', '/candidate/jobs', CandidateController::class, 'viewJobs', [AuthMiddleware::class]);
+Router::add('GET', '/candidate/jobs', CandidateController::class, 'viewJobs', [AuthMiddleware::class, UrlParameterMiddleware::class]);
 Router::add('GET', '/candidate/job', CandidateController::class, 'viewJob', [AuthMiddleware::class, RoleMiddleware::class]);
 Router::add('POST', '/candidate/job', CandidateController::class, 'postJob', [AuthMiddleware::class, RoleMiddleware::class]);
 Router::add('GET', '/candidate/applied', CandidateController::class, 'viewApplied', [AuthMiddleware::class, RoleMiddleware::class]);

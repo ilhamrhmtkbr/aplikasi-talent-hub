@@ -25,6 +25,13 @@
     font-family: Bold;
 }
 
+.employee__data__item__value{
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
 .employee__link {
     width: max-content;
     gap: var(--l);

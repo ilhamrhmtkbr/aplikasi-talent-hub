@@ -76,6 +76,19 @@ class Router
             }
         }
 
-        View::redirect('/user/login');
+        // kalo route tidak ditemukan jaga jaga
+        $similarUrl = null;
+        $min = PHP_INT_MAX;
+        foreach (self::$routes as $route) {
+            if($route['method'] == 'GET'){
+                $distance = levenshtein($path, $route['path']); // Gunakan $route['path']
+                if ($distance < $min) {
+                    $min = $distance;
+                    $similarUrl = $route['path']; // Simpan hanya path
+                }
+            }
+        }
+
+        View::redirect($similarUrl);
     }
 }

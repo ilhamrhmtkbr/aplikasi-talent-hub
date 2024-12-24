@@ -5,11 +5,18 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 
 <section>
+    <h1 class="section-title-with-marker">Dashboard</h1>
+
     <div class="dashboard__container">
         <h2>Advanced</h2>
 
         <div class="card-wrapper">
-            <p class="dashboard__data__title">Personal</p>
+            <div class="dashboard__data__title">
+                <svg class="dashboard__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#personal"></use>
+                </svg>
+                <p>Personal</p>
+            </div>
             <div class="dashboard__data__box">
                 <div class="dashboard__data__wrapper">
                     <div class="dashboard__data__item__key">Name</div>
@@ -39,14 +46,19 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
             <a href="/user/advance/personal" class="dashboard__link">
                 <svg class="dashboard__link__svg">
-                    <use xlink:href="/assets/svg/common?v=<?= time() ?>#education"></use>
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#edit"></use>
                 </svg>
                 <p class="dashboard__link__p">Edit</p>
             </a>
         </div>
 
         <div class="card-wrapper">
-            <p class="dashboard__data__title">Skills</p>
+            <div class="dashboard__data__title">
+                <svg class="dashboard__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#skill"></use>
+                </svg>
+                <p>Skills</p>
+            </div>
             <?php if ($data['user_advance_skills']) : ?>
                 <div class="table-box">
                     <table>
@@ -77,14 +89,19 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
             <a href="/user/advance/skill" class="dashboard__link">
                 <svg class="dashboard__link__svg">
-                    <use xlink:href="/assets/svg/common?v=<?= time() ?>#skill"></use>
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#edit"></use>
                 </svg>
                 <p class="dashboard__link__p">Edit</p>
             </a>
         </div>
 
         <div class="card-wrapper">
-            <p class="dashboard__data__title">Socials</p>
+            <div class="dashboard__data__title">
+                <svg class="dashboard__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#social"></use>
+                </svg>
+                <p>Socials</p>
+            </div>
             <?php if ($data['user_advance_socials']) : ?>
                 <div class="table-box">
                     <table>
@@ -115,7 +132,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
             <a href="/user/advance/social" class="dashboard__link">
                 <svg class="dashboard__link__svg">
-                    <use xlink:href="/assets/svg/common?v=<?= time() ?>#social"></use>
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#edit"></use>
                 </svg>
                 <p class="dashboard__link__p">Edit</p>
             </a>
@@ -127,7 +144,12 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     <div class="dashboard__container">
         <h2>Profile</h2>
         <div class="card-wrapper">
-            <p class="dashboard__data__title">Education</p>
+            <div class="dashboard__data__title">
+                <svg class="dashboard__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#education"></use>
+                </svg>
+                <p>Education</p>
+            </div>
 
             <?php if ($data['user_profile_education']) : ?>
                 <div class="table-box">
@@ -161,13 +183,18 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
             <a href="/user/profile/education" class="dashboard__link">
                 <svg class="dashboard__link__svg">
-                    <use xlink:href="/assets/svg/common?v=<?= time() ?>#education"></use>
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#edit"></use>
                 </svg>
                 <p class="dashboard__link__p">Edit</p>
             </a>
         </div>
         <div class="card-wrapper">
-            <p class="dashboard__data__title">Experience</p>
+            <div class="dashboard__data__title">
+                <svg class="dashboard__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#experience"></use>
+                </svg>
+                <p>Experience</p>
+            </div>
 
             <?php if ($data['user_profile_experience']) : ?>
                 <div class="table-box">
@@ -201,13 +228,18 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
             <a href="/user/profile/experience" class="dashboard__link">
                 <svg class="dashboard__link__svg">
-                    <use xlink:href="/assets/svg/common?v=<?= time() ?>#experience"></use>
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#edit"></use>
                 </svg>
                 <p class="dashboard__link__p">Edit</p>
             </a>
         </div>
         <div class="card-wrapper">
-            <p class="dashboard__data__title">Portfolio</p>
+            <div class="dashboard__data__title">
+                <svg class="dashboard__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#portfolio"></use>
+                </svg>
+                <p>Portfolio</p>
+            </div>
 
             <?php if ($data['user_profile_portfolio']) : ?>
                 <div class="table-box">
@@ -239,7 +271,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
             <a href="/user/profile/portfolio" class="dashboard__link">
                 <svg class="dashboard__link__svg">
-                    <use xlink:href="/assets/svg/common?v=<?= time() ?>#portfolio"></use>
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#edit"></use>
                 </svg>
                 <p class="dashboard__link__p">Edit</p>
             </a>

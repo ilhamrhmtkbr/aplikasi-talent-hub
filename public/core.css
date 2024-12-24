@@ -402,7 +402,7 @@ input::placeholder {
 
 /* form */
 
-/* card */
+/* img */
 .picture-default {
     width: 111px;
     height: 111px;
@@ -416,7 +416,37 @@ input::placeholder {
     border-radius: 9999px;
 }
 
-/* card */
+/* img */
+
+/* breadcumb */
+.breadcrumb {
+    display: flex;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s) var(--xxs);
+    padding: var(--xs);
+    font-size: var(--s);
+    background: var(--third-bg-color);
+    border-radius: var(--radius-s);
+    border: var(--border);
+    width: max-content;
+    color: var(--link-color);
+}
+
+.breadcrumb-item {
+    background: var(--bg-color);
+    padding: 2px var(--xs);
+    border-radius: var(--radius-s);
+    color: var(--link-color);
+    text-transform: capitalize;
+}
+.breadcrumb-item:hover,
+.breadcrumb-item.active {
+    color: var(--blue-color);
+}
+
+/* breadcumb */
 
 /* card */
 .card-wrapper {
@@ -829,6 +859,19 @@ input::placeholder {
     text-align: center;
     font-family: Bold;
     font-weight: bold;
+}
+
+.section-title-with-marker {
+    font-size: var(--xx);
+    font-family: Bold;
+    font-weight: bold;
+    background-color: var(--transblue-color);
+    border-left: var(--blue-color) 10px solid;
+    color: var(--blue-color);
+    width: max-content;
+    height: max-content;
+    padding-left: var(--m);
+    padding-right: var(--m);
 }
 
 .text-center {

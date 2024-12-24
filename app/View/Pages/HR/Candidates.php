@@ -4,6 +4,9 @@ use ilhamrhmtkbr\App\Helper\StringHelper;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 <section>
+    <h1 class="section-title-with-marker">Candidates</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
+
     <div class="card-wrapper">
         <div class="card-wrapper-action">
             <h3>Filter</h3>

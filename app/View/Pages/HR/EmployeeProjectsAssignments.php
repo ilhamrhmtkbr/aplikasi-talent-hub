@@ -6,6 +6,9 @@ use ilhamrhmtkbr\App\Helper\NumberHelper;
 
 ?>
 <section>
+    <h1 class="section-title-with-marker">Employee Projects Assignments</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
+
     <div class="card-wrapper">
         <div class="card-wrapper-action">
             <h3>Filter</h3>

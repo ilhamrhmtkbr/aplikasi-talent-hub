@@ -1,20 +1,30 @@
 <section>
-    <div class="filters">
-        <?php
+    <h1 class="section-title-with-marker">Applied</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
 
-        use ilhamrhmtkbr\App\Helper\StringHelper;
-        use ilhamrhmtkbr\App\Helper\TimeHelper;
+    <div class="card-wrapper">
+        <div class="card-wrapper-action">
+            <h3>Filter</h3>
+            <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
+        </div>
+        <hr>
+        <div class="filters">
+            <?php
 
-        $searchAction = '/candidate/applied';
-        $searchPlaceholder = 'Institution...';
-        require_once __DIR__ . '/../../Components/_filter/BySearch.php';
+            use ilhamrhmtkbr\App\Helper\StringHelper;
+            use ilhamrhmtkbr\App\Helper\TimeHelper;
 
-        $listName = 'Sort';
-        $listItem = ['old', 'new'];
-        $listValue = ['ASC', 'DESC'];
-        $listUrl = '/candidate/applied?orderBy';
-        require_once __DIR__ . '/../../Components/_filter/ByList.php';
-        ?>
+            $searchAction = '/candidate/applied';
+            $searchPlaceholder = 'Institution...';
+            require_once __DIR__ . '/../../Components/_filter/BySearch.php';
+
+            $listName = 'Sort';
+            $listParam = 'orderBy';
+            $listItem = ['old', 'new'];
+            $listValue = ['ASC', 'DESC'];
+            require_once __DIR__ . '/../../Components/_filter/ByList.php';
+            ?>
+        </div>
     </div>
 
     <?php if (count($data['results']) > 0) : ?>
@@ -42,7 +52,7 @@
                                 } ?>
                                 <td <?= $key == 'status' ? "style='text-align:center;'" : '' ?>
                                     <?= $key == 'job_description' ? "class='fit'" : '' ?> />
-                                <?= $key == 'created_at' ? TimeHelper::getTimeBasic($value) : $value ?>
+                                <?= ($key == 'created_at'||$key == 'updated_at') ? TimeHelper::getTimeBasic($value) : $value ?>
                                 </td>
                             <?php endforeach ?>
                         </tr>

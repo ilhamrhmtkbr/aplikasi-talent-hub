@@ -6,6 +6,9 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 
 <section>
+    <h1 class="section-title-with-marker">Employee Details</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
+
     <div class="employee__container">
         <h2>Employee</h2>
 

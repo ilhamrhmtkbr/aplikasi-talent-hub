@@ -5,7 +5,8 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 
 ?>
 <section>
-    <h2>Employee</h2>
+    <h1 class="section-title-with-marker">Employee</h1>
+
     <div class="card-wrapper">
         <p class="employee__data__title">Personal</p>
         <div class="employee__data__box">

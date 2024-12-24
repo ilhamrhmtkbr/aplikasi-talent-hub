@@ -1,4 +1,7 @@
 <section>
+    <h1 class="section-title-with-marker">Company Dashboard</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
+
     <div class="card-wrapper">
         <h3>Employee</h3>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--m);">

@@ -6,17 +6,15 @@
         </svg>
     </div>
     <div class="sidebar-menu-element">
-        <a href="/user/dashboard" data-tooltip="Dashboard" class="sidebar-menu-item <?= $path == '/user/dashboard' ? 'active' : null ?>">
+        <a href="/user/dashboard" data-tooltip="Profile" class="sidebar-menu-item <?= strpos($path, 'user') ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
-                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
+                <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#home"></use>
             </svg>
             <p>Dashboard</p>
         </a>
-    </div>
-    <div class="sidebar-menu-element">
-        <a href="/employee" data-tooltip="Employee" class="sidebar-menu-item <?= $path == '/employee' ? 'active' : null ?>">
+        <a href="/employee" data-tooltip="Employee" class="sidebar-menu-item <?= strpos($path, 'employee') ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
-                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
+                <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#applied"></use>
             </svg>
             <p>Employee</p>
         </a>

@@ -6,6 +6,9 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 
 <section>
+    <h1 class="section-title-with-marker">Attendance</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
+
     <div class="card-wrapper" style="width: max-content; height: max-content;">
         <img src="/assets/employee-check.png" style="width: 150px; height: 150px;">
         <hr>

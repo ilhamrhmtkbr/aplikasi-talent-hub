@@ -1,5 +1,6 @@
 <section>
-    <h1><?= $roleName ?></h1>
+    <h1 class="section-title-with-marker">Form Personal</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
 
     <br id="update-name">
     <form action="/user/update-name" method="POST" class="gen-form">

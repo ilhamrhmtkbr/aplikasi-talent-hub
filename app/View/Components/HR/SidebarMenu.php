@@ -6,27 +6,27 @@
         </svg>
     </div>
     <div class="sidebar-menu-element">
-        <a href="/user/dashboard" data-tooltip="Profile" class="sidebar-menu-item <?= $path == '/user/profile' ? 'active' : null ?>">
+        <a href="/user/dashboard" data-tooltip="Profile" class="sidebar-menu-item <?= strpos($path, 'user') ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
-                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#profile"></use>
+                <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#home"></use>
             </svg>
             <p>Dashboard</p>
         </a>
-        <a href="/hr/candidates" data-tooltip="Candidates" class="sidebar-menu-item <?= $path == '/hr/candidates' ? 'active' : null ?>">
+        <a href="/hr/candidates" data-tooltip="Candidates" class="sidebar-menu-item <?= strpos($path, 'candidate') ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
-                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#candidates"></use>
+                <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#applied"></use>
             </svg>
             <p>Candidates</p>
         </a>
-        <a href="/hr/employees" data-tooltip="Employees" class="sidebar-menu-item <?= $path == '/hr/employees' ? 'active' : null ?>">
+        <a href="/hr/employees" data-tooltip="Employees" class="sidebar-menu-item <?= strpos($path, 'employee') ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
-                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#employees"></use>
+                <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#jobs"></use>
             </svg>
             <p>Employees</p>
         </a>
-        <a href="/hr/company" data-tooltip="Company" class="sidebar-menu-item <?= $path == '/hr/company' ? 'active' : null ?>">
+        <a href="/hr/company" data-tooltip="Company" class="sidebar-menu-item <?= strpos($path, 'comp') ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
-                <use xlink:href="/assets/svg/common.svg?v=<?= time() ?>#company"></use>
+                <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#company"></use>
             </svg>
             <p>Company</p>
         </a>

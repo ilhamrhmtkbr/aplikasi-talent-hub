@@ -4,20 +4,28 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 
 <section>
-    <h1>Jobs</h1>
+    <h1 class="section-title-with-marker">Jobs</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
 
-    <div class="filters">
-        <?php
-        $searchAction = '/candidate/jobs';
-        $searchPlaceholder = 'Job Title';
-        require_once __DIR__ . '/../../Components/_filter/BySearch.php';
+    <div class="card-wrapper">
+        <div class="card-wrapper-action">
+            <h3>Filter</h3>
+            <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
+        </div>
+        <hr>
+        <div class="filters">
+            <?php
+            $searchAction = '/candidate/jobs';
+            $searchPlaceholder = 'Job Title';
+            require_once __DIR__ . '/../../Components/_filter/BySearch.php';
 
-        $listName = 'Sort';
-        $listItem = ['old', 'new'];
-        $listValue = ['ASC', 'DESC'];
-        $listUrl = '/candidate/jobs?orderBy';
-        require_once __DIR__ . '/../../Components/_filter/ByList.php';
-        ?>
+            $listName = 'Sort';
+            $listParam = 'orderBy';
+            $listItem = ['old', 'new'];
+            $listValue = ['ASC', 'DESC'];
+            require_once __DIR__ . '/../../Components/_filter/ByList.php';
+            ?>
+        </div>
     </div>
 
     <?php if (count($data['results']) > 0) : ?>

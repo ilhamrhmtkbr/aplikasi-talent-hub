@@ -3,7 +3,9 @@
 use ilhamrhmtkbr\App\Helper\TimeHelper;
 ?>
 <section>
-    <hr>
+    <h1 class="section-title-with-marker">Job Detail</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
+
     <div>
         <h1 style="text-decoration: underline; margin-bottom: var(--m);">Jobs</h1>
         <h3><?= $data['job_title'] ?></h3>

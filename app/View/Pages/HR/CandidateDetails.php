@@ -10,9 +10,10 @@ if (!isset($_GET['id'])) {
 ?>
 
 <section>
-    <div class="candidate__details__container">
-        <h2>Candidate</h2>
+    <h1 class="section-title-with-marker">Candidate Details</h1>
+    <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
 
+    <div class="candidate__details__container">
         <img src="/assets/img/<?= isset($data['user_personal']) ? $data['user_personal'][0]['image'] : '' ?>" alt="Photo">
 
         <div class="card-wrapper">
