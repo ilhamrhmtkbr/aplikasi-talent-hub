@@ -146,10 +146,8 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                                 <a href="#form-update-employee-payroll" class="edit"
                                     data-payroll_id="<?= $items['id'] ?>"
                                     data-email="<?= $items['email'] ?>"
-                                    data-payrollmonth="<?= $items['payroll_month'] ?>"
+                                    data-payrollmonth="<?= substr($items['payroll_month'], 0, -3) ?>"
                                     data-basesalary="<?= $items['base_salary'] ?>"
-                                    data-totalovertime="<?= $items['total_overtime'] ?>"
-                                    data-latepenalties="<?= $items['late_penalties'] ?>"
                                     data-status="<?= $items['status'] ?>"
                                     data-paymentdate="<?= $items['payment_date'] ?>"
                                     data-remarks="<?= $items['remarks'] ?>">Edit</a>
@@ -200,17 +198,11 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
         require __DIR__ . '/../../Components/_form/InputText.php';
 
         $name = 'payroll_month';
-        $inputType = 'date';
+        $inputType = 'month';
         require __DIR__ . '/../../Components/_form/InputText.php';
 
         $name = 'base_salary';
         $inputType = 'number';
-        require __DIR__ . '/../../Components/_form/InputText.php';
-
-        $name = 'total_overtime';
-        require __DIR__ . '/../../Components/_form/InputText.php';
-
-        $name = 'late_penalties';
         require __DIR__ . '/../../Components/_form/InputText.php';
 
         $name = 'status';
@@ -244,8 +236,6 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
             document.querySelector('input[name="email"]').readOnly = true;
             document.querySelector('input[name="payroll_month"]').setAttribute('value', this.dataset.payrollmonth);
             document.querySelector('input[name="base_salary"]').setAttribute('value', this.dataset.basesalary);
-            document.querySelector('input[name="total_overtime"]').setAttribute('value', this.dataset.totalovertime);
-            document.querySelector('input[name="late_penalties"]').setAttribute('value', this.dataset.latepenalties);
             document.querySelector('select[name="status"]').setAttribute('value', this.dataset.status);
             document.querySelector('input[name="payment_date"]').setAttribute('value', this.dataset.paymentdate);
             document.querySelector('input[name="remarks"]').setAttribute('value', this.dataset.remarks);

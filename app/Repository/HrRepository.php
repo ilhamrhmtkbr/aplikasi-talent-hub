@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\App\Repository;
 
 use ilhamrhmtkbr\App\Config\Database;
+use DateTime;
 use ilhamrhmtkbr\App\Domain\Candidates;
 use ilhamrhmtkbr\App\Domain\EmployeePayrolls;
 use ilhamrhmtkbr\App\Domain\Employees;
@@ -1082,46 +1083,70 @@ class HrRepository
 
     public function isThereAnyEmployeePayroll(EmployeePayrolls $employeePayrolls): bool
     {
-        $statement = $this->connection->prepare("SELECT employee_id FROM employee_payrolls WHERE employee_id = ? AND payment_date = ?");
-        $statement->execute([$employeePayrolls->employee_id, $employeePayrolls->payment_date]);
+        $statement = $this->connection->prepare("SELECT employee_id FROM employee_payrolls WHERE employee_id = ? AND payroll_month = ?");
+        $statement->execute([$employeePayrolls->employee_id, $employeePayrolls->payroll_month]);
 
         return $statement->fetch() !== false;
     }
 
-    public function saveEmployeePayroll(EmployeePayrolls $employeePayrolls): EmployeePayrolls
+    public function findEmployeeTotalOvertime(EmployeePayrolls $employeePayroll): int
+    {
+        $statement = $this->connection->prepare("SELECT SUM(total_payment) AS total FROM employee_overtime WHERE employee_id = ? AND overtime_date BETWEEN ? AND ?");
+
+        $nextMonth = new DateTime($employeePayroll->payroll_month);
+        $nextMonth->modify('+1 month');
+
+        $statement->execute([$employeePayroll->employee_id, $employeePayroll->payroll_month, $nextMonth->format('Y-m-d')]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
+    }
+
+    public function findEmployeeLatePenalties(EmployeePayrolls $employeePayroll): int
+    {
+        $statement = $this->connection->prepare("SELECT SUM(late_penalty) AS total FROM employee_attendance WHERE employee_id = ? AND attendance_date BETWEEN ? AND ?");
+
+        $nextMonth = new DateTime($employeePayroll->payroll_month);
+        $nextMonth->modify('+1 month');
+
+        $statement->execute([$employeePayroll->employee_id, $employeePayroll->payroll_month, $nextMonth->format('Y-m-d')]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
+    }
+
+    public function saveEmployeePayroll(EmployeePayrolls $employeePayroll): EmployeePayrolls
     {
         $statement = $this->connection->prepare("INSERT INTO employee_payrolls 
                 (employee_id, payroll_month, base_salary, total_overtime, late_penalties, status, payment_date, remarks) 
             VALUES(?,?,?,?,?,?,?,?)");
         $statement->execute([
-            $employeePayrolls->employee_id,
-            $employeePayrolls->payroll_month,
-            $employeePayrolls->base_salary,
-            $employeePayrolls->total_overtime,
-            $employeePayrolls->late_penalties,
-            $employeePayrolls->status,
-            $employeePayrolls->payment_date,
-            $employeePayrolls->remarks
+            $employeePayroll->employee_id,
+            $employeePayroll->payroll_month,
+            $employeePayroll->base_salary,
+            $employeePayroll->total_overtime,
+            $employeePayroll->late_penalties,
+            $employeePayroll->status,
+            $employeePayroll->payment_date,
+            $employeePayroll->remarks
         ]);
 
-        return $employeePayrolls;
+        return $employeePayroll;
     }
 
-    public function editEmployeePayroll(EmployeePayrolls $employeePayrolls): EmployeePayrolls
+    public function editEmployeePayroll(EmployeePayrolls $employeePayroll): EmployeePayrolls
     {
         $statement = $this->connection->prepare("UPDATE employee_payrolls SET payroll_month = ?, base_salary = ?, total_overtime = ?, late_penalties = ?, status = ?, payment_date = ?, remarks = ? WHERE id = ?");
         $statement->execute([
-            $employeePayrolls->payroll_month,
-            $employeePayrolls->base_salary,
-            $employeePayrolls->total_overtime,
-            $employeePayrolls->late_penalties,
-            $employeePayrolls->status,
-            $employeePayrolls->payment_date,
-            $employeePayrolls->remarks,
-            $employeePayrolls->id
+            $employeePayroll->payroll_month,
+            $employeePayroll->base_salary,
+            $employeePayroll->total_overtime,
+            $employeePayroll->late_penalties,
+            $employeePayroll->status,
+            $employeePayroll->payment_date,
+            $employeePayroll->remarks,
+            $employeePayroll->id
         ]);
 
-        return $employeePayrolls;
+        return $employeePayroll;
     }
 
     public function destroyEmployeePayroll(string|int $id): void

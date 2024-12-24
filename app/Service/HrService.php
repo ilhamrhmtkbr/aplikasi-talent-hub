@@ -454,10 +454,15 @@ class HrService
             $employeePayroll = new EmployeePayrolls();
             $employeePayroll->id = $request->id;
             $employeePayroll->employee_id = $request->email;
-            $employeePayroll->payroll_month = $request->payroll_month;
+            $employeePayroll->payroll_month = $request->payroll_month . '-01';
             $employeePayroll->base_salary = $request->base_salary;
-            $employeePayroll->total_overtime = $request->total_overtime;
-            $employeePayroll->late_penalties = $request->late_penalties;
+
+            $totalOvertime = $this->hrRepository->findEmployeeTotalOvertime($employeePayroll);
+            $employeePayroll->total_overtime = $totalOvertime;
+
+            $latePenalties = $this->hrRepository->findEmployeeLatePenalties($employeePayroll);
+            $employeePayroll->late_penalties = $latePenalties;
+
             $employeePayroll->status = $request->status;
             $employeePayroll->payment_date = $request->payment_date;
             $employeePayroll->remarks = $request->remarks;
@@ -466,7 +471,11 @@ class HrService
                 $this->hrRepository->editEmployeePayroll($employeePayroll);
             } else {
                 if ($this->hrRepository->isThereAnyEmployee($employee)) {
-                    $this->hrRepository->saveEmployeePayroll($employeePayroll);
+                    if (!$this->hrRepository->isThereAnyEmployeePayroll($employeePayroll)) {
+                        $this->hrRepository->saveEmployeePayroll($employeePayroll);
+                    } else {
+                        throw new ValidationException(['float' => 'Payroll sudah dibuat']);
+                    }
                 } else {
                     throw new ValidationException(['float' => 'Employee ngga ada!']);
                 }
@@ -485,8 +494,6 @@ class HrService
             'email' => [$request->email, 'mustBeEmail'],
             'payroll_month' => [$request->payroll_month, 'required'],
             'base_salary' => [$request->base_salary, 'required|mustNumeric'],
-            'total_overtime' => [$request->total_overtime, 'required|mustNumeric'],
-            'late_penalties' => [$request->late_penalties, 'required'],
             'status' => [$request->status, 'required'],
             'payment_date' => [$request->payment_date, 'required'],
             'remarks' => [$request->remarks, 'required'],
