@@ -18,7 +18,7 @@
             </svg>
             <p>Candidates</p>
         </a>
-        <a href="/hr/employees" data-tooltip="Employees" class="sidebar-menu-item <?= strpos($path, 'employee') ? 'active' : null ?>">
+        <a href="/hr/employees" data-tooltip="Employees" class="sidebar-menu-item <?= (strpos($path, 'employee') && !strpos($path, 'company')) ? 'active' : null ?>">
             <svg class="sidebar-menu-svg">
                 <use xlink:href="/assets/svg/sidebar-menu.svg?v=<?= time() ?>#jobs"></use>
             </svg>

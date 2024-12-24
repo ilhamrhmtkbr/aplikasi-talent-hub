@@ -26,13 +26,24 @@ class RoleMiddleware implements Middleware
         $user = $this->sessionService->current();
         $path = $_SERVER['PATH_INFO'] ?? '';
 
-        if ($result = $this->userRepository->findUserLoginRole($user) == null) {
-            if (strpos('hr', $path) || strpos('employee', $path)) {
+        $result = $this->userRepository->findUserLoginRole($user);
+
+        if ($result == null) {
+            if (str_contains($path, 'hr') || str_contains($path, 'employee')) {
                 View::redirect('/candidate/jobs');
             }
         } else {
-            if (strpos('candidate', $path)) {
-                View::redirect("/$result/profile");
+            if (str_contains($path, '/')) {
+                $fragmentPath = explode('/', $path);
+                if ($result == 'HRD') {
+                    if (!str_contains($result, strtoupper($fragmentPath[1]))) {
+                        View::redirect('/user/dashboard');
+                    }
+                } else {
+                    if (str_contains('hr', $fragmentPath[1])) {
+                        View::redirect('/user/dashboard');
+                    }
+                }
             }
         }
     }
