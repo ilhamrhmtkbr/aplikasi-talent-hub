@@ -14,10 +14,17 @@ if (!isset($_GET['id'])) {
     <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
 
     <div class="candidate__details__container">
+        <h2>Advanced</h2>
+
         <img src="/assets/img/<?= isset($data['user_personal']) ? $data['user_personal'][0]['image'] : '' ?>" alt="Photo">
 
         <div class="card-wrapper">
-            <p class="candidate__details__data__title">Personal</p>
+            <div class="candidate__details__data__title">
+                <svg class="candidate__details__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#personal"></use>
+                </svg>
+                <p>Personal</p>
+            </div>
             <div class="candidate__details__data__box">
                 <?php if (isset($data['user_personal'][0]) && $data['user_personal'][0]) : ?>
                     <div class="candidate__details__data__wrapper">
@@ -51,7 +58,12 @@ if (!isset($_GET['id'])) {
         </div>
 
         <div class="card-wrapper">
-            <p class="candidate__details__data__title">Skills</p>
+            <div class="candidate__details__data__title">
+                <svg class="candidate__details__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#skill"></use>
+                </svg>
+                <p>Skills</p>
+            </div>
             <?php if ($data['user_skills']) : ?>
                 <div class="table-box">
                     <table>
@@ -82,7 +94,12 @@ if (!isset($_GET['id'])) {
         </div>
 
         <div class="card-wrapper">
-            <p class="candidate__details__data__title">Socials</p>
+            <div class="candidate__details__data__title">
+                <svg class="candidate__details__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#social"></use>
+                </svg>
+                <p>Socials</p>
+            </div>
             <?php if ($data['user_socials']) : ?>
                 <div class="table-box">
                     <table>
@@ -118,7 +135,12 @@ if (!isset($_GET['id'])) {
     <div class="candidate__details__container">
         <h2>Profile</h2>
         <div class="card-wrapper">
-            <p class="candidate__details__data__title">Education</p>
+            <div class="candidate__details__data__title">
+                <svg class="candidate__details__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#education"></use>
+                </svg>
+                <p>Education</p>
+            </div>
 
             <?php if ($data['user_education']) : ?>
                 <div class="table-box">
@@ -152,7 +174,12 @@ if (!isset($_GET['id'])) {
         </div>
 
         <div class="card-wrapper">
-            <p class="candidate__details__data__title">Experience</p>
+            <div class="candidate__details__data__title">
+                <svg class="candidate__details__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#experience"></use>
+                </svg>
+                <p>Experience</p>
+            </div>
 
             <?php if ($data['user_experience']) : ?>
                 <div class="table-box">
@@ -186,7 +213,12 @@ if (!isset($_GET['id'])) {
         </div>
 
         <div class="card-wrapper">
-            <p class="candidate__details__data__title">Portfolio</p>
+            <div class="candidate__details__data__title">
+                <svg class="candidate__details__data__svg">
+                    <use xlink:href="/assets/svg/user.svg?v=<?= time() ?>#portfolio"></use>
+                </svg>
+                <p>Portfolio</p>
+            </div>
 
             <?php if ($data['user_portfolio']) : ?>
                 <div class="table-box">

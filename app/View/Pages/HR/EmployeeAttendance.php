@@ -91,7 +91,6 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                             } ?>
                             <th><?= StringHelper::toCapitalize($key) ?></th>
                         <?php endforeach ?>
-                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -103,7 +102,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                                 <?php if ($key == 'id' || $key == 'email') {
                                     continue;
                                 } ?>
-                                <td <?= ($key == 'attendance_date' || $key == 'check_in_time' || $key == 'check_out_time' || $key == 'status' || $key == 'created_at' || $key == 'updated_at') ? "style='text-align:center;'" : '' ?>>
+                                <td <?= ($key == 'attendance_date' || $key == 'check_in_time' || $key == 'check_out_time' || $key == 'status' || $key == 'created_at' || $key == 'updated_at' || $key == 'late_penalty') ? "style='text-align:center;'" : '' ?>>
                                     <?php if ($key == 'attendance_date' || $key == 'check_in_time' || $key == 'check_out_time' || $key == 'created_at' || $key == 'updated_at') {
                                         echo $value !== null ? TimeHelper::getTime($value) : '-';
                                     } elseif ($key == 'late_penalty') {

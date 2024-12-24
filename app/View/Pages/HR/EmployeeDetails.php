@@ -3,6 +3,11 @@
 use ilhamrhmtkbr\App\Helper\NumberHelper;
 use ilhamrhmtkbr\App\Helper\StringHelper;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
+
+if (!isset($_GET['id'])) {
+    header('Location: ' . '/hr/employees');
+    exit;
+}
 ?>
 
 <section>
@@ -85,7 +90,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                     </table>
                 </div>
             <?php else : ?>
-                <p class="text-error-msg"> Anda belum mengatur data </p>
+                <p class="text-error-msg"> Employee belum mengatur data </p>
             <?php endif ?>
 
         </div>
@@ -127,7 +132,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                     </table>
                 </div>
             <?php else : ?>
-                <p class="text-error-msg"> Anda belum mengatur data </p>
+                <p class="text-error-msg"> Employee belum mengatur data </p>
             <?php endif ?>
 
         </div>
@@ -166,7 +171,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                     </table>
                 </div>
             <?php else : ?>
-                <p class="text-error-msg"> Anda belum mengatur data </p>
+                <p class="text-error-msg"> Employee belum mengatur data </p>
             <?php endif ?>
 
         </div>
@@ -209,7 +214,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                     </table>
                 </div>
             <?php else : ?>
-                <p class="text-error-msg"> Anda belum mengatur data </p>
+                <p class="text-error-msg"> Employee belum mengatur data </p>
             <?php endif ?>
 
         </div>
@@ -250,7 +255,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                     </table>
                 </div>
             <?php else : ?>
-                <p class="text-error-msg"> Anda belum mengatur data </p>
+                <p class="text-error-msg"> Employee belum mengatur data </p>
             <?php endif ?>
         </div>
 
@@ -289,7 +294,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                     </table>
                 </div>
             <?php else : ?>
-                <p class="text-error-msg"> Anda belum mengatur data </p>
+                <p class="text-error-msg"> Employee belum mengatur data </p>
             <?php endif ?>
         </div>
     </div>

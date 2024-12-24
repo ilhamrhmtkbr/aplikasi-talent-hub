@@ -72,3 +72,27 @@
 .employee__link:hover .employee__link__svg {
     fill: white;
 }
+
+@media screen and (max-width: 600px) {
+    .card-wrapper {
+        border-top: var(--border);
+        border-bottom: var(--border);
+        border-radius: unset;
+        box-shadow: unset;
+        padding: var(--s) 0;
+        margin-bottom: var(--l);
+    }
+
+    .card-wrapper:last-child {
+        margin-bottom: 0;
+    }
+
+    .employee__container {
+        padding: 0;
+        border: none;
+    }
+
+    .employee__container h2 {
+        margin-bottom: 0;
+    }
+}

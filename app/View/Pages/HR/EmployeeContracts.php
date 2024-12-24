@@ -147,7 +147,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     <br>
 
     <form action="/hr/employee/contract" method="POST" class="gen-form">
-        <p class="gen-form-title"><span>Add</span> Employee Contracts</p>
+        <p class="gen-form-title"><span id='form-title'>Add</span> Employee Contracts</p>
         <input type="hidden" name="id" id="editId" value="">
         <?php
 
@@ -189,7 +189,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     const buttonEdit = document.querySelectorAll('.edit');
     buttonEdit.forEach((button) => {
         button.addEventListener('click', function() {
-            document.getElementsByTagName('span')[0].innerHTML = 'Update';
+            document.getElementById('form-title').innerHTML = 'Update';
             document.querySelector('#editId').setAttribute('value', this.dataset.contractid);
             document.querySelector('input[name="employee_id"]').setAttribute('value', this.dataset.employeeid);
             document.querySelector('input[name="employee_id"]').readOnly = true;

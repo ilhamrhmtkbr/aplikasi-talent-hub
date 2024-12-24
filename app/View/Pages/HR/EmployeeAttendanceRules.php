@@ -115,7 +115,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     <br>
 
     <form action="/hr/employee/attendance-rule" method="POST" class="gen-form">
-        <p class="gen-form-title"><span>Add</span> Employee Attendance Rule</p>
+        <p class="gen-form-title"><span id="form-title">Add</span> Employee Attendance Rule</p>
         <input type="hidden" name="id" id="editId" value="">
         <?php
 
@@ -155,7 +155,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     const buttonEdit = document.querySelectorAll('.edit');
     buttonEdit.forEach((button) => {
         button.addEventListener('click', function() {
-            document.getElementsByTagName('span')[0].innerHTML = 'Update';
+            document.getElementById('form-title').innerHTML = 'Update';
             document.querySelector('#editId').setAttribute('value', this.dataset.attendanceruleid);
             document.querySelector('input[name="rule_name"]').setAttribute('value', this.dataset.rulename);
             document.querySelector('input[name="start_time"]').value = this.dataset.starttime;

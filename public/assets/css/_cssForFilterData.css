@@ -3,12 +3,14 @@
     align-items: center;
     flex-wrap: wrap;
     gap: var(--m);
+    box-sizing: border-box;
 }
 
 .filter-data-by-search {
     display: flex;
     gap: var(--m);
     align-items: center;
+    box-sizing: border-box;
 }
 
 .filter-data-by-list,
@@ -63,4 +65,19 @@
 
 .filter-data-by-list-close:hover {
     text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    .card-wrapper {
+        border-top: var(--border);
+        border-bottom: var(--border);
+        border-radius: unset;
+        box-shadow: unset;
+        padding: var(--s) 0;
+        margin-bottom: var(--l);
+    }
+
+    .card-wrapper:last-child {
+        margin-bottom: 0;
+    }
 }

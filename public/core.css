@@ -423,6 +423,7 @@ input::placeholder {
     display: flex;
     box-sizing: border-box;
     flex-wrap: wrap;
+    box-sizing: border-box;
     align-items: center;
     gap: var(--s) var(--xxs);
     padding: var(--xs);
@@ -430,7 +431,8 @@ input::placeholder {
     background: var(--third-bg-color);
     border-radius: var(--radius-s);
     border: var(--border);
-    width: max-content;
+    width: 100%;
+    max-width: 85vw;
     color: var(--link-color);
 }
 
@@ -441,6 +443,7 @@ input::placeholder {
     color: var(--link-color);
     text-transform: capitalize;
 }
+
 .breadcrumb-item:hover,
 .breadcrumb-item.active {
     color: var(--blue-color);
@@ -478,6 +481,7 @@ input::placeholder {
     gap: var(--m);
     width: 100%;
     font-size: var(--s);
+    flex-wrap: wrap;
 }
 
 .card-wrapper-action .edit {
@@ -869,9 +873,15 @@ input::placeholder {
     border-left: var(--blue-color) 10px solid;
     color: var(--blue-color);
     width: max-content;
+    max-width: 85vw;
     height: max-content;
+    box-sizing: border-box;
     padding-left: var(--m);
     padding-right: var(--m);
+    hyphens: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
 }
 
 .text-center {
@@ -1354,6 +1364,7 @@ input::placeholder {
 
     .sidebar-menu-element {
         grid-template-columns: repeat(4, 1fr);
+        padding-bottom: var(--s);
     }
 
     .sidebar-menu.active .sidebar-menu-button {
@@ -1422,6 +1433,25 @@ input::placeholder {
 }
 
 @media screen and (max-width: 512px) {
+    .section-title-with-marker {
+        font-size: var(--l);
+        border-width: 5px;
+        padding-left: var(--xxs);
+    }
+
+    .breadcrumb {
+        padding: 0;
+        background-color: transparent;
+        border-radius: unset;
+        border: unset;
+    }
+
+    .breadcrumb-item {
+        background-color: transparent;
+        border-radius: unset;
+        padding: 0;
+    }
+
     .header__logo p {
         display: none;
     }
@@ -1457,5 +1487,9 @@ input::placeholder {
     .sidebar-menu-item {
         flex-direction: column;
         align-items: center;
+    }
+
+    .sidebar-menu a.sidebar-menu-item p {
+        display: none
     }
 }
