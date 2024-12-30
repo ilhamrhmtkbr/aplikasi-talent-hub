@@ -6,6 +6,8 @@ class SessionHelper
 {
     public static string $COOKIE_NAME = "X-IOGM-TALENT-HUB-SESSION";
 
+    public static string $FILENAME = '';
+
     public static function getLocationFile(string $filename): string
     {
         return __DIR__ . '/../' . $filename . '.txt';
@@ -13,7 +15,7 @@ class SessionHelper
 
     public static function setSessionData(array $data): void
     {
-        $filename = uniqid();
+        $filename = self::$FILENAME == '' ? uniqid() : self::$FILENAME;
         setcookie(self::$COOKIE_NAME, $filename, time() + (60 * 60 * 24), "/");
         file_put_contents(self::getLocationFile($filename), json_encode($data));
     }

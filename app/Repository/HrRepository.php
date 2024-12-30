@@ -616,6 +616,20 @@ class HrRepository
         $statement->execute([$id]);
     }
 
+    public function forTestEmployeeAttendanceRuleGetId(string $ruleName): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM employee_attendance_rules WHERE rule_name = ?");
+        $statement->execute([$ruleName]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
+    }
+
+    public function forTestEmployeeAttendanceRuleDestroy(string $ruleName): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM employee_attendance_rules WHERE rule_name = ?");
+        $statement->execute([$ruleName]);
+    }
+
     public function findAllEmployeeContracts(array $parameters): array
     {
         $itemsPerPage = 5;
@@ -723,6 +737,26 @@ class HrRepository
     {
         $statement = $this->connection->prepare("DELETE FROM employee_contracts WHERE id = ?");
         $statement->execute([$id]);
+    }
+
+    public function forTestEmployeeContractDestroy(string $employeeId): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM employee_contracts WHERE employee_id = ?");
+        $statement->execute([$employeeId]);
+    }
+
+    public function forTestEmployeeContractGetId(EmployeeContracts $employeeContract): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM employee_contracts WHERE employee_id = ? AND contract_start_date = ? AND contract_end_date = ? AND salary = ? AND contract_terms = ?");
+        $statement->execute([
+            $employeeContract->employee_id,
+            $employeeContract->contract_start_date,
+            $employeeContract->contract_end_date,
+            $employeeContract->salary,
+            $employeeContract->contract_terms
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
     }
 
     public function findAllEmployeeLeaveRequests(array $parameters): array
@@ -850,6 +884,27 @@ class HrRepository
         $statement->execute([$id]);
     }
 
+    public function forTestEmployeeLeaveRequestDestroy(string $employeeId): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM employee_leave_requests WHERE employee_id = ?");
+        $statement->execute([$employeeId]);
+    }
+
+    public function forTestEmployeeLeaveRequestGetId(EmployeeLeaveRequests $employeeLeaveRequest): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM employee_leave_requests WHERE employee_id = ? AND leave_type = ? AND start_date = ? AND end_date = ? AND status = ? AND remarks = ?");
+        $statement->execute([
+            $employeeLeaveRequest->employee_id,
+            $employeeLeaveRequest->leave_type,
+            $employeeLeaveRequest->start_date,
+            $employeeLeaveRequest->end_date,
+            $employeeLeaveRequest->status,
+            $employeeLeaveRequest->remarks
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
+    }
+
     public function findAllEmployeeOvertime(array $parameters): array
     {
         $itemsPerPage = 5;
@@ -967,6 +1022,27 @@ class HrRepository
     {
         $statement = $this->connection->prepare("DELETE FROM employee_overtime WHERE id = ?");
         $statement->execute([$id]);
+    }
+
+    public function forTestEmployeeOvertimeDestroy(string $employeeId): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM employee_overtime WHERE employee_id = ?");
+        $statement->execute([$employeeId]);
+    }
+
+    public function forTestEmployeeOvertimeGetId(EmployeeOvertime $employeeOvertime): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM employee_overtime WHERE employee_id = ? AND overtime_date = ? AND start_time = ? AND end_time = ? AND overtime_rate = ? AND remarks = ?");
+        $statement->execute([
+            $employeeOvertime->employee_id,
+            $employeeOvertime->overtime_date,
+            $employeeOvertime->start_time,
+            $employeeOvertime->end_time,
+            $employeeOvertime->overtime_rate,
+            $employeeOvertime->remarks
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
     }
 
     public function findAllEmployeePayrolls(array $parameters): array
@@ -1155,6 +1231,27 @@ class HrRepository
         $statement->execute([$id]);
     }
 
+    public function forTestEmployeePayrollDestroy(string $employeeId): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM employee_payrolls WHERE employee_id = ?");
+        $statement->execute([$employeeId]);
+    }
+
+    public function forTestEmployeePayrollGetId(EmployeePayrolls $employeePayroll): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM employee_payrolls WHERE employee_id = ? AND payroll_month = ? AND base_salary = ? AND status = ? AND payment_date = ? AND remarks = ?");
+        $statement->execute([
+            $employeePayroll->employee_id,
+            $employeePayroll->payroll_month,
+            $employeePayroll->base_salary,
+            $employeePayroll->status,
+            $employeePayroll->payment_date,
+            $employeePayroll->remarks
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
+    }
+
     public function findAllEmployeeProjectAssignments(array $parameters): array
     {
         $itemsPerPage = 5;
@@ -1262,97 +1359,23 @@ class HrRepository
         $statement->execute([$id]);
     }
 
-    public function findAllEmployeeShifts(array $parameters): array
+    public function forTestEmployeeProjectAssignmentDestroy(string $employeeId): void
     {
-        $itemsPerPage = 5;
-        $offset = ($parameters['page'] - 1) * $itemsPerPage;
-
-        $orderBy = strtoupper($parameters['orderBy']);
-        if (!in_array($orderBy, ['ASC', 'DESC'])) {
-            $orderBy = 'ASC';
-        }
-
-        $queryConditions = 'FROM employee_shifts AS es
-            JOIN user AS u ON es.employee_id = u.email
-            WHERE u.name LIKE :keyword';
-
-        $countStatement = $this->connection->prepare("SELECT COUNT(*) AS total $queryConditions");
-        $countStatement->bindValue(':keyword', "%{$parameters['keyword']}%", \PDO::PARAM_STR);
-        $countStatement->execute();
-
-        $totalRows = $countStatement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
-        $totalPage = ceil($totalRows / $itemsPerPage);
-
-        $statement = $this->connection->prepare("SELECT u.name, es.shift_start_time, es.shift_end_time, es.created_at 
-            $queryConditions
-            ORDER BY es.id $orderBy
-            LIMIT :limit OFFSET :offset
-            ");
-        $statement->bindValue(':keyword', "%{$parameters['keyword']}%", \PDO::PARAM_STR);
-        $statement->bindValue(':limit', $itemsPerPage, \PDO::PARAM_INT);
-        $statement->bindValue(':offset', $offset, \PDO::PARAM_INT);
-
-        $results = [];
-        try {
-            $statement->execute();
-            while ($row = $statement->fetch(\PDO::FETCH_ASSOC)) {
-                $results[] = $row;
-            }
-        } finally {
-            $statement->closeCursor();
-        }
-
-        return [
-            'total-page' => $totalPage,
-            'results' => $results
-        ];
+        $statement = $this->connection->prepare("DELETE FROM employee_project_assignments WHERE employee_id = ?");
+        $statement->execute([$employeeId]);
     }
 
-    public function findAllEmployeeTimesheets(array $parameters): array
+    public function forTestEmployeeProjectAssignmentGetId(EmployeeProjectAssigments $employeeProjectAssigment): string|int
     {
-        $itemsPerPage = 5;
-        $offset = ($parameters['page'] - 1) * $itemsPerPage;
+        $statement = $this->connection->prepare("SELECT id FROM employee_project_assignments WHERE employee_id = ? AND project_id = ? AND role_in_project = ? AND assigned_date = ?");
+        $statement->execute([
+            $employeeProjectAssigment->employee_id,
+            $employeeProjectAssigment->project_id,
+            $employeeProjectAssigment->role_in_project,
+            $employeeProjectAssigment->assigned_date
+        ]);
 
-        $orderBy = strtoupper($parameters['orderBy']);
-        if (!in_array($orderBy, ['ASC', 'DESC'])) {
-            $orderBy = 'ASC';
-        }
-
-        $queryConditions = 'FROM employee_timesheets AS et
-            JOIN user AS u ON et.employee_id = u.email
-            WHERE u.name LIKE :keyword';
-
-        $countStatement = $this->connection->prepare("SELECT COUNT(*) AS total $queryConditions");
-        $countStatement->bindValue(':keyword', "%{$parameters['keyword']}%", \PDO::PARAM_STR);
-        $countStatement->execute();
-
-        $totalRows = $countStatement->fetch(\PDO::FETCH_ASSOC)['total'] ?? 0;
-        $totalPage = ceil($totalRows / $itemsPerPage);
-
-        $statement = $this->connection->prepare("SELECT 
-                u.name, et.work_date, et.hours_worked, et.created_at 
-            $queryConditions
-            ORDER BY et.id $orderBy
-            LIMIT :limit OFFSET :offset");
-        $statement->bindValue(':keyword', "%{$parameters['keyword']}%", \PDO::PARAM_STR);
-        $statement->bindValue(':limit', $itemsPerPage, \PDO::PARAM_INT);
-        $statement->bindValue(':offset', $offset, \PDO::PARAM_INT);
-
-        $results = [];
-
-        try {
-            $statement->execute();
-            while ($row = $statement->fetch(\PDO::FETCH_ASSOC)) {
-                $results[] = $row;
-            }
-        } finally {
-            $statement->closeCursor();
-        }
-
-        return [
-            'results' => $results,
-            'total-page' => $totalPage
-        ];
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
     }
 
     public function findAllCompanyEmployeeProjectsNoFilter(): array
@@ -1469,6 +1492,25 @@ class HrRepository
         $statement->execute([$id]);
     }
 
+    public function forTestCompanyEmployeeProjectDestroy(string $name): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM company_employee_projects WHERE name = ?");
+        $statement->execute([$name]);
+    }
+
+    public function forTestCompanyEmployeeProjectGetId(CompanyEmployeeProjects $companyEmployeeProject): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM company_employee_projects WHERE name = ? AND description = ? AND start_date = ? AND end_date = ?");
+        $statement->execute([
+            $companyEmployeeProject->name,
+            $companyEmployeeProject->description,
+            $companyEmployeeProject->start_date,
+            $companyEmployeeProject->end_date
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
+    }
+
     public function findAllCompanyEmployeeRoles(array $parameters): array
     {
         $itemsPerPage = 5;
@@ -1542,6 +1584,22 @@ class HrRepository
     {
         $statement = $this->connection->prepare("DELETE FROM company_employee_roles WHERE id = ?");
         $statement->execute([$id]);
+    }
+
+    public function forTestCompanyEmployeeRoleDestroy(string $name): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM company_employee_roles WHERE name = ?");
+        $statement->execute([$name]);
+    }
+
+    public function forTestCompanyEmployeeRoleGetId(CompanyEmployeeRoles $companyEmployeeRole): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM company_employee_roles WHERE name = ?");
+        $statement->execute([
+            $companyEmployeeRole->name
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
     }
 
     public function findAllCompanyOfficeDepartments(array $parameters): array
@@ -1618,6 +1676,22 @@ class HrRepository
     {
         $statement = $this->connection->prepare("DELETE FROM company_office_departments WHERE id = ?");
         $statement->execute([$id]);
+    }
+
+    public function forTestCompanyOfficeDepartmentDestroy(string $name): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM company_office_departments WHERE name = ?");
+        $statement->execute([$name]);
+    }
+
+    public function forTestCompanyOfficeDepartmentGetId(CompanyOfficeDepartements $companyOfficeDepartement): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM company_office_departments WHERE name = ?");
+        $statement->execute([
+            $companyOfficeDepartement->name
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
     }
 
     public function findAllCompanyOfficeFinancialTransactions(array $parameters): array
@@ -1748,6 +1822,30 @@ class HrRepository
         $statement->execute([$id]);
     }
 
+    public function forTestCompanyOfficeFinancialTransactionDestroy(CompanyOfficeFinancialTransactions $companyOfficeFinancialTransaction): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM company_office_financial_transactions WHERE type = ? AND amount = ? AND transaction_date = ? AND description = ?");
+        $statement->execute([
+            $companyOfficeFinancialTransaction->type,
+            $companyOfficeFinancialTransaction->amount,
+            $companyOfficeFinancialTransaction->transaction_date,
+            $companyOfficeFinancialTransaction->description
+        ]);
+    }
+
+    public function forTestCompanyOfficeFinancialTransactionGetId(CompanyOfficeFinancialTransactions $companyOfficeFinancialTransaction): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM company_office_financial_transactions WHERE type = ? AND amount = ? AND transaction_date = ? AND description = ?");
+        $statement->execute([
+            $companyOfficeFinancialTransaction->type,
+            $companyOfficeFinancialTransaction->amount,
+            $companyOfficeFinancialTransaction->transaction_date,
+            $companyOfficeFinancialTransaction->description
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
+    }
+
     public function findAllCompanyOfficeRecruitments(array $parameters): array
     {
         $itemsPerPage = 5;
@@ -1863,5 +1961,24 @@ class HrRepository
     {
         $statement = $this->connection->prepare("DELETE FROM company_office_recruitments WHERE id = ?");
         $statement->execute([$id]);
+    }
+
+    public function forTestCompanyOfficeRecruitmentDestroy(string $jobTitle): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM company_office_recruitments WHERE job_title = ?");
+        $statement->execute([$jobTitle]);
+    }
+
+    public function forTestCompanyOfficeRecruitmentGetId(CompanyOfficeRecruitments $companyOfficeRecruitment): string|int
+    {
+        $statement = $this->connection->prepare("SELECT id FROM company_office_recruitments WHERE job_title = ? AND department_id = ? AND job_description = ? AND status = ?");
+        $statement->execute([
+            $companyOfficeRecruitment->job_title,
+            $companyOfficeRecruitment->department_id,
+            $companyOfficeRecruitment->job_description,
+            $companyOfficeRecruitment->status
+        ]);
+
+        return $statement->fetch(\PDO::FETCH_ASSOC)['id'];
     }
 }

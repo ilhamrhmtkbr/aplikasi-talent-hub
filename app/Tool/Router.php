@@ -80,7 +80,7 @@ class Router
         $similarUrl = null;
         $min = PHP_INT_MAX;
         foreach (self::$routes as $route) {
-            if($route['method'] == 'GET'){
+            if ($route['method'] == 'GET') {
                 $distance = levenshtein($path, $route['path']); // Gunakan $route['path']
                 if ($distance < $min) {
                     $min = $distance;

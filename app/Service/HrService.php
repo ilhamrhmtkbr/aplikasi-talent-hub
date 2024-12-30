@@ -670,7 +670,7 @@ class HrService
                 if (!$this->hrRepository->isThereAnyCompanyEmployeeRole($companyEmployeeRole)) {
                     $this->hrRepository->saveCompanyEmployeeRole($companyEmployeeRole);
                 } else {
-                    throw new ValidationException(['name' => 'Role sudah ada']);
+                    throw new ValidationException(['name' => ['Role sudah ada']]);
                 }
             }
 
@@ -860,7 +860,7 @@ class HrService
         $errors = $this->validation->make([
             'job_title' => [$request->job_title, 'required|mustString:7,50'],
             'department' => [$request->department, "required|mustEnum:$departments"],
-            'job_description' => [$request->job_title, 'required|mustString:7,150'],
+            'job_description' => [$request->job_description, 'required|mustString:7,150'],
             'status' => [$request->status, 'required|mustEnum:open.closed']
         ]);
 

@@ -166,7 +166,7 @@ class HrController
     public function deleteEmployee(Request $request)
     {
         try {
-            $this->hrService->deleteEmployeeProjectAssignment($request->id);
+            $this->hrService->deleteEmployee($request->user_id);
             $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete', 'success-delete-employee-project-assignment');
             $sessionFlash = ['float' => $successData];
             View::redirect('/hr/employee/project-assignments')->withSessionFlash($sessionFlash);
@@ -559,7 +559,7 @@ class HrController
     {
         try {
             $this->hrService->deleteEmployeePayroll($request->id);
-            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete : ' . $request->employee_id, 'success-delete-employee-payroll');
+            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete : ' . $request->id, 'success-delete-employee-payroll');
             $sessionFlash = ['float' => $successData];
             View::redirect('/hr/employee/payrolls')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {
@@ -631,7 +631,7 @@ class HrController
     {
         try {
             $this->hrService->deleteEmployeeProjectAssignment($request->id);
-            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete : ' . $request->user_id, 'success-delete-employee-project-assignment');
+            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete : ' . $request->id, 'success-delete-employee-project-assignment');
             $sessionFlash = ['float' => $successData];
             View::redirect('/hr/employee/project-assignments')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {
@@ -824,6 +824,39 @@ class HrController
         );
     }
 
+    public function createOrUpdateCompanyOfficeDepartment(Request $request)
+    {
+        try {
+            $this->hrService->createOrUpdateCompanyOfficeDepartment($request, $_POST['id'] != null);
+            if ($_POST['id'] != null) {
+                $message = 'update';
+            } else {
+                $message = 'save';
+            }
+            $successData = AlertWithCloseHelper::setAlertData('success', 'Success ' . $message . ' company office department : ' . $request->name, 'success-update-company-office-department');
+            $sessionFlash = ['float' => $successData];
+            View::redirect('/hr/company/office/departments#form-update-company-office-department')->withSessionFlash($sessionFlash);
+        } catch (ValidationException $exception) {
+            $errorData = AlertWithCloseHelper::setAlertData('danger', $exception->getErrors()['float'] ?? null, 'error-update-company-office-department');
+            $sessionFlash = ['float' => $errorData, 'errors' => $exception->getErrors()];
+            View::redirect('/hr/company/office/departments#form-update-company-office-department')->withSessionFlash($sessionFlash);
+        }
+    }
+
+    public function deleteCompanyOfficeDepartment(Request $request)
+    {
+        try {
+            $this->hrService->deleteCompanyOfficeDepartment($request->id);
+            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete', 'success-delete-company-office-department');
+            $sessionFlash = ['float' => $successData];
+            View::redirect('/hr/company/office/departments')->withSessionFlash($sessionFlash);
+        } catch (ValidationException $exception) {
+            $errorData = AlertWithCloseHelper::setAlertData('danger', $exception->getErrors()['float'] ?? null, 'error-delete-company-office-department');
+            $sessionFlash = ['float' => $errorData, 'errors' => $exception->getErrors()];
+            View::redirect('/hr/company/office/departments')->withSessionFlash($sessionFlash);
+        }
+    }
+
     public function downloadPdfCompanyOfficeFinancialTransactions()
     {
         try {
@@ -883,11 +916,11 @@ class HrController
     {
         try {
             $this->hrService->deleteCompanyOfficeFinancialTransaction($request->id);
-            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete', 'success-delete-company-office-transaction');
+            $successData = AlertWithCloseHelper::setAlertData('success', 'Success delete', 'success-delete-company-office-financial-transaction');
             $sessionFlash = ['float' => $successData];
             View::redirect('/hr/company/office/financial-transactions')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {
-            $errorData = AlertWithCloseHelper::setAlertData('danger', $exception->getErrors()['float'] ?? null, 'error-delete-company-office-transaction');
+            $errorData = AlertWithCloseHelper::setAlertData('danger', $exception->getErrors()['float'] ?? null, 'error-delete-financial-company-office-transaction');
             $sessionFlash = ['float' => $errorData, 'errors' => $exception->getErrors()];
             View::redirect('/hr/company/office/financial-transactions')->withSessionFlash($sessionFlash);
         }
@@ -941,7 +974,7 @@ class HrController
             } else {
                 $message = 'save';
             }
-            $successData = AlertWithCloseHelper::setAlertData('success', 'Success ' . $message . ' company employee office recruitment : ' . $request->type, 'success-update-company-office-recruitment');
+            $successData = AlertWithCloseHelper::setAlertData('success', 'Success ' . $message . ' company employee office recruitment : ' . $request->job_title, 'success-update-company-office-recruitment');
             $sessionFlash = ['float' => $successData];
             View::redirect('/hr/company/office/recruitments#form-update-company-office-recruitment')->withSessionFlash($sessionFlash);
         } catch (ValidationException $exception) {

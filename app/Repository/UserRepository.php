@@ -260,6 +260,12 @@ class UserRepository
         }
     }
 
+    public function destroyOneAdvancePersonal(string $userId): void
+    {
+        $statement = $this->connection->prepare("DELETE FROM user_advance_personal WHERE user_id = ?");
+        $statement->execute([$userId]);
+    }
+
     public function saveAdvanceSkills(UserAdvanceSkills $advanceSkills): UserAdvanceSkills
     {
         $statement = $this->connection->prepare("INSERT INTO 
@@ -817,10 +823,10 @@ class UserRepository
     {
         $statement = $this->connection->prepare("SELECT 
             id, user_id, title, description, link, picture FROM user_profile_portfolio 
-            WHERE id = ? AND user_id = ?");
+            WHERE user_id = ? AND title = ?");
         $statement->execute([
-            $profilePortfolio->id,
-            $profilePortfolio->user_id
+            $profilePortfolio->user_id,
+            $profilePortfolio->title
         ]);
 
         try {
