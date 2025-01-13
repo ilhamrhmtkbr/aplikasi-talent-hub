@@ -31,9 +31,9 @@ class CandidateController
 
     public function viewJobs()
     {
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['orderBy'] ?? 'ASC';
-        $keyword = $_GET['keyword'] ?? '';
+        $page = isset($_GET['page']) ? $_GET['page'] : 1;
+        $orderBy = isset($_GET['orderBy']) ? $_GET['orderBy'] : 'ASC';
+        $keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
 
         View::render(
             'Candidate/Jobs',
@@ -76,16 +76,16 @@ class CandidateController
     public function viewApplied()
     {
         $user = $this->sessionService->current();
-        $page = $_GET['page'] ?? 1;
-        $orderBy = $_GET['orderBy'] ?? 'ASC';
-        $keyword = $_GET['keyword'] ?? '';
+        $page = isset($_GET['page']) ? $_GET['page'] : 1;
+        $orderBy = isset($_GET['orderBy']) ? $_GET['orderBy'] : 'ASC';
+        $keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
 
         View::render(
             'Candidate/Applied',
             $user,
             'Applied',
             isNeedCssJsFileForFilterData: true,
-            data: $this->candidateRepository->findAllJobsWasApplied($page, $orderBy, $keyword, $user->email)
+            data: $this->candidateRepository->findAllJobsWasApplied($user->email, $page, $orderBy, $keyword)
         );
     }
 }

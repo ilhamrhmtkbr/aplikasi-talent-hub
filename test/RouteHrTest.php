@@ -2,6 +2,7 @@
 
 namespace ilhamrhmtkbr\Test {
     require_once __DIR__ . '/helper/http.php';
+    require_once __DIR__ . '/../config/test.php';
 
     use GuzzleHttp\Client;
     use ilhamrhmtkbr\App\Config\Database;
@@ -96,7 +97,7 @@ namespace ilhamrhmtkbr\Test {
 
             self::$sessionService->create(self::$hrUser->email);
 
-            $this->clientWithNoCookies = new Client(['base_uri' => 'http://localhost:8000']);
+            $this->clientWithNoCookies = new Client(['base_uri' => getTestConfig('base_uri')]);
             $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMiddlewareAndFormSession(self::$hrUser->email, $session);
         }
 

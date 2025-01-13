@@ -9,7 +9,7 @@ class Database
     private static ?\PDO $pdo = null;
     private static ?\mysqli $mysqli = null;
 
-    public static function getConnection(string $env = 'test'): \PDO
+    public static function getConnection(string $env = 'docker'): \PDO
     {
         if (self::$pdo == null) {
             // maka buat lah
@@ -40,7 +40,7 @@ class Database
         self::$pdo->rollBack();
     }
 
-    public static function getConnMysqli(string $env = 'test'): \mysqli
+    public static function getConnMysqli(string $env = 'docker'): \mysqli
     {
         if (self::$mysqli == null) {
             require_once __DIR__ . '/../../config/database.php';

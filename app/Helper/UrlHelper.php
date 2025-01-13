@@ -36,4 +36,35 @@ class UrlHelper
 
         return $resultParams;
     }
+
+    public static function getPathInfo(): string
+    {
+        $requestUri = $_SERVER['REQUEST_URI'];
+        $pathInfo = '/';
+
+        if ($requestUri != $pathInfo) {
+            if (strpos($requestUri, '?') !== false) {
+                $elements = explode('?', $requestUri);
+                if (self::isValidUrl($elements[0])) {
+                    $pathInfo = strtolower($elements[0]);
+                }
+            } else {
+                if (self::isValidUrl($requestUri)) {
+                    $pathInfo = strtolower($requestUri);
+                }
+            }
+        }
+
+        return $pathInfo;
+    }
+
+    private static function isValidUrl(string $url): bool
+    {
+        $pattern = '/^[a-zA-Z\/\-]+$/'; // hanya boleh mengandung huruf dan '/'
+        if (preg_match($pattern, $url)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\App\Middleware;
 
 use ilhamrhmtkbr\App\Config\Database;
+use ilhamrhmtkbr\App\Helper\UrlHelper;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\SessionService;
@@ -23,7 +24,7 @@ class AuthMiddleware implements Middleware
     public function before(): void
     {
         $user = $this->sessionService->current();
-        $path = $_SERVER['PATH_INFO'] ?? '';
+        $path = UrlHelper::getPathInfo() ?? '';
 
         if (preg_match("[/user/login]", $path) || preg_match("[/user/register]", $path) || preg_match("[/user/forgot-password]", $path)) {
             if ($user != null) {

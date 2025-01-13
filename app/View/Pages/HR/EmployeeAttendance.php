@@ -3,6 +3,7 @@
 use ilhamrhmtkbr\App\Helper\NumberHelper;
 use ilhamrhmtkbr\App\Helper\StringHelper;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
+use ilhamrhmtkbr\App\Helper\UrlHelper;
 
 ?>
 <section>
@@ -21,7 +22,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
                 window.open(download, '_blank');
                 "
                 class="button btn-primary">Download Pdf</div>
-            <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
+            <a href="<?= UrlHelper::getPathInfo() ?>" class="button btn-danger">Reset Filter</a>
         </div>
         <hr>
         <div class="filters">

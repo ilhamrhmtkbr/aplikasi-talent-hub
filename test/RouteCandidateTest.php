@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\Test {
 
     require __DIR__ . '/helper/http.php';
+    require_once __DIR__ . '/../config/test.php';
 
     use GuzzleHttp\Client;
     use ilhamrhmtkbr\App\Config\Database;
@@ -47,7 +48,7 @@ namespace ilhamrhmtkbr\Test {
             $session = uniqid();
             SessionHelper::$FILENAME = $session;
 
-            $this->clientWithNoCookies = new Client(['base_uri' => 'http://localhost:8000']);
+            $this->clientWithNoCookies = new Client(['base_uri' => getTestConfig('base_uri')]);
 
             if ($this->getName() == 'test_candidate_add_job_failed_because_job_has_been_applied') {
                 $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMiddlewareAndFormSession('budi@gmail.com', $session);

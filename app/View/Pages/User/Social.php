@@ -2,6 +2,8 @@
 
 use ilhamrhmtkbr\App\Helper\StringHelper;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
+use ilhamrhmtkbr\App\Helper\UrlHelper;
+
 ?>
 
 <section>
@@ -11,7 +13,7 @@ use ilhamrhmtkbr\App\Helper\TimeHelper;
     <div class="card-wrapper">
         <div class="card-wrapper-action">
             <h3>Filter</h3>
-            <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
+            <a href="<?= UrlHelper::getPathInfo() ?>" class="button btn-danger">Reset Filter</a>
         </div>
         <div class="filters card-wrapper">
             <?php

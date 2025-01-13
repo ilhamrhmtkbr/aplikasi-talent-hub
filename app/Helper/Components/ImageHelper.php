@@ -13,7 +13,7 @@ class ImageHelper
         $convertToWebP = true,
         $oldImagePath = null // Path gambar lama
     ) {
-        $moveTo = __DIR__ . '/../../public/assets/img/' . $destination;
+        $moveTo = __DIR__ . '/../../../public/assets/img/' . $destination;
 
         $imagePath = $file['tmp_name'];
         $imageName = uniqid();
@@ -28,7 +28,7 @@ class ImageHelper
 
         // Delete old image if exists
         if ($oldImagePath) {
-            $oldImageFullPath = __DIR__ . '/../../public/assets/img/' . $oldImagePath;
+            $oldImageFullPath = __DIR__ . '/../../../public/assets/img/' . $oldImagePath;
             if (file_exists($oldImageFullPath)) {
                 unlink($oldImageFullPath);
             }
@@ -71,7 +71,7 @@ class ImageHelper
 
     public static function delete(string $filename)
     {
-        $fullPath = __DIR__ . '/../../public/assets/img/' . $filename;
+        $fullPath = __DIR__ . '/../../../public/assets/img/' . $filename;
         if (file_exists($fullPath)) {
             unlink($fullPath);
         }

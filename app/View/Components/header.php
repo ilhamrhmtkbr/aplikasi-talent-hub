@@ -1,5 +1,10 @@
 <?php
-$path = $_SERVER['PATH_INFO'] ?? '/';
+
+use ilhamrhmtkbr\App\Helper\UrlHelper;
+
+require_once __DIR__ . '/../../../config/app.php';
+
+$path = UrlHelper::getPathInfo() ?? '/';
 ?>
 
 <!DOCTYPE html>
@@ -26,8 +31,7 @@ $path = $_SERVER['PATH_INFO'] ?? '/';
 
 <body>
     <header>
-        <p>Talent Hub</p>
-
+        <p><?= getAppConfig('name') ?></p>
         <svg class="svg-m" style="cursor: pointer;" id="toggle-theme">
             <use xlink:href='/assets/svg/common.svg?v=<?= time() ?>#dark'></use>
         </svg>

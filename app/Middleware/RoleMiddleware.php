@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\App\Middleware;
 
 use ilhamrhmtkbr\App\Config\Database;
+use ilhamrhmtkbr\App\Helper\UrlHelper;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\SessionService;
@@ -24,7 +25,7 @@ class RoleMiddleware implements Middleware
     public function before(): void
     {
         $user = $this->sessionService->current();
-        $path = $_SERVER['PATH_INFO'] ?? '';
+        $path = UrlHelper::getPathInfo() ?? '';
 
         $result = $this->userRepository->findUserLoginRole($user);
 

@@ -112,7 +112,7 @@ class CandidateRepository
         ];
     }
 
-    public function findAllJobsWasApplied(?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = '', string $userId): array
+    public function findAllJobsWasApplied(string $userId, ?int $page = 1, ?string $orderBy = 'DESC', ?string $keyword = ''): array
     {
         $itemsPerPage = 5;
         $offset = ($page - 1) * $itemsPerPage;

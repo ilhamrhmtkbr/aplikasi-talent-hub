@@ -2,6 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Middleware;
 
+use ilhamrhmtkbr\App\Helper\UrlHelper;
+
 class UrlParameterMiddleware implements Middleware
 {
     public function before(): void
@@ -47,9 +49,9 @@ class UrlParameterMiddleware implements Middleware
 
                     array_push($newParams, $paramValue);
                 }
-                $queryString = $_SERVER['PATH_INFO'] . '?' . implode('&', $newParams);
+                $queryString = UrlHelper::getPathInfo() . '?' . implode('&', $newParams);
             } else {
-                $queryString = $_SERVER['PATH_INFO'] . '?' . implode('', $parameters);
+                $queryString = UrlHelper::getPathInfo() . '?' . implode('', $parameters);
             }
 
             if ($requestUri !== $queryString) {

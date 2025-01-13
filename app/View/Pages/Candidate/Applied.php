@@ -1,3 +1,7 @@
+<?php
+
+use ilhamrhmtkbr\App\Helper\UrlHelper;
+?>
 <section>
     <h1 class="section-title-with-marker">Applied</h1>
     <?= \ilhamrhmtkbr\App\Helper\Components\GenerateBreadcrumbHelper::getComponent() ?>
@@ -5,7 +9,7 @@
     <div class="card-wrapper">
         <div class="card-wrapper-action">
             <h3>Filter</h3>
-            <a href="<?= $_SERVER['PATH_INFO'] ?>" class="button btn-danger">Reset Filter</a>
+            <a href="<?= UrlHelper::getPathInfo() ?>" class="button btn-danger">Reset Filter</a>
         </div>
         <hr>
         <div class="filters">
@@ -52,7 +56,7 @@
                                 } ?>
                                 <td <?= $key == 'status' ? "style='text-align:center;'" : '' ?>
                                     <?= $key == 'job_description' ? "class='fit'" : '' ?> />
-                                <?= ($key == 'created_at'||$key == 'updated_at') ? TimeHelper::getTimeBasic($value) : $value ?>
+                                <?= ($key == 'created_at' || $key == 'updated_at') ? TimeHelper::getTimeBasic($value) : $value ?>
                                 </td>
                             <?php endforeach ?>
                         </tr>

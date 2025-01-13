@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\Test {
     require_once __DIR__ . '/helper/http.php'; // untuk mengatas phpunit error : Cannot modify header information - headers already ...
     require_once __DIR__ . '/helper/folder.php'; // untuk mengatas phpunit error : Cannot modify header information - headers already ...
+    require_once __DIR__ . '/../config/test.php';
 
     use GuzzleHttp\Client;
     use ilhamrhmtkbr\App\Config\Database;
@@ -21,8 +22,6 @@ namespace ilhamrhmtkbr\Test {
 
     class RouteUserTest extends TestCase
     {
-        private static string $baseUri = 'http://localhost:8000';
-
         private Client $clientWithNoCookies;
         private Client $clientWithCookieAuthMiddleware;
         private Client $clientWithCookieFormSession;
@@ -65,7 +64,7 @@ namespace ilhamrhmtkbr\Test {
             }
 
             if ($this->isNoNeedCookie()) {
-                $this->clientWithNoCookies = new Client(['base_uri' => self::$baseUri]);
+                $this->clientWithNoCookies = new Client(['base_uri' => getTestConfig('base_uri')]);
             }
         }
 

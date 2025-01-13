@@ -3,6 +3,7 @@
 namespace ilhamrhmtkbr\App\Tool;
 
 use ilhamrhmtkbr\App\Facade\Request;
+use ilhamrhmtkbr\App\Helper\UrlHelper;
 
 class Router
 {
@@ -26,11 +27,8 @@ class Router
 
     public static function run(): void
     {
-        $path = "/";
+        $path = UrlHelper::getPathInfo();
 
-        if (isset($_SERVER['PATH_INFO'])) {
-            $path = $_SERVER['PATH_INFO'];
-        }
         $method = $_SERVER['REQUEST_METHOD'];
 
         foreach (self::$routes as $route) {
@@ -77,6 +75,7 @@ class Router
         }
 
         // kalo route tidak ditemukan jaga jaga
+
         $similarUrl = null;
         $min = PHP_INT_MAX;
         foreach (self::$routes as $route) {
