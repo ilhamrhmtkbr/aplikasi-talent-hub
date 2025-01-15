@@ -14,20 +14,21 @@ use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Facade\Request;
 use ilhamrhmtkbr\App\Facade\Validation;
 use ilhamrhmtkbr\App\Helper\Components\ImageHelper;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 
 class UserService
 {
 
     private UserRepository $userRepository;
-    private SessionService $sessionService;
     private Validation $validation;
     private User $user;
+    private Session $session;
 
-    public function __construct(UserRepository $userRepository, SessionService $sessionService)
+    public function __construct(UserRepository $userRepository, Session $session)
     {
         $this->userRepository = $userRepository;
-        $this->sessionService = $sessionService;
+        $this->session = $session;
         $this->validation = new Validation();
         $this->user = new User();
     }
@@ -60,7 +61,7 @@ class UserService
         }
     }
 
-    private function validateUserRegistrationRequest(Request $request)
+    private function validateUserRegistrationRequest(Request $request): void
     {
         $errors = $this->validation->make([
             'email' => [$request->email, 'required|mustString|mustBeEmail'],
@@ -111,7 +112,7 @@ class UserService
         try {
             Database::beginTransaction();
 
-            $user = $this->userRepository->findOne($this->sessionService->current());
+            $user = $this->userRepository->findOne($this->session->current());
 
             if ($user == null) {
                 throw new ValidationException(['badge' => 'User is not found']);
@@ -147,7 +148,7 @@ class UserService
         try {
             Database::beginTransaction();
 
-            $user = $this->userRepository->findOne($this->sessionService->current());
+            $user = $this->userRepository->findOne($this->session->current());
 
             $this->userRepository->updateEmail($user, $request->email);
 
@@ -178,7 +179,7 @@ class UserService
         try {
             Database::beginTransaction();
 
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
             $user = $this->userRepository->findOne($currentUser);
 
             if (!password_verify($request->oldPassword, $user->password)) {
@@ -197,7 +198,7 @@ class UserService
         }
     }
 
-    private function validatePasswordUpdateRequest(Request $request)
+    private function validatePasswordUpdateRequest(Request $request): void
     {
         $errors = $this->validation->make([
             'oldPassword' => [$request->oldPassword, 'required|mustString|mustPasswordCombination'],
@@ -243,7 +244,7 @@ class UserService
             throw new ValidationException($errors);
         }
 
-        $currentUser = $this->sessionService->current();
+        $currentUser = $this->session->current();
 
         $advancePersonal = new UserAdvancePersonal();
         $advancePersonal->user_id = $currentUser->email;
@@ -287,7 +288,7 @@ class UserService
 
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $advanceSkill = new UserAdvanceSkills();
             $advanceSkill->id = $request->id;
@@ -317,7 +318,7 @@ class UserService
         }
     }
 
-    private function validateUpdateSkill(Request $request)
+    private function validateUpdateSkill(Request $request): void
     {
         $errors = $this->validation->make([
             'name' => [$request->name, 'required|mustString'],
@@ -334,7 +335,7 @@ class UserService
     {
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $advanceSkill = new UserAdvanceSkills();
             $advanceSkill->id = $id;
@@ -353,7 +354,7 @@ class UserService
 
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $advanceSocial = new UserAdvanceSocial();
             $advanceSocial->id = $request->id;
@@ -382,7 +383,7 @@ class UserService
         }
     }
 
-    private function validateUpdateSocial(Request $request)
+    private function validateUpdateSocial(Request $request): void
     {
         $errors = $this->validation->make([
             'app_name' => [$request->app_name, 'required|mustString'],
@@ -398,7 +399,7 @@ class UserService
     {
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $advanceSocial = new UserAdvanceSocial();
             $advanceSocial->id = $id;
@@ -418,7 +419,7 @@ class UserService
 
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $profileEducation = new UserProfileEducation();
             $profileEducation->id = $request->id;
@@ -449,13 +450,13 @@ class UserService
         }
     }
 
-    private function validateUpdateEducation(Request $request)
+    private function validateUpdateEducation(Request $request): void
     {
         $graduationEnum = implode('.', range(1990, 2024));
 
         $options = [];
         foreach ($this->userRepository->findAllProfileEducationDegree() as $educationDegree) {
-            array_push($options, $educationDegree->id);
+            $options[] = $educationDegree->id;
         }
         $optionsDegree = implode('.', $options);
 
@@ -476,7 +477,7 @@ class UserService
         try {
             Database::beginTransaction();
 
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $profileEducation = new UserProfileEducation();
             $profileEducation->id = $id;
@@ -496,7 +497,7 @@ class UserService
 
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $profileExperience = new UserProfileExperience();
             $profileExperience->id = $request->id;
@@ -527,7 +528,7 @@ class UserService
         }
     }
 
-    private function validateUpdateExperience(Request $request)
+    private function validateUpdateExperience(Request $request): void
     {
         $errors = $this->validation->make([
             'job_title' => [$request->job_title, 'required|mustString'],
@@ -545,7 +546,7 @@ class UserService
     {
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $profileExperience = new UserProfileExperience();
             $profileExperience->id = $id;
@@ -569,7 +570,7 @@ class UserService
             if ($isUpdate) {
                 $this->userRepository->updateProfilePortfolio($result['portfolio']);
             } else {
-                if ($result['check-condition'] == false) {
+                if (!$result['check-condition']) {
                     $this->userRepository->saveProfilePortfolio($result['portfolio']);
                 } else {
                     throw new ValidationException(['badge' => 'Portfolio udah ada']);
@@ -596,7 +597,7 @@ class UserService
             throw new ValidationException($errors);
         }
 
-        $currentUser = $this->sessionService->current();
+        $currentUser = $this->session->current();
 
         $portfolio = new UserProfilePortfolio();
         $portfolio->id = $request->id;
@@ -626,19 +627,17 @@ class UserService
             }
         }
 
-        $result = [
+        return [
             'portfolio' => $portfolio,
             'check-condition' => $isThereAny
         ];
-
-        return $result;
     }
 
     public function deleteOnePortfolio(int $id, string $image): void
     {
         try {
             Database::beginTransaction();
-            $currentUser = $this->sessionService->current();
+            $currentUser = $this->session->current();
 
             $userPortfolio = new UserProfilePortfolio();
             $userPortfolio->id = $id;

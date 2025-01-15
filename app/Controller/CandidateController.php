@@ -6,45 +6,43 @@ use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Facade\Request;
 use ilhamrhmtkbr\App\Helper\Components\AlertWithCloseHelper;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\CandidateRepository;
-use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\CandidateService;
-use ilhamrhmtkbr\App\Service\SessionService;
 use ilhamrhmtkbr\App\Tool\View;
 
 class CandidateController
 {
-    private SessionService $sessionService;
     private CandidateService $candidateService;
     private CandidateRepository $candidateRepository;
+    private Session $session;
 
     public function __construct()
     {
         $connection = Database::getConnection();
         $userRepository = new UserRepository($connection);
-        $sessionRepository = new SessionRepository($connection);
         $this->candidateRepository = new CandidateRepository($connection);
-        $this->sessionService = new SessionService($sessionRepository, $userRepository);
-        $this->candidateService = new CandidateService($userRepository, $this->sessionService);
+        $this->session = new Session();
+        $this->candidateService = new CandidateService($userRepository, $this->session);
     }
 
-    public function viewJobs()
+    public function viewJobs(): void
     {
-        $page = isset($_GET['page']) ? $_GET['page'] : 1;
-        $orderBy = isset($_GET['orderBy']) ? $_GET['orderBy'] : 'ASC';
-        $keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
+        $page = $_GET['page'] ?? 1;
+        $orderBy = $_GET['orderBy'] ?? 'ASC';
+        $keyword = $_GET['keyword'] ?? '';
 
         View::render(
             'Candidate/Jobs',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Jobs',
             isNeedCssJsFileForFilterData: true,
             data: $this->candidateRepository->findAllJobs($page, $orderBy, $keyword)
         );
     }
 
-    public function viewJob()
+    public function viewJob(): void
     {
         if (!isset($_GET['id'])) {
             View::redirect('/candidate/jobs');
@@ -52,14 +50,14 @@ class CandidateController
 
         View::render(
             'Candidate/Job',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Job',
             true,
             data: $this->candidateRepository->findOneJob($_GET['id'])
         );
     }
 
-    public function postJob(Request $request)
+    public function postJob(Request $request): void
     {
         try {
             $this->candidateService->createJobApply($request);
@@ -73,12 +71,12 @@ class CandidateController
         }
     }
 
-    public function viewApplied()
+    public function viewApplied(): void
     {
-        $user = $this->sessionService->current();
-        $page = isset($_GET['page']) ? $_GET['page'] : 1;
-        $orderBy = isset($_GET['orderBy']) ? $_GET['orderBy'] : 'ASC';
-        $keyword = isset($_GET['keyword']) ? $_GET['keyword'] : '';
+        $user = $this->session->current();
+        $page = $_GET['page'] ?? 1;
+        $orderBy = $_GET['orderBy'] ?? 'ASC';
+        $keyword = $_GET['keyword'] ?? '';
 
         View::render(
             'Candidate/Applied',

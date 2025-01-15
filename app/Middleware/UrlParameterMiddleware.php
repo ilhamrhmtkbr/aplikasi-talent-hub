@@ -18,15 +18,15 @@ class UrlParameterMiddleware implements Middleware
                     continue;
                 }
 
-                if (strpos($value, '&') !== false) {
+                if (str_contains($value, '&')) {
                     $fragments = explode('&', $value);
                     foreach ($fragments as $fragValue) {
                         if ($fragValue != '') {
-                            array_push($parameters, $fragValue);
+                            $parameters[] = $fragValue;
                         }
                     }
                 } else {
-                    array_push($parameters, $value);
+                    $parameters[] = $value;
                 }
             }
 
@@ -34,8 +34,8 @@ class UrlParameterMiddleware implements Middleware
 
             if (count($parameters) > 1) {
                 foreach ($parameters as $paramKey => $paramValue) {
-                    if ($key == 0) {
-                        array_push($newParams, $paramValue);
+                    if ($paramKey == 0) {
+                        $newParams[] = $paramValue;
                         continue;
                     }
 
@@ -47,7 +47,7 @@ class UrlParameterMiddleware implements Middleware
                         }
                     }
 
-                    array_push($newParams, $paramValue);
+                    $newParams[] = $paramValue;
                 }
                 $queryString = UrlHelper::getPathInfo() . '?' . implode('&', $newParams);
             } else {

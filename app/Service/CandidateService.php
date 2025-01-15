@@ -6,6 +6,7 @@ use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Domain\Candidates;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Facade\Request;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\CandidateRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 
@@ -13,19 +14,19 @@ class CandidateService
 {
     private CandidateRepository $candidateRepository;
     private UserRepository $userRepository;
-    private SessionService $sessionService;
+    private Session $session;
 
-    public function __construct(UserRepository $userRepository, SessionService $sessionService)
+    public function __construct(UserRepository $userRepository, Session $session)
     {
         $connection = Database::getConnection();
         $this->candidateRepository = new CandidateRepository($connection);
         $this->userRepository = $userRepository;
-        $this->sessionService = $sessionService;
+        $this->session = $session;
     }
 
-    public function createJobApply(Request $request)
+    public function createJobApply(Request $request): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
 
         $isCompleteProfile = true;
         $userProfileData = $this->userRepository->findUserLoginData($user);

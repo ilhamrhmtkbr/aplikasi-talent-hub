@@ -20,12 +20,11 @@ namespace ilhamrhmtkbr\Test {
     use ilhamrhmtkbr\App\Domain\EmployeeProjectAssigments;
     use ilhamrhmtkbr\App\Domain\Employees;
     use ilhamrhmtkbr\App\Domain\User;
-    use ilhamrhmtkbr\App\Helper\SessionHelper;
+    use ilhamrhmtkbr\App\Helper\FormSessionHelper;
+    use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\App\Repository\CandidateRepository;
     use ilhamrhmtkbr\App\Repository\HrRepository;
-    use ilhamrhmtkbr\App\Repository\SessionRepository;
     use ilhamrhmtkbr\App\Repository\UserRepository;
-    use ilhamrhmtkbr\App\Service\SessionService;
     use ilhamrhmtkbr\Test\refactory\CustomClientCookies;
     use PHPUnit\Framework\TestCase;
 
@@ -36,7 +35,7 @@ namespace ilhamrhmtkbr\Test {
         private static HrRepository $hrRepository;
         private static UserRepository $userRepository;
         private static CandidateRepository $candidateRepository;
-        private static SessionService $sessionService;
+        private static Session $session;
         private static User $hrUser;
         private static User $candidateUser;
         private static User $employeeUser;
@@ -75,8 +74,7 @@ namespace ilhamrhmtkbr\Test {
             self::$userRepository = new UserRepository($connection);
             self::$candidateRepository = new CandidateRepository($connection);
 
-            $sessionRepository = new SessionRepository($connection);
-            self::$sessionService = new SessionService($sessionRepository, self::$userRepository);
+            self::$session = new Session();
 
             self::$userRepository->save(self::$candidateUser);
             self::$userRepository->save(self::$employeeUser);
@@ -93,9 +91,9 @@ namespace ilhamrhmtkbr\Test {
         public function setUp(): void
         {
             $session = uniqid();
-            SessionHelper::$FILENAME = $session;
+            FormSessionHelper::$FILENAME = $session;
 
-            self::$sessionService->create(self::$hrUser->email);
+            self::$session->create(self::$hrUser->email);
 
             $this->clientWithNoCookies = new Client(['base_uri' => getTestConfig('base_uri')]);
             $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMiddlewareAndFormSession(self::$hrUser->email, $session);
@@ -103,7 +101,7 @@ namespace ilhamrhmtkbr\Test {
 
         public function tearDown(): void
         {
-            self::$sessionService->destroy();
+            self::$session->destroy();
         }
 
         public function test_hr_download_candidates_success(): void
@@ -2451,7 +2449,7 @@ namespace ilhamrhmtkbr\Test {
                     'type' => $type,
                     'amount' => $companyOfficeFinancialTransaction->amount,
                     'transaction_date' => $companyOfficeFinancialTransaction->transaction_date,
-                    'description' => $companyOfficeFinancialTransaction->description = $type . $type . $type
+                    'description' => $companyOfficeFinancialTransaction->description
                 ]
             ]);
 

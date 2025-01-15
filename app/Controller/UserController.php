@@ -8,33 +8,33 @@ use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Facade\Request;
 use ilhamrhmtkbr\App\Helper\Components\BadgeWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
-use ilhamrhmtkbr\App\Service\SessionService;
 use ilhamrhmtkbr\App\Service\UserService;
 use ilhamrhmtkbr\App\Tool\View;
 
 class UserController
 {
     private UserService $userService;
-    private SessionService $sessionService;
     private UserRepository $userRepository;
+    private Session $session;
 
     public function __construct()
     {
         $connection = Database::getConnection();
         $sessionRepository = new SessionRepository($connection);
         $this->userRepository = new UserRepository($connection);
-        $this->sessionService = new SessionService($sessionRepository, $this->userRepository);
-        $this->userService = new UserService($this->userRepository, $this->sessionService);
+        $this->session = new Session();
+        $this->userService = new UserService($this->userRepository, $this->session);
     }
 
-    public function viewRegister()
+    public function viewRegister(): void
     {
         View::render('User/Register', pageTitle: 'Register', isNeedSessionFlash: true);
     }
 
-    public function postRegister(Request $request)
+    public function postRegister(Request $request): void
     {
         try {
             $this->userService->register($request);
@@ -46,16 +46,16 @@ class UserController
         }
     }
 
-    public function viewLogin()
+    public function viewLogin(): void
     {
         View::render('User/Login', pageTitle: 'Login', isNeedSessionFlash: true);
     }
 
-    public function postLogin(Request $request)
+    public function postLogin(Request $request): void
     {
         try {
             $response = $this->userService->login($request);
-            $this->sessionService->create($response->email);
+            $this->session->create($response->email);
             View::redirect('/user/dashboard');
         } catch (ValidationException $exception) {
             $errorData = BadgeWithCloseHelper::setBadgeData('danger', $exception->getErrors()['badge'] ?? null, 'error-login');
@@ -64,21 +64,21 @@ class UserController
         }
     }
 
-    public function doLogout()
+    public function doLogout(): void
     {
-        $this->sessionService->destroy();
+        $this->session->destroy();
         View::redirect('/user/login');
     }
 
-    public function viewDashboard()
+    public function viewDashboard(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
         View::render('User/Dashboard', $user, 'Dashboard', data: $this->userRepository->findUserLoginData($user), cssFile: 'User/Dashboard');
     }
 
-    public function viewPersonal()
+    public function viewPersonal(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
         $advancePersonal = new UserAdvancePersonal();
         $advancePersonal->user_id = $user->email;
 
@@ -93,9 +93,9 @@ class UserController
         );
     }
 
-    public function viewSkill()
+    public function viewSkill(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
 
         View::render(
             'User/Skill',
@@ -108,9 +108,9 @@ class UserController
         );
     }
 
-    public function viewSocial()
+    public function viewSocial(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
 
         View::render(
             'User/Social',
@@ -123,9 +123,9 @@ class UserController
         );
     }
 
-    public function viewEducation()
+    public function viewEducation(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
 
         $data = [
             'education' => $this->userRepository->findAllProfileEducation($user->email, UrlHelper::getParamData()),
@@ -143,9 +143,9 @@ class UserController
         );
     }
 
-    public function viewExperience()
+    public function viewExperience(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
         View::render(
             'User/Experience',
             $user,
@@ -157,9 +157,9 @@ class UserController
         );
     }
 
-    public function viewPortfolio()
+    public function viewPortfolio(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
 
         View::render(
             'User/Portfolio',
@@ -173,7 +173,7 @@ class UserController
         );
     }
 
-    public function postUpdateName(Request $request)
+    public function postUpdateName(Request $request): void
     {
         try {
             $this->userService->updateName($request);
@@ -187,7 +187,7 @@ class UserController
         }
     }
 
-    public function postUpdateEmail(Request $request)
+    public function postUpdateEmail(Request $request): void
     {
         try {
             $this->userService->updateEmail($request);
@@ -201,7 +201,7 @@ class UserController
         }
     }
 
-    public function postUpdatePassword(Request $request)
+    public function postUpdatePassword(Request $request): void
     {
         try {
             $this->userService->updatePassword($request);
@@ -215,7 +215,7 @@ class UserController
         }
     }
 
-    public function postAdvancePersonal(Request $request)
+    public function postAdvancePersonal(Request $request): void
     {
         try {
             $this->userService->updateAdvancedPersonal($request);
@@ -229,7 +229,7 @@ class UserController
         }
     }
 
-    public function postAdvanceSkill(Request $request)
+    public function postAdvanceSkill(Request $request): void
     {
         try {
             $this->userService->updateOrCreateAdvanceSkill($request, $_POST['id'] != null);
@@ -243,7 +243,7 @@ class UserController
         }
     }
 
-    public function deleteAdvanceSkill(Request $request)
+    public function deleteAdvanceSkill(Request $request): void
     {
         try {
             $this->userService->deleteOneSkill($request->id);
@@ -255,7 +255,7 @@ class UserController
         }
     }
 
-    public function postAdvanceSocial(Request $request)
+    public function postAdvanceSocial(Request $request): void
     {
         try {
             $this->userService->updateOrCreateSocial($request, $_POST['id'] != null);
@@ -269,7 +269,7 @@ class UserController
         }
     }
 
-    public function deleteAdvanceSocial(Request $request)
+    public function deleteAdvanceSocial(Request $request): void
     {
         try {
             $this->userService->deleteOneSocial($request->id);
@@ -281,7 +281,7 @@ class UserController
         }
     }
 
-    public function postProfileEducation(Request $request)
+    public function postProfileEducation(Request $request): void
     {
         try {
             $this->userService->updateOrCreateEducation($request, $_POST['id'] != null);
@@ -295,7 +295,7 @@ class UserController
         }
     }
 
-    public function deleteProfileEducation(Request $request)
+    public function deleteProfileEducation(Request $request): void
     {
         try {
             $this->userService->deleteOneEducation($request->id);
@@ -307,7 +307,7 @@ class UserController
         }
     }
 
-    public function postProfileExperience(Request $request)
+    public function postProfileExperience(Request $request): void
     {
         try {
             $this->userService->updateOrCreateExperience($request, $_POST['id'] != null);
@@ -321,7 +321,7 @@ class UserController
         }
     }
 
-    public function deleteProfileExperience(Request $request)
+    public function deleteProfileExperience(Request $request): void
     {
         try {
             $this->userService->deleteOneExperience($request->id);
@@ -333,7 +333,7 @@ class UserController
         }
     }
 
-    public function postProfilePortfolio(Request $request)
+    public function postProfilePortfolio(Request $request): void
     {
         try {
             $this->userService->updateOrCreatePortfolio($request, $_POST['id'] != null);
@@ -347,7 +347,7 @@ class UserController
         }
     }
 
-    public function deleteProfilePortfolio(Request $request)
+    public function deleteProfilePortfolio(Request $request): void
     {
         try {
             $this->userService->deleteOnePortfolio($request->id, $request->image);

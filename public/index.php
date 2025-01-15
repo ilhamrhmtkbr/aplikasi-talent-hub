@@ -67,7 +67,7 @@ Router::add('GET', '/hr/employee/overtime', HrController::class, 'viewEmployeeOv
 Router::add('GET', '/hr/employee/payrolls/download', HrController::class, 'downloadPdfEmployeePayrolls', [AuthMiddleware::class, RoleMiddleware::class]);
 Router::add('GET', '/hr/employee/payrolls', HrController::class, 'viewEmployeePayrolls', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
 Router::add('GET', '/hr/employee/project-assignments/download', HrController::class, 'downloadPdfEmployeeProjectAssignment', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
-Router::add('GET', '/hr/employee/project-assignments', HrController::class, 'viewEmployeeProjectAssigments', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
+Router::add('GET', '/hr/employee/project-assignments', HrController::class, 'viewEmployeeProjectAssignments', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
 Router::add('GET', '/hr/company', HrController::class, 'viewCompany', [AuthMiddleware::class, RoleMiddleware::class]);
 Router::add('GET', '/hr/company/employee/projects/download', HrController::class, 'downloadPdfCompanyEmployeeProjects', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);
 Router::add('GET', '/hr/company/employee/projects', HrController::class, 'viewCompanyEmployeeProjects', [AuthMiddleware::class, RoleMiddleware::class, UrlParameterMiddleware::class]);

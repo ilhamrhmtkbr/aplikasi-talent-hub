@@ -31,7 +31,7 @@ $path = UrlHelper::getPathInfo() ?? '/';
 
 <body>
     <header>
-        <p><?= getAppConfig('name') ?></p>
+        <a href="/"><?= getAppConfig('name') ?></a>
         <svg class="svg-m" style="cursor: pointer;" id="toggle-theme">
             <use xlink:href='/assets/svg/common.svg?v=<?= time() ?>#dark'></use>
         </svg>

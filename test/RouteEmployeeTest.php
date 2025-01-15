@@ -6,11 +6,8 @@ namespace ilhamrhmtkbr\Test {
     require_once __DIR__ . '/../config/test.php';
 
     use GuzzleHttp\Client;
-    use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Domain\User;
-    use ilhamrhmtkbr\App\Repository\SessionRepository;
-    use ilhamrhmtkbr\App\Repository\UserRepository;
-    use ilhamrhmtkbr\App\Service\SessionService;
+    use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\Test\refactory\CustomClientCookies;
     use PHPUnit\Framework\TestCase;
 
@@ -19,30 +16,27 @@ namespace ilhamrhmtkbr\Test {
         private Client $clientWithCookies;
         private Client $clientWithNoCookies;
         private static User $employeeUser;
-        private static SessionService $sessionService;
+        private static Session $session;
 
         public static function setUpBeforeClass(): void
         {
             self::$employeeUser = new User();
             self::$employeeUser->email = 'ilhamrhmtkbr@gmail.com';
 
-            $connection = Database::getConnection();
-            $userRepository = new UserRepository($connection);
-            $sessionRepository = new SessionRepository($connection);
-            self::$sessionService = new SessionService($sessionRepository, $userRepository);
+            self::$session = new Session();
         }
 
 
         public function setUp(): void
         {
-            $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMidlleware(self::$employeeUser->email);
+            $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMiddleware(self::$employeeUser->email);
             $this->clientWithNoCookies = new Client(['base_uri' => getTestConfig('base_uri')]);
-            self::$sessionService->create(self::$employeeUser->email);
+            self::$session->create(self::$employeeUser->email);
         }
 
         public function tearDown(): void
         {
-            self::$sessionService->destroy();
+            self::$session->destroy();
         }
 
         public function test_employee_view_employee_success(): void

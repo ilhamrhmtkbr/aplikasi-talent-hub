@@ -7,11 +7,9 @@ use ilhamrhmtkbr\App\Domain\User;
 use ilhamrhmtkbr\App\Exception\ValidationException;
 use ilhamrhmtkbr\App\Helper\Components\AlertWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\EmployeeRepository;
-use ilhamrhmtkbr\App\Repository\SessionRepository;
-use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\EmployeeService;
-use ilhamrhmtkbr\App\Service\SessionService;
 use ilhamrhmtkbr\App\Tool\View;
 use ilhamrhmtkbr\App\Utils\PDFGenerator;
 
@@ -24,15 +22,13 @@ class EmployeeController
     public function __construct()
     {
         $connection = Database::getConnection();
-        $sessionRepository = new SessionRepository($connection);
-        $userRepository = new UserRepository($connection);
         $this->employeeRepository = new EmployeeRepository($connection);
-        $sessionService = new SessionService($sessionRepository, $userRepository);
-        $this->user = $sessionService->current();
+        $session = new Session();
+        $this->user = $session->current();
         $this->employeeService = new EmployeeService();
     }
 
-    public function attendanceCheck()
+    public function attendanceCheck() : void
     {
         try {
             $this->employeeService->storeAttendanceCheck($this->user);
@@ -46,7 +42,7 @@ class EmployeeController
         }
     }
 
-    public function viewEmployee()
+    public function viewEmployee() : void
     {
         View::render(
             'Employee/Employee',
@@ -57,7 +53,7 @@ class EmployeeController
         );
     }
 
-    public function downloadPdfAttendance()
+    public function downloadPdfAttendance() : void
     {
         try {
             $data = $this->employeeRepository->findAttendance(UrlHelper::getParamData(), $this->user->email);
@@ -80,19 +76,19 @@ class EmployeeController
         }
     }
 
-    public function viewAttendance()
+    public function viewAttendance() : void
     {
         View::render(
             'Employee/Attendance',
             $this->user,
             'Attendance',
+            true,
             isNeedCssJsFileForFilterData: true,
-            isNeedSessionFlash: true,
             data: $this->employeeRepository->findAttendance(UrlHelper::getParamData(), $this->user->email)
         );
     }
 
-    public function DownloadPdfContracts()
+    public function DownloadPdfContracts() : void
     {
         try {
             $data = $this->employeeRepository->findContracts(UrlHelper::getParamData(), $this->user->email);
@@ -115,7 +111,7 @@ class EmployeeController
         }
     }
 
-    public function viewContracts()
+    public function viewContracts() : void
     {
         View::render(
             'Employee/Contracts',
@@ -126,7 +122,7 @@ class EmployeeController
         );
     }
 
-    public function DownloadPdfLeaveRequests()
+    public function DownloadPdfLeaveRequests() : void
     {
         try {
             $data = $this->employeeRepository->findLeaveRequests(UrlHelper::getParamData(), $this->user->email);
@@ -149,7 +145,7 @@ class EmployeeController
         }
     }
 
-    public function viewLeaveRequests()
+    public function viewLeaveRequests() : void
     {
         View::render(
             'Employee/LeaveRequests',
@@ -160,7 +156,7 @@ class EmployeeController
         );
     }
 
-    public function DownloadPdfOvertime()
+    public function DownloadPdfOvertime() : void
     {
         try {
             $data = $this->employeeRepository->findOvertime(UrlHelper::getParamData(), $this->user->email);
@@ -183,7 +179,7 @@ class EmployeeController
         }
     }
 
-    public function viewOvertime()
+    public function viewOvertime() : void
     {
         View::render(
             'Employee/Overtime',
@@ -194,7 +190,7 @@ class EmployeeController
         );
     }
 
-    public function DownloadPdfPayrolls()
+    public function DownloadPdfPayrolls() : void
     {
         try {
             $data = $this->employeeRepository->findPayrolls(UrlHelper::getParamData(), $this->user->email);
@@ -217,7 +213,7 @@ class EmployeeController
         }
     }
 
-    public function viewPayrolls()
+    public function viewPayrolls() : void
     {
         View::render(
             'Employee/Payrolls',
@@ -228,7 +224,7 @@ class EmployeeController
         );
     }
 
-    public function DownloadPdfProjectAssignments()
+    public function DownloadPdfProjectAssignments() : void
     {
         try {
             $data = $this->employeeRepository->findProjectAssignments(UrlHelper::getParamData(), $this->user->email);
@@ -251,7 +247,7 @@ class EmployeeController
         }
     }
 
-    public function viewProjectAssignments()
+    public function viewProjectAssignments() : void
     {
         View::render(
             'Employee/ProjectAssignments',

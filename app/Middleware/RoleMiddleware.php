@@ -4,6 +4,7 @@ namespace ilhamrhmtkbr\App\Middleware;
 
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\SessionService;
@@ -11,20 +12,19 @@ use ilhamrhmtkbr\App\Tool\View;
 
 class RoleMiddleware implements Middleware
 {
-    private SessionService $sessionService;
     private UserRepository $userRepository;
+    private Session $session;
 
     public function __construct()
     {
         $connection = Database::getConnection();
-        $sessionRepository = new SessionRepository($connection);
+        $this->session = new Session();
         $this->userRepository = new UserRepository($connection);
-        $this->sessionService = new SessionService($sessionRepository, $this->userRepository);
     }
 
     public function before(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
         $path = UrlHelper::getPathInfo() ?? '';
 
         $result = $this->userRepository->findUserLoginRole($user);

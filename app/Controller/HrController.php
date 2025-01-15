@@ -8,31 +8,27 @@ use ilhamrhmtkbr\App\Facade\Request;
 use ilhamrhmtkbr\App\Helper\Components\AlertWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\Components\BadgeWithCloseHelper;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\HrRepository;
-use ilhamrhmtkbr\App\Repository\SessionRepository;
-use ilhamrhmtkbr\App\Repository\UserRepository;
 use ilhamrhmtkbr\App\Service\HrService;
-use ilhamrhmtkbr\App\Service\SessionService;
 use ilhamrhmtkbr\App\Tool\View;
 use ilhamrhmtkbr\App\Utils\PDFGenerator;
 
 class HrController
 {
-    private SessionService $sessionService;
     private HrRepository $hrRepository;
     private HrService $hrService;
+    private Session $session;
 
     public function __construct()
     {
         $connection = Database::getConnection();
-        $userRepository = new UserRepository($connection);
-        $sessionRepository = new SessionRepository($connection);
-        $this->sessionService = new SessionService($sessionRepository, $userRepository);
         $this->hrRepository = new HrRepository($connection);
         $this->hrService = new HrService();
+        $this->session = new Session();
     }
 
-    public function downloadPdfCandidates()
+    public function downloadPdfCandidates():void
     {
         try {
             $data = $this->hrRepository->findAllCandidates(UrlHelper::getParamData());
@@ -55,11 +51,11 @@ class HrController
         }
     }
 
-    public function viewCandidates()
+    public function viewCandidates():void
     {
         View::render(
             'HR/Candidates',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Candidates',
             true,
             true,
@@ -68,7 +64,7 @@ class HrController
         );
     }
 
-    public function postCandidateInterview(Request $request)
+    public function postCandidateInterview(Request $request): void
     {
         try {
             $candidate = $this->hrService->sendEmailToCandidateForInterview($request);
@@ -82,7 +78,7 @@ class HrController
         }
     }
 
-    public function updateCandidateStatus(Request $request)
+    public function updateCandidateStatus(Request $request): void
     {
         try {
             $candidate = $this->hrService->updateCandidateStatus($request);
@@ -96,11 +92,11 @@ class HrController
         }
     }
 
-    public function viewCandidateDetails()
+    public function viewCandidateDetails():void
     {
         View::render(
             'HR/CandidateDetails',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Candidate Details',
             true,
             true,
@@ -109,7 +105,7 @@ class HrController
         );
     }
 
-    public function downloadPdfEmployees()
+    public function downloadPdfEmployees():void
     {
         try {
             $data = $this->hrRepository->findAllEmployees(UrlHelper::getParamData());
@@ -132,11 +128,11 @@ class HrController
         }
     }
 
-    public function viewEmployees()
+    public function viewEmployees():void
     {
         View::render(
             'HR/Employees',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employees',
             true,
             true,
@@ -149,7 +145,7 @@ class HrController
         );
     }
 
-    public function postEmployee(Request $request)
+    public function postEmployee(Request $request): void
     {
         try {
             $employees = $this->hrService->createOrUpdateEmployee($request);
@@ -163,7 +159,7 @@ class HrController
         }
     }
 
-    public function deleteEmployee(Request $request)
+    public function deleteEmployee(Request $request): void
     {
         try {
             $this->hrService->deleteEmployee($request->user_id);
@@ -177,18 +173,18 @@ class HrController
         }
     }
 
-    public function viewEmployeeDetails()
+    public function viewEmployeeDetails():void
     {
         View::render(
             'HR/EmployeeDetails',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Details',
             data: $this->hrRepository->findEmployeeDetails($_GET['id']),
             cssFile: 'HR/EmployeeDetails'
         );
     }
 
-    public function downloadPdfEmployeeAttendance()
+    public function downloadPdfEmployeeAttendance():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeeAttendance(UrlHelper::getParamData());
@@ -211,11 +207,11 @@ class HrController
         }
     }
 
-    public function viewEmployeeAttendance()
+    public function viewEmployeeAttendance():void
     {
         View::render(
             'HR/EmployeeAttendance',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Attendance',
             true,
             true,
@@ -224,7 +220,7 @@ class HrController
         );
     }
 
-    public function downloadPdfEmployeeAttendanceRules()
+    public function downloadPdfEmployeeAttendanceRules():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeeAttendanceRules(UrlHelper::getParamData());
@@ -247,11 +243,11 @@ class HrController
         }
     }
 
-    public function viewEmployeeAttendanceRules()
+    public function viewEmployeeAttendanceRules():void
     {
         View::render(
             'HR/EmployeeAttendanceRules',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Attendance Rules',
             true,
             true,
@@ -260,7 +256,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateEmployeeAttendanceRule(Request $request)
+    public function createOrUpdateEmployeeAttendanceRule(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateEmployeeAttendanceRule($request, $_POST['id'] != null);
@@ -279,7 +275,7 @@ class HrController
         }
     }
 
-    public function deleteEmployeeAttendanceRule(Request $request)
+    public function deleteEmployeeAttendanceRule(Request $request): void
     {
         try {
             $this->hrService->deleteEmployeeAttendanceRule($request->id);
@@ -293,7 +289,7 @@ class HrController
         }
     }
 
-    public function downloadPdfEmployeeContracts()
+    public function downloadPdfEmployeeContracts():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeeContracts(UrlHelper::getParamData());
@@ -316,11 +312,11 @@ class HrController
         }
     }
 
-    public function viewEmployeeContracts()
+    public function viewEmployeeContracts():void
     {
         View::render(
             'HR/EmployeeContracts',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Contracts',
             true,
             true,
@@ -329,7 +325,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateEmployeeContract(Request $request)
+    public function createOrUpdateEmployeeContract(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateEmployeeContract($request, $_POST['id'] != null);
@@ -348,7 +344,7 @@ class HrController
         }
     }
 
-    public function deleteEmployeeContract(Request $request)
+    public function deleteEmployeeContract(Request $request): void
     {
         try {
             $this->hrService->deleteEmployeeContract($request->id);
@@ -362,7 +358,7 @@ class HrController
         }
     }
 
-    public function downloadPdfEmployeeLeaveRequests()
+    public function downloadPdfEmployeeLeaveRequests():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeeLeaveRequests(UrlHelper::getParamData());
@@ -385,11 +381,11 @@ class HrController
         }
     }
 
-    public function viewEmployeeLeaveRequests()
+    public function viewEmployeeLeaveRequests():void
     {
         View::render(
             'HR/EmployeeLeaveRequests',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Leave Request',
             true,
             true,
@@ -398,7 +394,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateEmployeeLeaveRequest(Request $request)
+    public function createOrUpdateEmployeeLeaveRequest(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateEmployeeLeaveRequest($request, $_POST['id'] != null);
@@ -417,7 +413,7 @@ class HrController
         }
     }
 
-    public function deleteEmployeeLeaveRequest(Request $request)
+    public function deleteEmployeeLeaveRequest(Request $request): void
     {
         try {
             $this->hrService->deleteEmployeeLeaveRequest($request->id);
@@ -431,7 +427,7 @@ class HrController
         }
     }
 
-    public function downloadPdfEmployeeOvertime()
+    public function downloadPdfEmployeeOvertime():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeeOvertime(UrlHelper::getParamData());
@@ -454,11 +450,11 @@ class HrController
         }
     }
 
-    public function viewEmployeeOvertime()
+    public function viewEmployeeOvertime():void
     {
         View::render(
             'HR/EmployeeOvertime',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Overtime',
             true,
             true,
@@ -467,7 +463,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateEmployeeOvertime(Request $request)
+    public function createOrUpdateEmployeeOvertime(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateEmployeeOvertime($request, $_POST['id'] != null);
@@ -486,7 +482,7 @@ class HrController
         }
     }
 
-    public function deleteEmployeeOvertime(Request $request)
+    public function deleteEmployeeOvertime(Request $request): void
     {
         try {
             $this->hrService->deleteEmployeeOvertime($request->id);
@@ -500,7 +496,7 @@ class HrController
         }
     }
 
-    public function downloadPdfEmployeePayrolls()
+    public function downloadPdfEmployeePayrolls():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeePayrolls(UrlHelper::getParamData());
@@ -517,17 +513,17 @@ class HrController
                 }
             }
 
-            $pdf->stream('employee-payrolss-filter-by-' . implode('-', $names) . '.pdf');
+            $pdf->stream('employee-payrolls-filter-by-' . implode('-', $names) . '.pdf');
         } catch (\Exception $e) {
             echo 'Error: ' . $e->getMessage();
         }
     }
 
-    public function viewEmployeePayrolls()
+    public function viewEmployeePayrolls():void
     {
         View::render(
             'HR/EmployeePayrolls',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Payrolls',
             true,
             true,
@@ -536,7 +532,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateEmployeePayroll(Request $request)
+    public function createOrUpdateEmployeePayroll(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateEmployeePayroll($request, $_POST['id'] != null);
@@ -555,7 +551,7 @@ class HrController
         }
     }
 
-    public function deleteEmployeePayroll(Request $request)
+    public function deleteEmployeePayroll(Request $request): void
     {
         try {
             $this->hrService->deleteEmployeePayroll($request->id);
@@ -569,7 +565,7 @@ class HrController
         }
     }
 
-    public function downloadPdfEmployeeProjectAssignment()
+    public function downloadPdfEmployeeProjectAssignment():void
     {
         try {
             $data = $this->hrRepository->findAllEmployeeProjectAssignments(UrlHelper::getParamData());
@@ -592,11 +588,11 @@ class HrController
         }
     }
 
-    public function viewEmployeeProjectAssigments()
+    public function viewEmployeeProjectAssignments():void
     {
         View::render(
             'HR/EmployeeProjectsAssignments',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Employee Project Assignments',
             true,
             true,
@@ -608,7 +604,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateEmployeeProjectAssignment(Request $request)
+    public function createOrUpdateEmployeeProjectAssignment(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateEmployeeProjectAssignment($request, $_POST['id'] != null);
@@ -627,7 +623,7 @@ class HrController
         }
     }
 
-    public function deleteEmployeeProjectAssignment(Request $request)
+    public function deleteEmployeeProjectAssignment(Request $request): void
     {
         try {
             $this->hrService->deleteEmployeeProjectAssignment($request->id);
@@ -641,16 +637,16 @@ class HrController
         }
     }
 
-    public function viewCompany()
+    public function viewCompany():void
     {
         View::render(
             'HR/CompanyDashboard',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Company'
         );
     }
 
-    public function downloadPdfCompanyEmployeeProjects()
+    public function downloadPdfCompanyEmployeeProjects():void
     {
         try {
             $data = $this->hrRepository->findAllCompanyEmployeeProjects(UrlHelper::getParamData());
@@ -667,17 +663,17 @@ class HrController
                 }
             }
 
-            $pdf->stream('company-employeee-projects-filter-by-' . implode('-', $names) . '.pdf');
+            $pdf->stream('company-employee-projects-filter-by-' . implode('-', $names) . '.pdf');
         } catch (\Exception $e) {
             echo 'Error: ' . $e->getMessage();
         }
     }
 
-    public function viewCompanyEmployeeProjects()
+    public function viewCompanyEmployeeProjects():void
     {
         View::render(
             'HR/CompanyEmployeeProjects',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Company Employee Projects',
             true,
             true,
@@ -686,7 +682,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateCompanyEmployeeProject(Request $request)
+    public function createOrUpdateCompanyEmployeeProject(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateCompanyEmployeeProject($request, $_POST['id'] != null);
@@ -705,7 +701,7 @@ class HrController
         }
     }
 
-    public function deleteCompanyEmployeeProject(Request $request)
+    public function deleteCompanyEmployeeProject(Request $request): void
     {
         try {
             $this->hrService->deleteCompanyEmployeeProject($request->id);
@@ -719,7 +715,7 @@ class HrController
         }
     }
 
-    public function downloadPdfCompanyEmployeeRoles()
+    public function downloadPdfCompanyEmployeeRoles():void
     {
         try {
             $data = $this->hrRepository->findAllCompanyEmployeeRoles(UrlHelper::getParamData());
@@ -736,17 +732,17 @@ class HrController
                 }
             }
 
-            $pdf->stream('company-employeee-roles-filter-by-' . implode('-', $names) . '.pdf');
+            $pdf->stream('company-employee-roles-filter-by-' . implode('-', $names) . '.pdf');
         } catch (\Exception $e) {
             echo 'Error: ' . $e->getMessage();
         }
     }
 
-    public function viewCompanyEmployeeRoles()
+    public function viewCompanyEmployeeRoles():void
     {
         View::render(
             'HR/CompanyEmployeeRoles',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Company Employee Roles',
             true,
             true,
@@ -755,7 +751,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateCompanyEmployeeRole(Request $request)
+    public function createOrUpdateCompanyEmployeeRole(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateCompanyEmployeeRole($request, $_POST['id'] != null);
@@ -774,7 +770,7 @@ class HrController
         }
     }
 
-    public function deleteCompanyEmployeeRole(Request $request)
+    public function deleteCompanyEmployeeRole(Request $request): void
     {
         try {
             $this->hrService->deleteCompanyEmployeeRole($request->id);
@@ -788,7 +784,7 @@ class HrController
         }
     }
 
-    public function downloadPdfCompanyOfficeDepartments()
+    public function downloadPdfCompanyOfficeDepartments():void
     {
         try {
             $data = $this->hrRepository->findAllCompanyOfficeDepartments(UrlHelper::getParamData());
@@ -811,11 +807,11 @@ class HrController
         }
     }
 
-    public function viewCompanyOfficeDepartments()
+    public function viewCompanyOfficeDepartments():void
     {
         View::render(
             'HR/CompanyOfficeDepartments',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Company Office Roles',
             true,
             true,
@@ -824,7 +820,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateCompanyOfficeDepartment(Request $request)
+    public function createOrUpdateCompanyOfficeDepartment(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateCompanyOfficeDepartment($request, $_POST['id'] != null);
@@ -843,7 +839,7 @@ class HrController
         }
     }
 
-    public function deleteCompanyOfficeDepartment(Request $request)
+    public function deleteCompanyOfficeDepartment(Request $request): void
     {
         try {
             $this->hrService->deleteCompanyOfficeDepartment($request->id);
@@ -857,7 +853,7 @@ class HrController
         }
     }
 
-    public function downloadPdfCompanyOfficeFinancialTransactions()
+    public function downloadPdfCompanyOfficeFinancialTransactions():void
     {
         try {
             $data = $this->hrRepository->findAllCompanyOfficeFinancialTransactions(UrlHelper::getParamData());
@@ -880,11 +876,11 @@ class HrController
         }
     }
 
-    public function viewCompanyOfficeFinancialTransactions()
+    public function viewCompanyOfficeFinancialTransactions():void
     {
         View::render(
             'HR/CompanyOfficeFinancialTransactions',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Company Office Financial Transactions',
             true,
             true,
@@ -893,7 +889,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateCompanyOfficeFinancialTransaction(Request $request)
+    public function createOrUpdateCompanyOfficeFinancialTransaction(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateCompanyOfficeFinancialTransaction($request, $_POST['id'] != null);
@@ -912,7 +908,7 @@ class HrController
         }
     }
 
-    public function deleteCompanyOfficeFinancialTransaction(Request $request)
+    public function deleteCompanyOfficeFinancialTransaction(Request $request): void
     {
         try {
             $this->hrService->deleteCompanyOfficeFinancialTransaction($request->id);
@@ -926,7 +922,7 @@ class HrController
         }
     }
 
-    public function downloadPdfCompanyOfficeRecruitments()
+    public function downloadPdfCompanyOfficeRecruitments():void
     {
         try {
             $data = $this->hrRepository->findAllCompanyOfficeRecruitments(UrlHelper::getParamData());
@@ -949,11 +945,11 @@ class HrController
         }
     }
 
-    public function viewCompanyOfficeRecruitments()
+    public function viewCompanyOfficeRecruitments():void
     {
         View::render(
             'HR/CompanyOfficeRecruitments',
-            $this->sessionService->current(),
+            $this->session->current(),
             'Company Office Recruitments',
             true,
             true,
@@ -965,7 +961,7 @@ class HrController
         );
     }
 
-    public function createOrUpdateCompanyOfficeRecruitment(Request $request)
+    public function createOrUpdateCompanyOfficeRecruitment(Request $request): void
     {
         try {
             $this->hrService->createOrUpdateCompanyOfficeRecruitment($request, $_POST['id'] != null);
@@ -984,7 +980,7 @@ class HrController
         }
     }
 
-    public function deleteCompanyOfficeRecruitment(Request $request)
+    public function deleteCompanyOfficeRecruitment(Request $request): void
     {
         try {
             $this->hrService->deleteCompanyOfficeRecruitment($request->id);

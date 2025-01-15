@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\Helper;
 
-class SessionHelper
+class FormSessionHelper
 {
     public static string $COOKIE_NAME = "X-IOGM-TALENT-HUB-SESSION";
 

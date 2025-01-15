@@ -4,7 +4,7 @@ namespace ilhamrhmtkbr\App\Tool;
 
 use ilhamrhmtkbr\App\Domain\User;
 use ilhamrhmtkbr\App\Helper\RoleHelper;
-use ilhamrhmtkbr\App\Helper\SessionHelper;
+use ilhamrhmtkbr\App\Helper\FormSessionHelper;
 
 class View
 {
@@ -25,10 +25,10 @@ class View
         }
 
         if ($isNeedSessionFlash) {
-            $session = SessionHelper::getSessionData();
+            $session = FormSessionHelper::getSessionData();
         }
 
-        SessionHelper::destroySessionData();
+        FormSessionHelper::destroySessionData();
 
         require __DIR__ . '/../View/Components/header.php';
         require __DIR__ . '/../View/Pages/' . $view . '.php';
@@ -61,7 +61,7 @@ class View
             }
         }
 
-        SessionHelper::setSessionData($data);
+        FormSessionHelper::setSessionData($data);
         return new self();
     }
 }

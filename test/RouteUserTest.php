@@ -13,7 +13,8 @@ namespace ilhamrhmtkbr\Test {
     use ilhamrhmtkbr\App\Domain\UserAdvanceSocial;
     use ilhamrhmtkbr\App\Domain\UserProfileEducation;
     use ilhamrhmtkbr\App\Domain\UserProfileExperience;
-    use ilhamrhmtkbr\App\Helper\SessionHelper;
+    use ilhamrhmtkbr\App\Helper\FormSessionHelper;
+    use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\App\Repository\SessionRepository;
     use ilhamrhmtkbr\App\Repository\UserRepository;
     use ilhamrhmtkbr\App\Service\SessionService;
@@ -28,13 +29,13 @@ namespace ilhamrhmtkbr\Test {
         private Client $clientWithCookieAuthMiddlewareAndFormSession;
         private static User $user;
         private static UserRepository $userRepository;
-        private static SessionService $sessionService;
+        private static Session $session;
         private static string $password;
 
         public static function setUpBeforeClass(): void
         {
             self::initializeUser();
-            self::initializeServicesAndRepository();
+            self::$session = new Session();
         }
 
         public static function tearDownAfterClass(): void
@@ -45,7 +46,7 @@ namespace ilhamrhmtkbr\Test {
         public function setUp(): void
         {
             $session = uniqid();
-            SessionHelper::$FILENAME = $session;
+            FormSessionHelper::$FILENAME = $session;
 
             if ($this->isNeedCookieAuthMiddlewareAndFormSession()) {
                 $this->clientWithCookieAuthMiddlewareAndFormSession = CustomClientCookies::createClientWithCookieAuthMiddlewareAndFormSession(self::$user->email, $session);
@@ -56,11 +57,11 @@ namespace ilhamrhmtkbr\Test {
             }
 
             if ($this->isNeedSessionServiceCreate()) {
-                self::$sessionService->create(self::$user->email);
+                self::$session->create(self::$user->email);
             }
 
             if ($this->isNeedCookieAuthMiddleware()) {
-                $this->clientWithCookieAuthMiddleware = CustomClientCookies::createClientWithCookieAuthMidlleware(self::$user->email);
+                $this->clientWithCookieAuthMiddleware = CustomClientCookies::createClientWithCookieAuthMiddleware(self::$user->email);
             }
 
             if ($this->isNoNeedCookie()) {
@@ -71,9 +72,10 @@ namespace ilhamrhmtkbr\Test {
         public function tearDown(): void
         {
             if ($this->isNeedSessionServiceDestroy()) {
-                if (self::$sessionService != null) {
-                    self::$sessionService->destroy();
-                }
+                self::$session?->destroy();
+//                if (self::self::$session != null) {
+//                    self::self::$session->destroy();
+//                }
             }
         }
 
@@ -87,13 +89,6 @@ namespace ilhamrhmtkbr\Test {
             $connection = Database::getConnection();
             self::$userRepository = new UserRepository($connection);
             self::$userRepository->save(self::$user);
-        }
-
-        private static function initializeServicesAndRepository(): void
-        {
-            $connection = Database::getConnection();
-            $sessionRepository = new SessionRepository($connection);
-            self::$sessionService = new SessionService($sessionRepository, self::$userRepository);
         }
 
         private function isNoNeedCookie(): bool

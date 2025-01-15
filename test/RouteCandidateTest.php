@@ -8,10 +8,9 @@ namespace ilhamrhmtkbr\Test {
     use GuzzleHttp\Client;
     use ilhamrhmtkbr\App\Config\Database;
     use ilhamrhmtkbr\App\Domain\User;
-    use ilhamrhmtkbr\App\Helper\SessionHelper;
-    use ilhamrhmtkbr\App\Repository\SessionRepository;
+    use ilhamrhmtkbr\App\Helper\FormSessionHelper;
+    use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\App\Repository\UserRepository;
-    use ilhamrhmtkbr\App\Service\SessionService;
     use ilhamrhmtkbr\Test\refactory\CustomClientCookies;
     use PHPUnit\Framework\TestCase;
 
@@ -22,7 +21,7 @@ namespace ilhamrhmtkbr\Test {
         private static UserRepository $userRepository;
         private Client $clientWithCookies;
         private Client $clientWithNoCookies;
-        private static SessionService $sessionService;
+        private static Session $session;
 
         public static function setUpBeforeClass(): void
         {
@@ -33,9 +32,7 @@ namespace ilhamrhmtkbr\Test {
             self::$connection = Database::getConnection();
             self::$userRepository = new UserRepository(self::$connection);
             self::$userRepository->save(self::$candidateUser);
-
-            $sessionRepository = new SessionRepository(self::$connection);
-            self::$sessionService = new SessionService($sessionRepository, self::$userRepository);
+            self::$session = new Session();
         }
 
         public static function tearDownAfterClass(): void
@@ -46,22 +43,22 @@ namespace ilhamrhmtkbr\Test {
         public function setUp(): void
         {
             $session = uniqid();
-            SessionHelper::$FILENAME = $session;
+            FormSessionHelper::$FILENAME = $session;
 
             $this->clientWithNoCookies = new Client(['base_uri' => getTestConfig('base_uri')]);
 
             if ($this->getName() == 'test_candidate_add_job_failed_because_job_has_been_applied') {
                 $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMiddlewareAndFormSession('budi@gmail.com', $session);
-                self::$sessionService->create('budi@gmail.com');
+                self::$session->create('budi@gmail.com');
             } else {
                 $this->clientWithCookies = CustomClientCookies::createClientWithCookieAuthMiddlewareAndFormSession(self::$candidateUser->email, $session);
-                self::$sessionService->create(self::$candidateUser->email);
+                self::$session->create(self::$candidateUser->email);
             }
         }
 
         public function tearDown(): void
         {
-            self::$sessionService->destroy();
+            self::$session->destroy();
         }
 
         public function test_candidate_view_jobs_success(): void

@@ -23,7 +23,9 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp && \
     mysqli \
     pdo \
     pdo_mysql \
-    zip
+    zip \
+    && pecl install redis \
+    && docker-php-ext-enable redis
 
 # Install Composer (untuk build production)
 ARG PHP_ENV=development

@@ -2,31 +2,26 @@
 
 namespace ilhamrhmtkbr\App\Middleware;
 
-use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Helper\UrlHelper;
-use ilhamrhmtkbr\App\Repository\SessionRepository;
-use ilhamrhmtkbr\App\Repository\UserRepository;
-use ilhamrhmtkbr\App\Service\SessionService;
+use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Tool\View;
 
 class AuthMiddleware implements Middleware
 {
 
-    private SessionService $sessionService;
+    private Session $session;
 
     public function __construct()
     {
-        $sessionRepository = new SessionRepository(Database::getConnection());
-        $userRepository = new UserRepository(Database::getConnection());
-        $this->sessionService = new SessionService($sessionRepository, $userRepository);
+        $this->session = new Session();
     }
 
     public function before(): void
     {
-        $user = $this->sessionService->current();
+        $user = $this->session->current();
         $path = UrlHelper::getPathInfo() ?? '';
 
-        if (preg_match("[/user/login]", $path) || preg_match("[/user/register]", $path) || preg_match("[/user/forgot-password]", $path)) {
+        if (str_contains($path, "/user/login") || str_contains($path, "/user/register") || str_contains($path, "/user/forgot-password")) {
             if ($user != null) {
                 View::redirect('/user/dashboard');
             }

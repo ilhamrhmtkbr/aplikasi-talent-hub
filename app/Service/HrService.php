@@ -61,7 +61,7 @@ class HrService
         }
     }
 
-    private function validateSendEmailToCandidateForInterview(Request $request)
+    private function validateSendEmailToCandidateForInterview(Request $request): void
     {
         $errors = $this->validation->make([
             'email' => [$request->email, 'required'],
@@ -93,7 +93,7 @@ class HrService
         }
     }
 
-    private function validateUpdateCandidateStatus(Request $request)
+    private function validateUpdateCandidateStatus(Request $request): void
     {
         $errors = $this->validation->make([
             'email' => [$request->email, 'required'],
@@ -139,7 +139,7 @@ class HrService
         }
     }
 
-    private function validateUpdateEmployee(Request $request)
+    private function validateUpdateEmployee(Request $request): void
     {
         $roles = implode('.', array_keys($this->hrRepository->findAllCompanyRoles()));
         $departments = implode('.', array_keys($this->hrRepository->findAllCompanyDepartments()));
@@ -526,7 +526,7 @@ class HrService
         }
     }
 
-    public function createOrUpdateEmployeeProjectAssignment(Request $request, bool $isUpdate)
+    public function createOrUpdateEmployeeProjectAssignment(Request $request, bool $isUpdate): void
     {
         $employee = $this->validateCreateOrUpdateEmployeeProjectAssignment($request);
 
@@ -557,7 +557,7 @@ class HrService
         }
     }
 
-    private function validateCreateOrUpdateEmployeeProjectAssignment(Request $request)
+    private function validateCreateOrUpdateEmployeeProjectAssignment(Request $request): Employees
     {
         $errors = $this->validation->make([
             'email' => [$request->email, 'mustBeEmail'],
@@ -654,7 +654,7 @@ class HrService
         }
     }
 
-    public function createOrUpdateCompanyEmployeeRole(Request $request, bool $isUpdate)
+    public function createOrUpdateCompanyEmployeeRole(Request $request, bool $isUpdate): void
     {
         $this->validateCreateOrUpdateCompanyEmployeeRole($request);
         try {
