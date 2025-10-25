@@ -3,16 +3,16 @@
 namespace ilhamrhmtkbr\App\Service;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\Domain\User;
-use ilhamrhmtkbr\App\Domain\UserAdvancePersonal;
-use ilhamrhmtkbr\App\Domain\UserAdvanceSkills;
-use ilhamrhmtkbr\App\Domain\UserAdvanceSocial;
-use ilhamrhmtkbr\App\Domain\UserProfileEducation;
-use ilhamrhmtkbr\App\Domain\UserProfileExperience;
-use ilhamrhmtkbr\App\Domain\UserProfilePortfolio;
-use ilhamrhmtkbr\App\Exception\ValidationException;
-use ilhamrhmtkbr\App\Facade\Request;
-use ilhamrhmtkbr\App\Facade\Validation;
+use ilhamrhmtkbr\App\Models\User;
+use ilhamrhmtkbr\App\Models\UserAdvancePersonal;
+use ilhamrhmtkbr\App\Models\UserAdvanceSkills;
+use ilhamrhmtkbr\App\Models\UserAdvanceSocial;
+use ilhamrhmtkbr\App\Models\UserProfileEducation;
+use ilhamrhmtkbr\App\Models\UserProfileExperience;
+use ilhamrhmtkbr\App\Models\UserProfilePortfolio;
+use ilhamrhmtkbr\App\Exceptions\ValidationException;
+use ilhamrhmtkbr\App\Facades\Request;
+use ilhamrhmtkbr\App\Facades\Validation;
 use ilhamrhmtkbr\App\Helper\Components\ImageHelper;
 use ilhamrhmtkbr\App\Redis\Session;
 use ilhamrhmtkbr\App\Repository\UserRepository;

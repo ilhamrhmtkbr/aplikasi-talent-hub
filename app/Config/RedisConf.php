@@ -10,7 +10,7 @@ class RedisConf
     {
         if (self::$redis === null) {
             self::$redis = new \Redis();
-            self::$redis->connect('service-redis', 6379); // Ganti '127.0.0.1' dan port jika diperlukan
+            self::$redis->connect('talent-hub-redis', 6379); // Ganti '127.0.0.1' dan port jika diperlukan
         }
 
         return self::$redis;

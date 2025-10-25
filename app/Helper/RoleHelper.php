@@ -3,7 +3,7 @@
 namespace ilhamrhmtkbr\App\Helper;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\Domain\User;
+use ilhamrhmtkbr\App\Models\User;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 
 class RoleHelper

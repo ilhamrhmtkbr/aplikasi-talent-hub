@@ -20,7 +20,7 @@ class GenerateBreadcrumbHelper
             }
         }
 
-        $breadcrumb = '<div class="breadcrumb">';
+        $breadcrumb = '<nav aria-label="breadcrumb"><ol class="breadcrumb">';
         $url = '/';
 
         foreach ($elements as $index => $element) {
@@ -28,13 +28,13 @@ class GenerateBreadcrumbHelper
 
             if ($index === count($elements) - 1) {
                 // Elemen terakhir (aktif)
-                $breadcrumb .= '<div class="breadcrumb-item active">' . $element . '</div>';
+                $breadcrumb .= '<li class="breadcrumb-item active" aria-current="page">' . ucfirst($element) . '</li>';
             } else {
                 // Elemen breadcrumb dengan link
-                $breadcrumb .= '<a class="breadcrumb-item" href="' . rtrim($url, '/') . '">' . $element . '</a><span>&#10095;</span>';
+                $breadcrumb .= '<li class="breadcrumb-item"><a href="' . rtrim($url, '/') . '">' . ucfirst($element) . '</a>';
             }
         }
-        $breadcrumb .= '</div>';
+        $breadcrumb .= '</ol></nav>';
 
         return $breadcrumb;
     }

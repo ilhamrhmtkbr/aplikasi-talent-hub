@@ -2,8 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Repository;
 
-use ilhamrhmtkbr\App\Domain\EmployeeAttendance;
-use ilhamrhmtkbr\App\Domain\EmployeeAttendanceRules;
+use ilhamrhmtkbr\App\Models\EmployeeAttendance;
+use ilhamrhmtkbr\App\Models\EmployeeAttendanceRules;
 
 class EmployeeRepository
 {

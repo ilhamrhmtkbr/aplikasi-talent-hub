@@ -4,9 +4,9 @@ namespace ilhamrhmtkbr\App\Service;
 
 use DateTime;
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\Domain\EmployeeAttendance;
-use ilhamrhmtkbr\App\Domain\User;
-use ilhamrhmtkbr\App\Exception\ValidationException;
+use ilhamrhmtkbr\App\Models\EmployeeAttendance;
+use ilhamrhmtkbr\App\Models\User;
+use ilhamrhmtkbr\App\Exceptions\ValidationException;
 use ilhamrhmtkbr\App\Helper\TimeHelper;
 use ilhamrhmtkbr\App\Repository\EmployeeRepository;
 
@@ -39,11 +39,12 @@ class EmployeeService
             if ($employeeAttendance->check_out_time == null) {
                 if ($employeeAttendanceRule->end_time <= $nowAsTime) {
                     if ($employeeAttendanceRule->penalty_for_late != null) {
-                        $newEmployeeAttendance->status = 'Late';
-                    } else {
                         $newEmployeeAttendance->status = 'Present';
+                    } else {
+                        $newEmployeeAttendance->status = 'Late';
                     }
 
+                    $newEmployeeAttendance->late_penalty = 0;
                     $newEmployeeAttendance->check_out_time = $nowAsTime;
 
                     $this->employeeRepository->editEmployeeAttendance($newEmployeeAttendance);

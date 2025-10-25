@@ -4,7 +4,7 @@ namespace ilhamrhmtkbr\App\Redis;
 
 use ilhamrhmtkbr\App\Config\Database;
 use ilhamrhmtkbr\App\Config\RedisConf;
-use ilhamrhmtkbr\App\Domain\User;
+use ilhamrhmtkbr\App\Models\User;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 
 class Session{
@@ -13,6 +13,11 @@ class Session{
 
     public function __construct(){
         $this->redis = RedisConf::getInstance();
+    }
+
+    public function get(string $email): ?string
+    {
+        return $this->redis->get($email);
     }
 
     public function create(string $userId): void
@@ -52,20 +57,35 @@ class Session{
 
     public function current(): ?User
     {
-        if (isset($_COOKIE[self::$COOKIE_NAME])) {
-            $sessionId = $_COOKIE[self::$COOKIE_NAME] ?? '';
-            $userId = base64_decode($sessionId);
+        // Cek dari $_COOKIE dulu (untuk production)
+        $sessionId = $_COOKIE[self::$COOKIE_NAME] ?? null;
 
-            $dataRedis = $this->redis->get($userId);
-            $dataUser = json_decode($dataRedis, true);
+        // Kalau gak ada, cek dari HTTP header (untuk testing)
+        if (!$sessionId && function_exists('apache_request_headers')) {
+            $headers = apache_request_headers();
+            $cookieHeader = $headers['Cookie'] ?? '';
 
+            // Parse cookie header
+            if (preg_match('/' . self::$COOKIE_NAME . '=([^;]+)/', $cookieHeader, $matches)) {
+                $sessionId = $matches[1];
+            }
+        }
+
+        if (!$sessionId) {
+            return null;
+        }
+
+        $userId = base64_decode($sessionId);
+        $dataRedis = $this->redis->get($userId);
+        $dataUser = json_decode($dataRedis, true);
+
+        if ($dataUser) {
             $user = new User();
             $user->name = $dataUser['name'];
             $user->email = $dataUser['email'];
-
             return $user;
-        } else {
-            return null;
         }
+
+        return null;
     }
 }

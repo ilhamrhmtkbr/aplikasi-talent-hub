@@ -12,7 +12,6 @@ class Database
     public static function getConnection(string $env = 'docker'): \PDO
     {
         if (self::$pdo == null) {
-            // maka buat lah
             require_once __DIR__ . '/../../config/database.php';
             $config = getDatabaseConfig();
             self::$pdo = new \PDO(

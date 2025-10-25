@@ -6,7 +6,7 @@ namespace ilhamrhmtkbr\Test {
     require_once __DIR__ . '/../config/test.php';
 
     use GuzzleHttp\Client;
-    use ilhamrhmtkbr\App\Domain\User;
+    use ilhamrhmtkbr\App\Models\User;
     use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\Test\refactory\CustomClientCookies;
     use PHPUnit\Framework\TestCase;

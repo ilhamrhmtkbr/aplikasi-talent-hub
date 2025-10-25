@@ -2,13 +2,9 @@
 .idea
 .vscode
 *.log
-test
 vendor
-docker
 .env
 .dockerignore
 .gitignore
 command.sh
 design.puml
-phpunit.xml
-docker-compose.yml

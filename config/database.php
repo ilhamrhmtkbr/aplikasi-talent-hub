@@ -15,7 +15,7 @@ function getDatabaseConfig(): array
                 'password' => ''
             ],
             'docker' => [
-                'url' => 'mysql:host=service-mysql;dbname=talent_hub',
+                'url' => 'mysql:host=talent-hub-mysql;dbname=talent_hub',
                 'username' => 'root',
                 'password' => 'root'
             ]
@@ -35,7 +35,7 @@ function getDatabaseConfig(): array
                 'db_name' => 'talent_hub'
             ],
             'docker' => [
-                'host' => 'service-mysql',
+                'host' => 'talent-hub-mysql',
                 'user' => 'root',
                 'password' => 'root',
                 'db_name' => 'talent_hub'

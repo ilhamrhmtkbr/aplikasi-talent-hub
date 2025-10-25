@@ -3,14 +3,14 @@
 namespace ilhamrhmtkbr\App\Repository;
 
 use ilhamrhmtkbr\App\Config\Database;
-use ilhamrhmtkbr\App\Domain\User;
-use ilhamrhmtkbr\App\Domain\UserAdvancePersonal;
-use ilhamrhmtkbr\App\Domain\UserAdvanceSkills;
-use ilhamrhmtkbr\App\Domain\UserAdvanceSocial;
-use ilhamrhmtkbr\App\Domain\UserProfileEducation;
-use ilhamrhmtkbr\App\Domain\UserProfileEducationDegree;
-use ilhamrhmtkbr\App\Domain\UserProfileExperience;
-use ilhamrhmtkbr\App\Domain\UserProfilePortfolio;
+use ilhamrhmtkbr\App\Models\User;
+use ilhamrhmtkbr\App\Models\UserAdvancePersonal;
+use ilhamrhmtkbr\App\Models\UserAdvanceSkills;
+use ilhamrhmtkbr\App\Models\UserAdvanceSocial;
+use ilhamrhmtkbr\App\Models\UserProfileEducation;
+use ilhamrhmtkbr\App\Models\UserProfileEducationDegree;
+use ilhamrhmtkbr\App\Models\UserProfileExperience;
+use ilhamrhmtkbr\App\Models\UserProfilePortfolio;
 use ilhamrhmtkbr\App\Service\SessionService;
 
 class UserRepository
@@ -111,53 +111,6 @@ class UserRepository
             return null;
         }
 
-        $connectMysqli = Database::getConnMysqli();
-
-        if ($connectMysqli->connect_error) {
-            die("Connection failed: " . $connectMysqli->connect_error);
-        }
-
-        // Escape user email to prevent SQL injection
-        $email = $connectMysqli->real_escape_string($user->email);
-
-        // Multi-query 
-        $sql = "SELECT user.name, user.email, uap.image AS personal_image, uap.phone AS personal_phone, 
-               IF(LENGTH(uap.headline) > 31, CONCAT(LEFT(uap.headline, 31), '...'), uap.headline) AS personal_headline, uap.location AS personal_location
-        FROM user
-        JOIN user_advance_personal AS uap ON uap.user_id = user.email
-        WHERE user.email = '$email';
-
-        SELECT uas.name AS skill_name, 
-            uas.rating AS skill_rating, 
-            IF(LENGTH(uas.description) > 31, CONCAT(LEFT(uas.description, 31), '...'), uas.description) AS skill_description
-        FROM user
-        JOIN user_advance_skills AS uas ON uas.user_id = user.email
-        WHERE user.email = '$email';
-
-        SELECT uas.app_name, uas.url_link, uas.created_at
-        FROM user
-        JOIN user_advance_socials AS uas ON uas.user_id = user.email
-        WHERE user.email = '$email';
-
-        SELECT upe.institution, upe.field, upe.graduation_year, upe.created_at
-        FROM user
-        JOIN user_profile_education AS upe ON upe.user_id = user.email
-        WHERE user.email = '$email';
-
-        SELECT upe.job_title, 
-            IF(LENGTH(upe.job_description) > 31, CONCAT(LEFT(upe.job_description, 31), '...'), upe.job_description) as job_description, 
-            upe.company_name, upe.work_duration, upe.created_at
-        FROM user
-        JOIN user_profile_experience AS upe ON upe.user_id = user.email
-        WHERE user.email = '$email';
-
-        SELECT upp.title, upp.description, upp.link, upp.picture, upp.created_at
-        FROM user
-        JOIN user_profile_portfolio AS upp ON upp.user_id = user.email
-        WHERE user.email = '$email';
-    ";
-
-        // Hasil akhir untuk setiap tabel
         $bigResults = [
             'user_advance_personal' => [],
             'user_advance_skills' => [],
@@ -167,28 +120,78 @@ class UserRepository
             'user_profile_portfolio' => [],
         ];
 
-        // Eksekusi multi_query
-        if ($connectMysqli->multi_query($sql)) {
-            $keys = array_keys($bigResults); // Key array hasil akhir
-            $index = 0; // Penunjuk tabel
+        try {
+            // Query 1: user_advance_personal
+            $stmt = $this->connection->prepare("
+            SELECT user.name, user.email, uap.image AS personal_image, 
+                   uap.phone AS personal_phone, 
+                   IF(LENGTH(uap.headline) > 31, CONCAT(LEFT(uap.headline, 31), '...'), uap.headline) AS personal_headline, 
+                   uap.location AS personal_location
+            FROM user
+            JOIN user_advance_personal AS uap ON uap.user_id = user.email
+            WHERE user.email = ?
+        ");
+            $stmt->execute([$user->email]);
+            $bigResults['user_advance_personal'] = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
-            do {
-                // Ambil hasil query
-                if ($result = $connectMysqli->store_result()) {
-                    while ($row = $result->fetch_assoc()) {
-                        $bigResults[$keys[$index]][] = $row; // Simpan hasil ke array
-                    }
-                    $result->free(); // Bebaskan memori
-                }
-                $index++; // Pindah ke tabel berikutnya
-            } while ($connectMysqli->next_result() && $index < count($keys));
-        } else {
-            die("Error in multi_query: " . $connectMysqli->error);
+            // Query 2: user_advance_skills
+            $stmt = $this->connection->prepare("
+            SELECT uas.name AS skill_name, uas.rating AS skill_rating, 
+                   IF(LENGTH(uas.description) > 31, CONCAT(LEFT(uas.description, 31), '...'), uas.description) AS skill_description
+            FROM user
+            JOIN user_advance_skills AS uas ON uas.user_id = user.email
+            WHERE user.email = ?
+        ");
+            $stmt->execute([$user->email]);
+            $bigResults['user_advance_skills'] = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            // Query 3: user_advance_socials
+            $stmt = $this->connection->prepare("
+            SELECT uas.app_name, uas.url_link, uas.created_at
+            FROM user
+            JOIN user_advance_socials AS uas ON uas.user_id = user.email
+            WHERE user.email = ?
+        ");
+            $stmt->execute([$user->email]);
+            $bigResults['user_advance_socials'] = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            // Query 4: user_profile_education
+            $stmt = $this->connection->prepare("
+            SELECT upe.institution, upe.field, upe.graduation_year, upe.created_at
+            FROM user
+            JOIN user_profile_education AS upe ON upe.user_id = user.email
+            WHERE user.email = ?
+        ");
+            $stmt->execute([$user->email]);
+            $bigResults['user_profile_education'] = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            // Query 5: user_profile_experience
+            $stmt = $this->connection->prepare("
+            SELECT upe.job_title, 
+                   IF(LENGTH(upe.job_description) > 31, CONCAT(LEFT(upe.job_description, 31), '...'), upe.job_description) as job_description, 
+                   upe.company_name, upe.work_duration, upe.created_at
+            FROM user
+            JOIN user_profile_experience AS upe ON upe.user_id = user.email
+            WHERE user.email = ?
+        ");
+            $stmt->execute([$user->email]);
+            $bigResults['user_profile_experience'] = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+            // Query 6: user_profile_portfolio
+            $stmt = $this->connection->prepare("
+            SELECT upp.title, upp.description, upp.link, upp.picture, upp.created_at
+            FROM user
+            JOIN user_profile_portfolio AS upp ON upp.user_id = user.email
+            WHERE user.email = ?
+        ");
+            $stmt->execute([$user->email]);
+            $bigResults['user_profile_portfolio'] = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+        } catch (\PDOException $e) {
+            die("Database error: " . $e->getMessage());
         }
 
-        $connectMysqli->close(); // Tutup koneksi
-
-        return $bigResults; // Kembalikan data
+        return $bigResults;
     }
 
 

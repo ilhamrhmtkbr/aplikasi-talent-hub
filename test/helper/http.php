@@ -1,6 +1,6 @@
 <?php
 
-namespace ilhamrhmtkbr\App\Tool {
+namespace ilhamrhmtkbr\App\Facades {
     function header(string $value): void
     {
         echo $value;

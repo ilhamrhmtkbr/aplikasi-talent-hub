@@ -1,9 +1,11 @@
-FROM php:8.0-fpm
+FROM dunglas/frankenphp:php8.2
+
+WORKDIR /app
 
 ARG PHP_ENV=development
-RUN cp /usr/local/etc/php/php.ini-${PHP_ENV} /usr/local/etc/php/php.ini
+ENV APP_ENV=${PHP_ENV}
+ENV SERVER_NAME=:80
 
-# Install dependencies
 RUN apt-get update && apt-get install -y \
     libjpeg-dev \
     libpng-dev \
@@ -16,7 +18,6 @@ RUN apt-get update && apt-get install -y \
     unzip \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Install PHP extensions
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp && \
     docker-php-ext-install \
     gd \
@@ -27,19 +28,13 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp && \
     && pecl install redis \
     && docker-php-ext-enable redis
 
-# Install Composer (untuk build production)
-ARG PHP_ENV=development
-RUN if [ "${PHP_ENV}" = "production" ] ; then \
-    curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer; \
-    fi
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# Set working directory
-WORKDIR /var/www/html
+COPY . .
 
-# Command untuk development atau production
-# Development: tidak ada flag optimize
-# Production: optimize autoloader dan hapus dependency dev
-ARG PHP_ENV=development
-RUN if [ "$PHP_ENV" = "production" ] ; then \
-    composer install --no-dev --optimize-autoloader; \
-    fi
+COPY docker/php/CaddyfileConfig /etc/caddy/Caddyfile
+COPY docker/php/php-custom.ini /usr/local/etc/php/conf.d/99-custom.ini
+
+EXPOSE 80
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]

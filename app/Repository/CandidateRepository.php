@@ -2,8 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Repository;
 
-use ilhamrhmtkbr\App\Domain\Candidates;
-use ilhamrhmtkbr\App\Domain\CompanyOfficeRecruitments;
+use ilhamrhmtkbr\App\Models\Candidates;
+use ilhamrhmtkbr\App\Models\CompanyOfficeRecruitments;
 
 class CandidateRepository
 {

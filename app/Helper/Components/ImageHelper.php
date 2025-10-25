@@ -2,7 +2,7 @@
 
 namespace ilhamrhmtkbr\App\Helper\Components;
 
-use ilhamrhmtkbr\App\Exception\UploadImageException;
+use ilhamrhmtkbr\App\Exceptions\UploadImageException;
 
 class ImageHelper
 {

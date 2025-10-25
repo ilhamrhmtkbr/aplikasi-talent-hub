@@ -7,12 +7,12 @@ namespace ilhamrhmtkbr\Test {
 
     use GuzzleHttp\Client;
     use ilhamrhmtkbr\App\Config\Database;
-    use ilhamrhmtkbr\App\Domain\User;
-    use ilhamrhmtkbr\App\Domain\UserAdvancePersonal;
-    use ilhamrhmtkbr\App\Domain\UserAdvanceSkills;
-    use ilhamrhmtkbr\App\Domain\UserAdvanceSocial;
-    use ilhamrhmtkbr\App\Domain\UserProfileEducation;
-    use ilhamrhmtkbr\App\Domain\UserProfileExperience;
+    use ilhamrhmtkbr\App\Models\User;
+    use ilhamrhmtkbr\App\Models\UserAdvancePersonal;
+    use ilhamrhmtkbr\App\Models\UserAdvanceSkills;
+    use ilhamrhmtkbr\App\Models\UserAdvanceSocial;
+    use ilhamrhmtkbr\App\Models\UserProfileEducation;
+    use ilhamrhmtkbr\App\Models\UserProfileExperience;
     use ilhamrhmtkbr\App\Helper\FormSessionHelper;
     use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\App\Repository\SessionRepository;
@@ -224,8 +224,8 @@ namespace ilhamrhmtkbr\Test {
             $response = $this->clientWithNoCookies->post('/user/register', [
                 'form_params' => [
                     'email' => $user->email,
-                    'password' => 'Ilham253!',
-                    'passwordConfirm' => 'Ilham253!',
+                    'password' => 'Ilham123!',
+                    'passwordConfirm' => 'Ilham123!',
                 ]
             ]);
 
@@ -241,8 +241,8 @@ namespace ilhamrhmtkbr\Test {
             $response = $this->clientWithCookieFormSession->post('/user/register', [
                 'form_params' => [
                     'email' => self::$user->email,
-                    'password' => 'Ilham253!',
-                    'passwordConfirm' => 'Ilham253!',
+                    'password' => 'Ilham123!',
+                    'passwordConfirm' => 'Ilham123!',
                 ],
             ]);
 

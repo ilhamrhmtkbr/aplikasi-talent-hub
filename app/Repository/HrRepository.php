@@ -4,19 +4,19 @@ namespace ilhamrhmtkbr\App\Repository;
 
 use ilhamrhmtkbr\App\Config\Database;
 use DateTime;
-use ilhamrhmtkbr\App\Domain\Candidates;
-use ilhamrhmtkbr\App\Domain\EmployeePayrolls;
-use ilhamrhmtkbr\App\Domain\Employees;
-use ilhamrhmtkbr\App\Domain\CompanyEmployeeProjects;
-use ilhamrhmtkbr\App\Domain\CompanyEmployeeRoles;
-use ilhamrhmtkbr\App\Domain\CompanyOfficeDepartements;
-use ilhamrhmtkbr\App\Domain\CompanyOfficeFinancialTransactions;
-use ilhamrhmtkbr\App\Domain\CompanyOfficeRecruitments;
-use ilhamrhmtkbr\App\Domain\EmployeeAttendanceRules;
-use ilhamrhmtkbr\App\Domain\EmployeeContracts;
-use ilhamrhmtkbr\App\Domain\EmployeeLeaveRequests;
-use ilhamrhmtkbr\App\Domain\EmployeeOvertime;
-use ilhamrhmtkbr\App\Domain\EmployeeProjectAssigments;
+use ilhamrhmtkbr\App\Models\Candidates;
+use ilhamrhmtkbr\App\Models\EmployeePayrolls;
+use ilhamrhmtkbr\App\Models\Employees;
+use ilhamrhmtkbr\App\Models\CompanyEmployeeProjects;
+use ilhamrhmtkbr\App\Models\CompanyEmployeeRoles;
+use ilhamrhmtkbr\App\Models\CompanyOfficeDepartements;
+use ilhamrhmtkbr\App\Models\CompanyOfficeFinancialTransactions;
+use ilhamrhmtkbr\App\Models\CompanyOfficeRecruitments;
+use ilhamrhmtkbr\App\Models\EmployeeAttendanceRules;
+use ilhamrhmtkbr\App\Models\EmployeeContracts;
+use ilhamrhmtkbr\App\Models\EmployeeLeaveRequests;
+use ilhamrhmtkbr\App\Models\EmployeeOvertime;
+use ilhamrhmtkbr\App\Models\EmployeeProjectAssigments;
 
 class HrRepository
 {
@@ -165,8 +165,6 @@ class HrRepository
         } else {
             die("Error in multi_query: " . $connectMysqli->error);
         }
-
-        $connectMysqli->close(); // Tutup koneksi
 
         return $bigResults; // Kembalikan data
     }
@@ -450,8 +448,6 @@ class HrRepository
         } else {
             die("Error : " . $connectMysqli->error);
         }
-
-        $connectMysqli->close();
 
         return $bigResults;
     }

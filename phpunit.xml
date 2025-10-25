@@ -1,5 +1,10 @@
-<!-- <phpunit bootstrap="vendor/autoload.php" testdox="true" colors="true"> -->
-<phpunit bootstrap="vendor/autoload.php" testdox="true">
+<phpunit
+        bootstrap="vendor/autoload.php"
+        testdox="true"
+        colors="false"
+        verbose="false"
+        stopOnFailure="true"
+>
     <testsuites>
         <testsuite name="Application Test Suite">
             <directory>./test</directory>

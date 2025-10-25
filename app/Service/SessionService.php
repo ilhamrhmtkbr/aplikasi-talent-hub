@@ -2,8 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Service;
 
-use ilhamrhmtkbr\App\Domain\UserSession;
-use ilhamrhmtkbr\App\Domain\User;
+use ilhamrhmtkbr\App\Models\UserSession;
+use ilhamrhmtkbr\App\Models\User;
 use ilhamrhmtkbr\App\Repository\SessionRepository;
 use ilhamrhmtkbr\App\Repository\UserRepository;
 

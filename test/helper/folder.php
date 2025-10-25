@@ -1,6 +1,6 @@
 <?php
 
-function deleteFolder($folderPath)
+function deleteFolder($folderPath): bool
 {
     if (!is_dir($folderPath)) {
         return false;

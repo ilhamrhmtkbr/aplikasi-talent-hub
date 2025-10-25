@@ -2,8 +2,8 @@
 
 namespace ilhamrhmtkbr\App\Repository;
 
-use ilhamrhmtkbr\App\Domain\User;
-use ilhamrhmtkbr\App\Domain\UserSession;
+use ilhamrhmtkbr\App\Models\User;
+use ilhamrhmtkbr\App\Models\UserSession;
 
 class SessionRepository
 {

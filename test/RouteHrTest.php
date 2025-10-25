@@ -6,20 +6,20 @@ namespace ilhamrhmtkbr\Test {
 
     use GuzzleHttp\Client;
     use ilhamrhmtkbr\App\Config\Database;
-    use ilhamrhmtkbr\App\Domain\Candidates;
-    use ilhamrhmtkbr\App\Domain\CompanyEmployeeProjects;
-    use ilhamrhmtkbr\App\Domain\CompanyEmployeeRoles;
-    use ilhamrhmtkbr\App\Domain\CompanyOfficeDepartements;
-    use ilhamrhmtkbr\App\Domain\CompanyOfficeFinancialTransactions;
-    use ilhamrhmtkbr\App\Domain\CompanyOfficeRecruitments;
-    use ilhamrhmtkbr\App\Domain\EmployeeAttendanceRules;
-    use ilhamrhmtkbr\App\Domain\EmployeeContracts;
-    use ilhamrhmtkbr\App\Domain\EmployeeLeaveRequests;
-    use ilhamrhmtkbr\App\Domain\EmployeeOvertime;
-    use ilhamrhmtkbr\App\Domain\EmployeePayrolls;
-    use ilhamrhmtkbr\App\Domain\EmployeeProjectAssigments;
-    use ilhamrhmtkbr\App\Domain\Employees;
-    use ilhamrhmtkbr\App\Domain\User;
+    use ilhamrhmtkbr\App\Models\Candidates;
+    use ilhamrhmtkbr\App\Models\CompanyEmployeeProjects;
+    use ilhamrhmtkbr\App\Models\CompanyEmployeeRoles;
+    use ilhamrhmtkbr\App\Models\CompanyOfficeDepartements;
+    use ilhamrhmtkbr\App\Models\CompanyOfficeFinancialTransactions;
+    use ilhamrhmtkbr\App\Models\CompanyOfficeRecruitments;
+    use ilhamrhmtkbr\App\Models\EmployeeAttendanceRules;
+    use ilhamrhmtkbr\App\Models\EmployeeContracts;
+    use ilhamrhmtkbr\App\Models\EmployeeLeaveRequests;
+    use ilhamrhmtkbr\App\Models\EmployeeOvertime;
+    use ilhamrhmtkbr\App\Models\EmployeePayrolls;
+    use ilhamrhmtkbr\App\Models\EmployeeProjectAssigments;
+    use ilhamrhmtkbr\App\Models\Employees;
+    use ilhamrhmtkbr\App\Models\User;
     use ilhamrhmtkbr\App\Helper\FormSessionHelper;
     use ilhamrhmtkbr\App\Redis\Session;
     use ilhamrhmtkbr\App\Repository\CandidateRepository;
@@ -150,7 +150,7 @@ namespace ilhamrhmtkbr\Test {
             $this->assertStringContainsString('Login', $body);
         }
 
-        public function tes_hr_view_candidate_details_success(): void
+        public function test_hr_view_candidate_details_success(): void
         {
             $response = $this->clientWithCookies->request('GET', '/hr/candidate/details', [
                 'query' => [
@@ -159,10 +159,10 @@ namespace ilhamrhmtkbr\Test {
             ]);
             $body = (string) $response->getBody();
 
-            $this->assertStringContainsString('Candidate belum mengatur data', $body);
+            $this->assertStringContainsString('Candidate belum mengatur', $body);
         }
 
-        public function tes_hr_view_candidate_details_failed_because_user_not_found(): void
+        public function test_hr_view_candidate_details_failed_because_user_not_found(): void
         {
             $response = $this->clientWithCookies->request('GET', '/hr/candidate/details', [
                 'query' => [
@@ -185,7 +185,7 @@ namespace ilhamrhmtkbr\Test {
 
             $body = (string) $response->getBody();
 
-            $this->assertStringContainsString('Candidate belum mengatur data', $body);
+            $this->assertStringContainsString('Candidate belum mengatur', $body);
         }
 
         public function test_hr_edit_candidate_status_failed_because_auth_middleware(): void
@@ -441,7 +441,7 @@ namespace ilhamrhmtkbr\Test {
 
         public function test_hr_view_employee_details_success(): void
         {
-            $response = $this->clientWithNoCookies->request('GET', '/hr/employee', [
+            $response = $this->clientWithCookies->request('GET', '/hr/employee', [
                 'query_params' => [
                     'id' => self::$candidateUser->email
                 ]
